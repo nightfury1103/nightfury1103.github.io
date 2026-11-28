@@ -100,7 +100,7 @@ html{scroll-behavior:smooth}
 </header>
 
 <nav class="steps" aria-label="Các bước">
-  <a href="#focus">! Thầy dặn</a><a href="#s0">0 Quy định thi</a><a href="#start">★ Học từ số 0</a><a href="#s1">1 Chương trình</a><a href="#s2">2 Reduction trace</a><a href="#s3">3 Format chứng minh</a><a href="#s4">4 Chứng minh 1</a><a href="#s5">5 Chứng minh 2</a><a href="#s6">6 Bổ đề HW12</a><a href="#s7">7 Đề dự đoán</a><a href="#s8">8 Bài giảng 1–12</a><a href="#s9">9 Luyện thêm</a><a href="#ask-sec">Hỏi Claude</a>
+  <a href="#focus">! Thầy dặn</a><a href="#s0">0 Quy định thi</a><a href="#start">★ Học từ số 0</a><a href="#s1">1 Chương trình</a><a href="#s2">2 Reduction trace</a><a href="#s3">3 Format chứng minh</a><a href="#s4">4 Chứng minh 1</a><a href="#s5">5 Chứng minh 2</a><a href="#s6">6 Bổ đề HW12</a><a href="#s7">7 Đề dự đoán</a><a href="#vote">V Bình chọn</a><a href="#s8">8 Bài giảng 1–12</a><a href="#s9">9 Luyện thêm</a><a href="#ask-sec">Hỏi Claude</a>
 </nav>
 
 <section id="focus">
@@ -587,6 +587,64 @@ mod! QID-LIST-LIST {
   </div><p class="qed">∎</p></div></details>
 
   <div class="hint"><b class="t">Ôn theo cách thầy gợi ý</b>Trước thứ Ba, tự tay chép F, G, A, R, rev(rev(L)) = L và T1–T4 vào vở theo đúng format của môn, rồi mang chương trình đã in và vở đó vào phòng thi. Trong bài thi, bạn được trích dẫn mọi bổ đề bạn đã chứng minh trong bài làm, cộng với mọi thứ đã chứng minh trong lecture notes.</div>
+</section>
+
+<section id="vote">
+  <h2><span class="n">V</span>Bình chọn đề thi (3 mô hình AI)</h2>
+  <p>Ba mô hình — Astra (OpenAI), Neon (Google) và Claude — đọc cùng chương trình, transcript và gợi ý của thầy, mỗi mô hình tự dự đoán riêng rồi bình chọn. Con số là xác suất một bài như vậy (hoặc dạng tương đương) xuất hiện trong đề.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Bài</th><th>Astra</th><th>Neon</th><th>Claude</th><th>Ôn ở đâu</th></tr></thead>
+    <tbody>
+      <tr><td><b>T1</b> <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code></td><td>85%</td><td>85%</td><td>75%</td><td><a href="#s7">bước 7</a></td></tr>
+      <tr><td><b>Trace</b> trên một ground term list của list (rev, map-rev, fold-@)</td><td>70%</td><td>70%</td><td>70%</td><td><a href="#s2">bước 2</a>, <a href="#s9">9</a></td></tr>
+      <tr><td><b>rev(rev(L)) = L</b> (HW12 bài 2) và bổ đề R, A</td><td>60%</td><td>60%</td><td>60%</td><td><a href="#s6">bước 6</a></td></tr>
+      <tr><td><b>F, G</b> (hai chứng minh của buổi học), làm bổ đề cho bài chính</td><td>55%</td><td>cao*</td><td>65%</td><td><a href="#s4">bước 4–5</a></td></tr>
+      <tr><td><b>V1</b> dạng "ngược" của T1 (bên dưới) — cần rev(rev(L)) = L</td><td>gợi ý</td><td>55%</td><td>45%</td><td>bên dưới</td></tr>
+      <tr><td><b>T4 / T2</b> rev(map-rev(LL)) = map-rev(rev(LL)), map-rev(map-rev(LL)) = LL</td><td>—</td><td>45%</td><td>30%</td><td><a href="#s7">bước 7</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">* Neon cho rằng câu "if I give only one proof problem without showing any …" (phút 93:53) thật ra là "without showing any lemmas": đề có thể chỉ cho một định lý chính, và bạn phải tự chứng minh các bổ đề F, G, R, A. Hai phương trình hôm nay chính là các bổ đề đó.</p>
+  <div class="hint"><b class="t">Kết luận chung của cả ba</b>Ôn kỹ nhất T1 cùng toàn bộ bổ đề của nó (F, G, R, A — <b>tự viết được cả chứng minh</b>), rồi trace trên ground term, rồi rev(rev(L)) = L. Thêm hai dạng mới bên dưới (V1, V2) và nhớ cái bẫy.</div>
+
+  <div class="thm"><span class="name">V1 (dạng ngược của T1).</span> <code>rev(fold-@(rev(map-rev(LL)), ql-nil)) = fold-@(LL, ql-nil)</code></div>
+  <p>Đây là bài dùng tới <code>rev(rev(L)) = L</code> — có thể là lý do thầy viết HW12 ba lần. Không cần quy nạp nếu đã có T1, T4, T2.</p>
+  <details><summary>Xem chứng minh (dùng T1, T4, T2, HW12)</summary><div class="body">
+  <p>Let <code>ll</code> be a fresh constant of QidListList. WTS: <code>rev(fold-@(rev(map-rev(ll)), ql-nil)) = fold-@(ll, ql-nil)</code></p>
+  <div class="trace">
+<div class="row"><span>rev(fold-@(rev(map-rev(ll)), ql-nil))</span><span></span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(rev(map-rev(ll)))), ql-nil)</span><span class="by">by (T1)</span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(map-rev(rev(ll)))), ql-nil)</span><span class="by">by (T4)</span></div>
+<div class="row"><span>→ fold-@(rev(rev(ll)), ql-nil)</span><span class="by">by (T2)</span></div>
+<div class="row"><span>→ fold-@(ll, ql-nil)</span><span class="by">by (rev(rev(L)) = L)</span></div>
+<div class="eq">Bằng vế phải.</div>
+  </div><p class="qed">∎</p>
+  <p class="small">Ở bước (T1), LL := rev(map-rev(ll)). Ở bước (T4), LL := ll, áp vào term con bên trong. Ở bước (T2), LL := rev(ll). Bước cuối dùng rev(rev(L)) = L trên QidListList (bổ đề generic nên dùng được). Mọi bước đều trái → phải.</p></div></details>
+
+  <div class="thm"><span class="name">V2 (hệ quả của F và G).</span> <code>fold-@(LL1 @ LL2, ql-nil) = fold-@(LL1, ql-nil) @ fold-@(LL2, ql-nil)</code></div>
+  <details><summary>Xem chứng minh (dùng G rồi F)</summary><div class="body">
+  <p>Let <code>ll1, ll2</code> be fresh constants of QidListList.</p>
+  <div class="trace">
+<div class="row"><span>fold-@(ll1 @ ll2, ql-nil)</span><span></span></div>
+<div class="row"><span>→ fold-@(ll2, fold-@(ll1, ql-nil))</span><span class="by">by (G)</span></div>
+<div class="row"><span>→ fold-@(ll1, ql-nil) @ fold-@(ll2, ql-nil)</span><span class="by">by (F)</span></div>
+<div class="eq">Bằng vế phải.</div>
+  </div><p class="qed">∎</p>
+  <p class="small">Ở bước (F): LL := ll2, L := fold-@(ll1, ql-nil).</p></div></details>
+
+  <h3>Nếu đề viết ngược chiều</h3>
+  <p>Ví dụ đề cho <code>fold-@(map-rev(rev(LL)), ql-nil) = rev(fold-@(LL, ql-nil))</code>. Không được dùng T1 hay T4 từ phải sang trái — nhưng không cần: cứ rewrite <b>vế bên kia</b> từ trái sang phải cho tới khi gặp nhau.</p>
+  <div class="trace">
+<div class="hd">vế trái: fold-@(map-rev(rev(ll)), ql-nil) — không rewrite thêm</div>
+<div class="hd">vế phải:</div>
+<div class="row"><span>rev(fold-@(ll, ql-nil))</span><span></span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(ll)), ql-nil)</span><span class="by">by (T1)</span></div>
+<div class="row"><span>→ fold-@(map-rev(rev(ll)), ql-nil)</span><span class="by">by (T4)</span></div>
+<div class="eq">Bằng vế trái. ∎</div>
+  </div>
+
+  <h3>Cái bẫy: tổng quát hóa sai</h3>
+  <p>Khi muốn tổng quát hóa T1 bằng cách thay <code>ql-nil</code> bằng L, phương trình <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), rev(L))</code> là <b>SAI</b>. Phản ví dụ: LL = <code>('a | ql-nil) | qll-nil</code>, L = <code>'b | ql-nil</code>. Vế trái = rev('b | 'a | ql-nil) = <code>'a | 'b | ql-nil</code>; vế phải = fold-@(('a | ql-nil) | qll-nil, 'b | ql-nil) = <code>'b | 'a | ql-nil</code>. Khác nhau.</p>
+  <p>Dạng tổng quát <b>đúng</b> là <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), ql-nil) @ rev(L)</code> (vế trái → rev(L @ fold-@(LL, ql-nil)) by F → rev(fold-@(LL, ql-nil)) @ rev(L) by R → … by T1). Mẹo: trước khi chứng minh một bổ đề tự nghĩ ra, thử nó trên một list nhỏ.</p>
 </section>
 
 <section id="s8">
