@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I217 Final Exam Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: one reading column, sticky step nav, proofs as two-column traces that stack on phones */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#dde2e9;
+  --accent:#2f5d9e; --accent-soft:#e6eef9; --hint:#9a5b00; --hint-soft:#fff3dd;
+  --ok:#2e7d4f; --code-bg:#eef1f5;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414;
+  --ok:#6cc391; --code-bg:#151a22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414;
+  --ok:#6cc391; --code-bg:#151a22; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding-block:24px 120px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);color:var(--accent);font-size:1rem}
+h3{font-size:1.05rem;font-weight:600;margin-top:6px}
+p{margin:0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lede{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:99px}
+.hint{background:var(--hint-soft);border-left:4px solid var(--hint);padding:12px 14px;border-radius:6px}
+.hint b.t{color:var(--hint);display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.quote{font-style:italic;color:var(--muted)}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:.82rem;line-height:1.5;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;overflow-x:auto;white-space:pre}
+.trace{font-family:var(--f-mono);font-size:.82rem;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.trace .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;white-space:pre}
+.trace .by{color:var(--accent)}
+.trace .hd{color:var(--muted);font-family:var(--f-sans);font-size:.8rem;margin:6px 0 2px}
+.trace .eq{color:var(--ok);font-family:var(--f-sans);font-weight:600;margin-top:6px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
+details>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details[open]>summary{margin-bottom:10px}
+details .body{display:flex;flex-direction:column;gap:10px}
+.thm{border:1px solid var(--accent);border-radius:8px;padding:10px 12px}
+.thm .name{font-weight:700}
+.thm code{font-size:.95em}
+.qed{text-align:right;font-size:1.1rem}
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.steps a{flex:none;font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 11px;background:var(--panel)}
+nav.steps a:first-child{margin-left:max(16px,env(safe-area-inset-left,0px))}
+nav.steps a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:.9rem;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+/* Ask panel */
+#ask{border-color:var(--accent)}
+#ask textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);padding:8px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+#log{display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.q{background:var(--accent-soft)}
+.msg.a{background:var(--code-bg);border:1px solid var(--line);font-size:.95rem}
+.small{font-size:.85rem;color:var(--muted)}
+.copybtn{font-size:.8rem;padding:4px 10px;align-self:flex-start}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:60px}
+</style>
+
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="meta"><span class="chip">I217 Functional Programming</span><span class="chip">CafeOBJ</span><span class="chip">JAIST 2026</span></div>
+  <h1>I217 Final Exam Guide</h1>
+  <p class="lede">Built from the tutorial-hour recording (Nov 26) and lecture notes 1–12. Steps 1–7 follow the video in order; step 8 covers the lecture notes. Open each proof, try it on paper first, then compare. Questions go to Claude through the box at the bottom.</p>
+</header>
+
+<nav class="steps" aria-label="Steps">
+  <a href="#s0">0 Exam rules</a><a href="#s1">1 Program</a><a href="#s2">2 Traces</a><a href="#s3">3 Proof format</a><a href="#s4">4 Proof 1</a><a href="#s5">5 Proof 2</a><a href="#s6">6 HW12 lemmas</a><a href="#s7">7 Likely exam</a><a href="#s8">8 Lectures 1–12</a><a href="#ask-sec">Ask Claude</a>
+</nav>
+
+<section id="s0">
+  <h2><span class="n">0</span>What the exam is</h2>
+  <ul>
+    <li><b>When:</b> Tuesday Dec 01, 10:50–12:30 (100 minutes). Check whether that slot is the exam or the "Tutorial Hour"; the course page lists both at that time.</li>
+    <li><b>No electronics:</b> phone, PC and any device are not allowed.</li>
+    <li><b>Paper is allowed:</b> any printed material and your own notes. <span class="quote">"Any printed of your pictures taken by your phone can be used at examination. And your notes. I think your notes will help you a lot."</span></li>
+    <li><b>Answer paper:</b> about 12 pages, both sides allowed. If something is wrong, cross it out instead of erasing (saves time).</li>
+    <li><b>Write clearly:</b> <span class="quote">"If I cannot recognize, I need to read your answers as incorrect ones."</span></li>
+    <li><b>Format:</b> mostly proof problems by structural induction on the program in step 1, plus reduction traces. <span class="quote">"If you prepare well, 100 minutes is enough time."</span></li>
+  </ul>
+  <div class="hint"><b class="t">Action before the exam</b>Print step 1 (the program) and steps 4–7 (the proofs). He said to photograph the program and print it, and that writing the proofs into your own notes by hand is the best preparation.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>The exam program</h2>
+  <p>This was on screen for the whole tutorial. He opened with: <span class="quote">"Take photo… print it. That's paper material. You can use it."</span> and later <span class="quote">"Please guess my intention why I show it."</span> Expect the proof problems to be about these functions.</p>
+<pre>mod! LIST(E :: TRIV) {
+  [List]
+  op nil : -> List {constr} .
+  op _|_ : Elt.E List -> List {constr} .
+  op _@_ : List List -> List .
+  op rev : List -> List .
+  var X : Elt.E .
+  vars L L2 : List .
+  eq [@1]: nil @ L2 = L2 .
+  eq [@2]: (X | L) @ L2 = X | (L @ L2) .
+  eq [rev1]: rev(nil) = nil .
+  eq [rev2]: rev(X | L) = rev(L) @ (X | nil) .
+}
+
+mod! QID-LIST principal-sort QidList {
+  pr(LIST(QID)
+     * {sort List -> QidList,
+        op nil -> ql-nil,} )
+}
+
+mod! QID-LIST-LIST {
+  pr(LIST(QID-LIST)
+     * {sort List -> QidListList,
+        op nil -> qll-nil,} )
+  op fold-@ : QidListList QidList -> QidList .
+  op map-rev : QidListList -> QidListList .
+  vars L L2 : QidList .
+  var LL : QidListList .
+  eq [f@1]: fold-@(qll-nil, L2) = L2 .
+  eq [f@2]: fold-@(L | LL, L2) = fold-@(LL, L2 @ L) .
+  eq [mr1]: map-rev(qll-nil) = qll-nil .
+  eq [mr2]: map-rev(L | LL) = rev(L) | map-rev(LL) .
+}</pre>
+  <h3>How to read it</h3>
+  <ul>
+    <li><code>LIST(E :: TRIV)</code> is a <b>generic</b> list. Elements have sort <code>Elt.E</code>; any sort can be plugged in.</li>
+    <li><code>QID-LIST</code> plugs in <code>QID</code> (quoted identifiers like <code>'a</code>, <code>'b</code>). Renaming: <code>List</code> becomes <code>QidList</code>, <code>nil</code> becomes <code>ql-nil</code>. Example: <code>'a | 'b | ql-nil</code>.</li>
+    <li><code>QID-LIST-LIST</code> plugs in <code>QID-LIST</code> itself, so each <b>element is a QidList</b>. Renaming: <code>QidListList</code>, <code>qll-nil</code>. Example: <code>('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil</code>.</li>
+    <li>So <code>_@_</code> and <code>rev</code> exist on <b>both</b> QidList and QidListList, from the same 4 generic equations [@1] [@2] [rev1] [rev2].</li>
+    <li><code>fold-@(LL, L2)</code> walks through LL and appends each inner list onto the accumulator L2. In effect <code>fold-@(LL, L2) = L2 @ (all lists of LL joined)</code>. With <code>L2 = ql-nil</code> it flattens LL.</li>
+    <li><code>map-rev(LL)</code> reverses every inner list but keeps their order.</li>
+  </ul>
+  <div class="hint"><b class="t">Teacher's hint</b><span class="quote">"Even if nil refers to the nil defined in the generic list… it can be used for all instantiations."</span> Any lemma proved for generic <code>LIST</code> (such as <code>L @ nil = L</code> or associativity) can be used on QidList <b>and</b> on QidListList.</div>
+  <div class="hint"><b class="t">Teacher's hint</b><span class="quote">"I never give you any problems with list of list of list… up to list of list."</span> Nothing deeper than QidListList will appear.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Reduction traces (warm-up)</h2>
+  <p>He first wrote a reduction trace of a ground term from this program. Rules he stressed:</p>
+  <ul>
+    <li>When there are several redexes, <b>you may choose any one</b>.</li>
+    <li>Write each step on a new line with <code>by [label]</code>, using the equation labels from the program (<code>[@1]</code>, <code>[f@2]</code>, …).</li>
+    <li><span class="quote">"Don't forget underscore."</span> The operator is <code>_@_</code>, not <code>@</code>, when you name it.</li>
+    <li>Parentheses must be exactly right.</li>
+  </ul>
+  <h3>Example: flatten a list of lists</h3>
+  <div class="trace">
+<div class="row"><span>fold-@(('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil, ql-nil)</span><span></span></div>
+<div class="row"><span>→ fold-@(('c | ql-nil) | qll-nil, ql-nil @ ('a | 'b | ql-nil))</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ fold-@(('c | ql-nil) | qll-nil, 'a | 'b | ql-nil)</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ fold-@(qll-nil, ('a | 'b | ql-nil) @ ('c | ql-nil))</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ ('a | 'b | ql-nil) @ ('c | ql-nil)</span><span class="by">by [f@1]</span></div>
+<div class="row"><span>→ 'a | (('b | ql-nil) @ ('c | ql-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ 'a | 'b | (ql-nil @ ('c | ql-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ 'a | 'b | 'c | ql-nil</span><span class="by">by [@1]</span></div>
+  </div>
+  <h3>Example: map-rev, then rev of the outer list</h3>
+  <p>Let <code>LL = ('a | 'b | ql-nil) | ('c | 'd | ql-nil) | qll-nil</code>.</p>
+  <ul>
+    <li><code>map-rev(LL)</code> = <code>('b | 'a | ql-nil) | ('d | 'c | ql-nil) | qll-nil</code> (each inner list reversed).</li>
+    <li><code>rev(map-rev(LL))</code> = <code>('d | 'c | ql-nil) | ('b | 'a | ql-nil) | qll-nil</code> (outer order reversed, a QidListList).</li>
+    <li><code>rev(fold-@(LL, ql-nil))</code> = <code>rev('a | 'b | 'c | 'd | ql-nil)</code> = <code>'d | 'c | 'b | 'a | ql-nil</code> (a QidList).</li>
+  </ul>
+  <div class="hint"><b class="t">The key hint (video 75:00–80:00)</b>He computed exactly this comparison: the last two have <b>the same elements in the same order</b>, but different sorts (QidListList vs QidList). He asked <span class="quote">"What makes it exactly the same?"</span> The answer is applying <code>fold-@( _ , ql-nil)</code> to the list of lists. This points to the theorem in step 7: <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code>.</div>
+  <details><summary>Practice: write the full trace of rev(fold-@(LL, ql-nil)) for this LL</summary><div class="body"><p>Do it on paper with every <code>by [label]</code>. Check: the final term must be <code>'d | 'c | 'b | 'a | ql-nil</code>. You can pick any redex order; different orders give the same normal form.</p></div></details>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Proof format (what he grades)</h2>
+  <p>He listed these as things you must not forget (video 81:00):</p>
+  <ol>
+    <li>State <b>"Proof by structural induction on <i>X</i>"</b> (name the variable).</li>
+    <li>Introduce <b>fresh constants</b> (e.g. "let <code>l, l2</code> be fresh constants of QidList, <code>ll</code> a fresh constant of QidListList"). You can write this line later if you don't know yet which ones you need.</li>
+    <li><b>I. Base case</b>, with <b>WTS</b> (what to show).</li>
+    <li><b>II. Induction case</b>, with WTS and the <b>IH</b> (induction hypothesis) written out.</li>
+    <li>Two reduction traces, one per side, with <code>by [label]</code> on every step.</li>
+    <li>A box ∎ (or QED) at the end of every proof.</li>
+  </ol>
+  <p class="small">Abbreviations he allows: WTS = what to show, IH = induction hypothesis, ∎ = end of proof.</p>
+  <h3>The strategy (he called this "very important")</h3>
+  <ol>
+    <li>Everything to prove is an equation <code>lhs = rhs</code>.</li>
+    <li>Write two traces, one from each side. If they reach the same term, that case is done.</li>
+    <li>If they get stuck on <b>different</b> terms, connect them with a <b>lemma</b>: write the equation between the two stuck terms and replace the fresh constants with variables.</li>
+    <li>If the lemma looks too specific (it has a singleton list <code>e | nil</code> or an empty list), <b>make it generic</b>: replace it with a general list. Lecture 12 does exactly this with <code>sr2(L1, E | nil)</code> → <code>sr2(L1, E2 | L2)</code>.</li>
+    <li>Proofs that appear in the lecture notes (e.g. associativity of <code>_@_</code>) <b>can be used without proving them again</b>. Just cite them.</li>
+  </ol>
+  <h3>Which variable to do induction on</h3>
+  <p>Look at the function definitions. Pick the argument that the equations split into cases on (<code>nil</code> vs <code>X | L</code>; for numbers <code>0</code> vs <code>s(X)</code>). For <code>_@_</code> that is the <b>first</b> argument, so in <code>L1 @ L2</code> choose L1. For <code>fold-@</code> and <code>map-rev</code> it is the QidListList argument <code>LL</code>.</p>
+  <h3>The IH and free variables</h3>
+  <p>In the IH, only the induction variable becomes a fresh constant; <b>other variables stay variables</b>. Example: proving <code>P(LL, L2)</code> by induction on LL, the IH is <code>P(ll, L2)</code> for <b>all</b> L2. Both fold-@ proofs below need this.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Proof 1 from the tutorial</h2>
+  <p class="small">Reconstructed from the audio and the readable parts of the whiteboard. The board itself is too small in the recording to copy line by line.</p>
+  <div class="thm"><span class="name">Lemma F (accumulator of fold-@).</span> <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code></div>
+  <p>Matches what he said: induction on LL; the base case gets stuck and needs the lemma <code>L @ nil = L</code> ("lemma A", from generic LIST); the induction case uses the IH twice and associativity of <code>_@_</code> (<span class="quote">"you can find the proof on lecture notes and you can use it without proving it again"</span>), and <span class="quote">"this pair of parentheses is very important."</span></p>
+  <details><summary>Show the proof</summary><div class="body">
+  <p>Proof by structural induction on LL. Let <code>l, l2</code> be fresh constants of QidList and <code>ll</code> a fresh constant of QidListList.</p>
+  <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil, l2) = l2 @ fold-@(qll-nil, ql-nil)</code></p>
+  <div class="trace">
+<div class="row"><span>fold-@(qll-nil, l2)</span><span></span></div>
+<div class="row"><span>→ l2</span><span class="by">by [f@1]</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>l2 @ fold-@(qll-nil, ql-nil)</span><span></span></div>
+<div class="row"><span>→ l2 @ ql-nil</span><span class="by">by [f@1]</span></div>
+<div class="row"><span>→ l2</span><span class="by">by (lemma A: L @ nil = L)</span></div>
+  </div>
+  <p class="small">No program equation rewrites <code>l2 @ ql-nil</code>; that is why lemma A is needed. Its proof is in step 6.</p>
+  <p><b>II. Induction case.</b> WTS: <code>fold-@(l | ll, l2) = l2 @ fold-@(l | ll, ql-nil)</code><br>IH: <code>fold-@(ll, L2) = L2 @ fold-@(ll, ql-nil)</code> (L2 stays a variable)</p>
+  <div class="trace">
+<div class="row"><span>fold-@(l | ll, l2)</span><span></span></div>
+<div class="row"><span>→ fold-@(ll, l2 @ l)</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ (l2 @ l) @ fold-@(ll, ql-nil)</span><span class="by">by (IH)</span></div>
+<div class="row"><span>→ l2 @ (l @ fold-@(ll, ql-nil))</span><span class="by">by (assoc@)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>l2 @ fold-@(l | ll, ql-nil)</span><span></span></div>
+<div class="row"><span>→ l2 @ fold-@(ll, ql-nil @ l)</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ l2 @ fold-@(ll, l)</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ l2 @ (l @ fold-@(ll, ql-nil))</span><span class="by">by (IH)</span></div>
+<div class="eq">Both sides reach the same term.</div>
+  </div>
+  <p class="qed">∎</p>
+  </div></details>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Proof 2 from the tutorial</h2>
+  <p>He said: <span class="quote">"This proof is a bit more straightforward than the previous one; this proof never uses any other lemmas."</span> The fold-@ equation that fits this (and that the likely exam theorem needs) is:</p>
+  <div class="thm"><span class="name">Lemma G (fold-@ over concatenation).</span> <code>fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</code></div>
+  <p class="small">The exact second equation is not readable in the recording. If your classmates' notes show a different one, prove that one with the same method.</p>
+  <details><summary>Show the proof</summary><div class="body">
+  <p>Proof by structural induction on LL1 (the first argument of <code>_@_</code>). Let <code>l, l1</code> be fresh constants of QidList and <code>ll1, ll2</code> fresh constants of QidListList.</p>
+  <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil @ ll2, l) = fold-@(ll2, fold-@(qll-nil, l))</code></p>
+  <div class="trace">
+<div class="row"><span>fold-@(qll-nil @ ll2, l)</span><span></span></div>
+<div class="row"><span>→ fold-@(ll2, l)</span><span class="by">by [@1]</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>fold-@(ll2, fold-@(qll-nil, l))</span><span></span></div>
+<div class="row"><span>→ fold-@(ll2, l)</span><span class="by">by [f@1]</span></div>
+  </div>
+  <p><b>II. Induction case.</b> WTS: <code>fold-@((l1 | ll1) @ ll2, l) = fold-@(ll2, fold-@(l1 | ll1, l))</code><br>IH: <code>fold-@(ll1 @ LL2, L) = fold-@(LL2, fold-@(ll1, L))</code></p>
+  <div class="trace">
+<div class="row"><span>fold-@((l1 | ll1) @ ll2, l)</span><span></span></div>
+<div class="row"><span>→ fold-@(l1 | (ll1 @ ll2), l)</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ fold-@(ll1 @ ll2, l @ l1)</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ fold-@(ll2, fold-@(ll1, l @ l1))</span><span class="by">by (IH)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>fold-@(ll2, fold-@(l1 | ll1, l))</span><span></span></div>
+<div class="row"><span>→ fold-@(ll2, fold-@(ll1, l @ l1))</span><span class="by">by [f@2]</span></div>
+<div class="eq">Same term. Note the IH is used with L := l @ l1, which is why L must stay a variable.</div>
+  </div>
+  <p class="qed">∎</p>
+  </div></details>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Homework 12, exercise 2 (he wrote this three times)</h2>
+  <div class="hint"><b class="t">Biggest hint in the video</b>He wrote "Exercise 2 of homework 12" on the board <b>three times</b> and said <span class="quote">"three times means very important… please guess my intention."</span> He also said the two tutorial equations are lemmas related to it. Know every proof in this step by heart.</div>
+  <p>Homework 12, exercise 2: prove <code>rev(rev(L)) = L</code> for all lists L. It needs two lemmas. Here <code>rev</code> is the generic one from step 1 (<span class="quote">"our function name is rev, not rev1"</span>), so these hold for QidList and QidListList.</p>
+
+  <div class="thm"><span class="name">Lemma A.</span> <code>L @ nil = L</code></div>
+  <details><summary>Show the proof (no other lemmas)</summary><div class="body">
+  <p>Proof by structural induction on L. Let <code>e</code> be a fresh constant of Elt.E and <code>l</code> a fresh constant of List.</p>
+  <p><b>I. Base case.</b> WTS: <code>nil @ nil = nil</code></p>
+  <div class="trace"><div class="row"><span>nil @ nil → nil</span><span class="by">by [@1]</span></div></div>
+  <p><b>II. Induction case.</b> WTS: <code>(e | l) @ nil = e | l</code>. IH: <code>l @ nil = l</code></p>
+  <div class="trace">
+<div class="row"><span>(e | l) @ nil</span><span></span></div>
+<div class="row"><span>→ e | (l @ nil)</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ e | l</span><span class="by">by (IH)</span></div>
+  </div><p class="qed">∎</p></div></details>
+
+  <div class="thm"><span class="name">Associativity (assoc@).</span> <code>(L1 @ L2) @ L3 = L1 @ (L2 @ L3)</code> — proved in lecture 12; cite it, no need to reprove.</div>
+
+  <div class="thm"><span class="name">Lemma R (rev over @).</span> <code>rev(L1 @ L2) = rev(L2) @ rev(L1)</code></div>
+  <details><summary>Show the proof (uses lemma A and assoc@)</summary><div class="body">
+  <p>Proof by structural induction on L1. Let <code>e</code> be a fresh constant of Elt.E and <code>l1, l2</code> fresh constants of List.</p>
+  <p><b>I. Base case.</b> WTS: <code>rev(nil @ l2) = rev(l2) @ rev(nil)</code></p>
+  <div class="trace">
+<div class="row"><span>rev(nil @ l2) → rev(l2)</span><span class="by">by [@1]</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>rev(l2) @ rev(nil)</span><span></span></div>
+<div class="row"><span>→ rev(l2) @ nil</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ rev(l2)</span><span class="by">by (lemma A)</span></div>
+  </div>
+  <p><b>II. Induction case.</b> WTS: <code>rev((e | l1) @ l2) = rev(l2) @ rev(e | l1)</code>. IH: <code>rev(l1 @ L2) = rev(L2) @ rev(l1)</code></p>
+  <div class="trace">
+<div class="row"><span>rev((e | l1) @ l2)</span><span></span></div>
+<div class="row"><span>→ rev(e | (l1 @ l2))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ rev(l1 @ l2) @ (e | nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ (rev(l2) @ rev(l1)) @ (e | nil)</span><span class="by">by (IH)</span></div>
+<div class="row"><span>→ rev(l2) @ (rev(l1) @ (e | nil))</span><span class="by">by (assoc@)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>rev(l2) @ rev(e | l1)</span><span></span></div>
+<div class="row"><span>→ rev(l2) @ (rev(l1) @ (e | nil))</span><span class="by">by [rev2]</span></div>
+  </div><p class="qed">∎</p></div></details>
+
+  <div class="thm"><span class="name">Theorem (HW12 ex. 2).</span> <code>rev(rev(L)) = L</code></div>
+  <details><summary>Show the proof (uses lemma R)</summary><div class="body">
+  <p>Proof by structural induction on L. Let <code>e</code> be a fresh constant of Elt.E and <code>l</code> a fresh constant of List.</p>
+  <p><b>I. Base case.</b> WTS: <code>rev(rev(nil)) = nil</code></p>
+  <div class="trace">
+<div class="row"><span>rev(rev(nil))</span><span></span></div>
+<div class="row"><span>→ rev(nil)</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ nil</span><span class="by">by [rev1]</span></div>
+  </div>
+  <p><b>II. Induction case.</b> WTS: <code>rev(rev(e | l)) = e | l</code>. IH: <code>rev(rev(l)) = l</code></p>
+  <div class="trace">
+<div class="row"><span>rev(rev(e | l))</span><span></span></div>
+<div class="row"><span>→ rev(rev(l) @ (e | nil))</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ rev(e | nil) @ rev(rev(l))</span><span class="by">by (lemma R)</span></div>
+<div class="row"><span>→ rev(e | nil) @ l</span><span class="by">by (IH)</span></div>
+<div class="row"><span>→ (rev(nil) @ (e | nil)) @ l</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ (nil @ (e | nil)) @ l</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ (e | nil) @ l</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ e | (nil @ l)</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ e | l</span><span class="by">by [@1]</span></div>
+  </div><p class="qed">∎</p>
+  <p class="small">Alternative lemma some students used: <code>rev(L @ (E | nil)) = E | rev(L)</code>. Either is fine; he said "it depends on what lemma you use."</p></div></details>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Likely exam problems</h2>
+  <p>He gave two equations in the tutorial and said <span class="quote">"All of you understand my intention."</span> He also said asking an AI to generate candidate proof problems from this program and practicing them by hand is a good way to prepare. These are the strongest candidates. Try each on paper first.</p>
+
+  <div class="thm"><span class="name">T1 (main candidate, from the 75–80 min hint).</span> <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code></div>
+  <details><summary>Show the proof (uses F, G, R)</summary><div class="body">
+  <p>Proof by structural induction on LL. Let <code>l</code> be a fresh constant of QidList and <code>ll</code> a fresh constant of QidListList.</p>
+  <p><b>I. Base case.</b> WTS: <code>rev(fold-@(qll-nil, ql-nil)) = fold-@(rev(map-rev(qll-nil)), ql-nil)</code></p>
+  <div class="trace">
+<div class="row"><span>rev(fold-@(qll-nil, ql-nil))</span><span></span></div>
+<div class="row"><span>→ rev(ql-nil)</span><span class="by">by [f@1]</span></div>
+<div class="row"><span>→ ql-nil</span><span class="by">by [rev1]</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>fold-@(rev(map-rev(qll-nil)), ql-nil)</span><span></span></div>
+<div class="row"><span>→ fold-@(rev(qll-nil), ql-nil)</span><span class="by">by [mr1]</span></div>
+<div class="row"><span>→ fold-@(qll-nil, ql-nil)</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ ql-nil</span><span class="by">by [f@1]</span></div>
+  </div>
+  <p><b>II. Induction case.</b> WTS: <code>rev(fold-@(l | ll, ql-nil)) = fold-@(rev(map-rev(l | ll)), ql-nil)</code><br>IH: <code>rev(fold-@(ll, ql-nil)) = fold-@(rev(map-rev(ll)), ql-nil)</code></p>
+  <div class="trace">
+<div class="row"><span>rev(fold-@(l | ll, ql-nil))</span><span></span></div>
+<div class="row"><span>→ rev(fold-@(ll, ql-nil @ l))</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ rev(fold-@(ll, l))</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ rev(l @ fold-@(ll, ql-nil))</span><span class="by">by (lemma F)</span></div>
+<div class="row"><span>→ rev(fold-@(ll, ql-nil)) @ rev(l)</span><span class="by">by (lemma R)</span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)</span><span class="by">by (IH)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>fold-@(rev(map-rev(l | ll)), ql-nil)</span><span></span></div>
+<div class="row"><span>→ fold-@(rev(rev(l) | map-rev(ll)), ql-nil)</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(ll)) @ (rev(l) | qll-nil), ql-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ fold-@(rev(l) | qll-nil, fold-@(rev(map-rev(ll)), ql-nil))</span><span class="by">by (lemma G)</span></div>
+<div class="row"><span>→ fold-@(qll-nil, fold-@(rev(map-rev(ll)), ql-nil) @ rev(l))</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)</span><span class="by">by [f@1]</span></div>
+<div class="eq">Same term.</div>
+  </div><p class="qed">∎</p>
+  <p class="small">Note: lemma R is used on QidList here, and [rev2] on QidListList. Both come from the one generic LIST module.</p></div></details>
+
+  <div class="thm"><span class="name">T2.</span> <code>map-rev(map-rev(LL)) = LL</code></div>
+  <details><summary>Show the proof (uses rev(rev(L)) = L from HW12)</summary><div class="body">
+  <p>Induction on LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
+  <p><b>I.</b> <code>map-rev(map-rev(qll-nil)) → map-rev(qll-nil)</code> by [mr1] <code>→ qll-nil</code> by [mr1]. ✓</p>
+  <p><b>II.</b> IH: <code>map-rev(map-rev(ll)) = ll</code></p>
+  <div class="trace">
+<div class="row"><span>map-rev(map-rev(l | ll))</span><span></span></div>
+<div class="row"><span>→ map-rev(rev(l) | map-rev(ll))</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ rev(rev(l)) | map-rev(map-rev(ll))</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ l | map-rev(map-rev(ll))</span><span class="by">by (HW12: rev(rev(L)) = L)</span></div>
+<div class="row"><span>→ l | ll</span><span class="by">by (IH)</span></div>
+  </div><p class="qed">∎</p></div></details>
+
+  <div class="thm"><span class="name">T3.</span> <code>map-rev(LL1 @ LL2) = map-rev(LL1) @ map-rev(LL2)</code></div>
+  <details><summary>Show the proof (no lemmas)</summary><div class="body">
+  <p>Induction on LL1; fresh <code>l</code> : QidList, <code>ll1, ll2</code> : QidListList.</p>
+  <p><b>I.</b> <code>map-rev(qll-nil @ ll2) → map-rev(ll2)</code> by [@1]; <code>map-rev(qll-nil) @ map-rev(ll2) → qll-nil @ map-rev(ll2)</code> by [mr1] <code>→ map-rev(ll2)</code> by [@1]. ✓</p>
+  <p><b>II.</b> IH: <code>map-rev(ll1 @ LL2) = map-rev(ll1) @ map-rev(LL2)</code></p>
+  <div class="trace">
+<div class="row"><span>map-rev((l | ll1) @ ll2)</span><span></span></div>
+<div class="row"><span>→ map-rev(l | (ll1 @ ll2))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ rev(l) | map-rev(ll1 @ ll2)</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ rev(l) | (map-rev(ll1) @ map-rev(ll2))</span><span class="by">by (IH)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>map-rev(l | ll1) @ map-rev(ll2)</span><span></span></div>
+<div class="row"><span>→ (rev(l) | map-rev(ll1)) @ map-rev(ll2)</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ rev(l) | (map-rev(ll1) @ map-rev(ll2))</span><span class="by">by [@2]</span></div>
+  </div><p class="qed">∎</p></div></details>
+
+  <div class="thm"><span class="name">T4.</span> <code>rev(map-rev(LL)) = map-rev(rev(LL))</code></div>
+  <details><summary>Show the proof (uses T3)</summary><div class="body">
+  <p>Induction on LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
+  <p><b>I.</b> <code>rev(map-rev(qll-nil)) → rev(qll-nil) → qll-nil</code> by [mr1], [rev1]; <code>map-rev(rev(qll-nil)) → map-rev(qll-nil) → qll-nil</code> by [rev1], [mr1]. ✓</p>
+  <p><b>II.</b> IH: <code>rev(map-rev(ll)) = map-rev(rev(ll))</code></p>
+  <div class="trace">
+<div class="row"><span>rev(map-rev(l | ll))</span><span></span></div>
+<div class="row"><span>→ rev(rev(l) | map-rev(ll))</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ rev(map-rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ map-rev(rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by (IH)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>map-rev(rev(l | ll))</span><span></span></div>
+<div class="row"><span>→ map-rev(rev(ll) @ (l | qll-nil))</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ map-rev(rev(ll)) @ map-rev(l | qll-nil)</span><span class="by">by (T3)</span></div>
+<div class="row"><span>→ map-rev(rev(ll)) @ (rev(l) | map-rev(qll-nil))</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ map-rev(rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by [mr1]</span></div>
+  </div><p class="qed">∎</p></div></details>
+
+  <div class="hint"><b class="t">Practice the way he suggested</b>Before Tuesday, handwrite F, G, A, R, rev(rev(L)) = L and T1–T4 in your notes in exact course format, then bring the printed program and those notes. In the exam, you can cite any lemma you prove in your answer, plus anything proved in the lecture notes.</div>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Lecture notes 1–12 in one page</h2>
+  <p class="small">The tutorial focused on lectures 3, 4, 11 and 12. The rest is background you need to read the program.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Topic</th><th>What to know for the exam</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sorts, operators, terms, equations</td><td>Read <code>op f : S1 S2 -> S</code>, <code>var</code>, <code>eq</code>, <code>red</code>, <code>open … close</code>. Sorts are sets, e.g. NzNat ⊂ Nat.</td></tr>
+      <tr><td>2</td><td>Modules, order-sorted, lists of Nat</td><td><code>mod!</code>, imports <code>pr(…)</code>, subsorts <code>[Nil NnNatList &lt; NatList]</code>, <code>{constr}</code> constructors, <code>_|_</code> and <code>_@_</code>.</td></tr>
+      <tr><td>3</td><td>Term rewriting</td><td>Pattern match = find a substitution σ with σ(pattern) = term; sub-terms and positions; redex (instance of an equation's left side) and contractum; one-step rewrite; reduction; traces. <b>Used directly in exam traces.</b></td></tr>
+      <tr><td>4</td><td>Parameterized modules</td><td><code>mod! LIST(E :: TRIV)</code>, <code>Elt.E</code>, instantiation <code>LIST(QID)</code>, renaming <code>* {sort List -> QidList, op nil -> ql-nil}</code>. <b>This is how the exam program is built.</b></td></tr>
+      <tr><td>5</td><td>Tables (maps)</td><td>Key/value lists with lookup and update by pattern matching.</td></tr>
+      <tr><td>6</td><td>Infinite lists, E-strategy</td><td>Local strategy <code>{strat: (1 0)}</code> (eager: argument first) vs <code>{strat: (0 1 0)}</code> (try the top first, lazy). Sieve of Eratosthenes, Hamming's problem.</td></tr>
+      <tr><td>7</td><td>Multisets</td><td>Operators with <code>{assoc comm}</code> attributes; matching modulo AC.</td></tr>
+      <tr><td>8–10</td><td>Minila: interpreter, VM, compiler</td><td>An abstract syntax tree for a small language; interpreter = evaluate the tree; VM = stack machine instructions; compiler = tree → instructions; correctness = interpret(p) equals run(compile(p)).</td></tr>
+      <tr><td>11</td><td>Verification on natural numbers</td><td>Peano <code>0, s(X)</code>; induction on X: base <code>0</code>, step <code>s(x)</code>; assoc/comm of + and *; tail-recursive factorial with a generalized lemma.</td></tr>
+      <tr><td>12</td><td>Verification on lists</td><td>Induction on L: base <code>nil</code>, step <code>e | l</code>; assoc@; rev1 = rev2 via lemma <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code> (the "make it generic" step). Exercise 2: <code>rev(rev(L)) = L</code>. <b>Core of the exam.</b></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Lecture 12's tail-recursive reverse (pattern to copy)</h3>
+  <p>The stuck terms were <code>sr2(l1, nil) @ (e | nil)</code> and <code>sr2(l1, e | nil)</code>. The direct lemma <code>sr2(L1, E | nil) = sr2(L1, nil) @ (E | nil)</code> is too specific (singleton), so make it generic: <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code>. Lemma F in step 4 follows the same idea: <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code>.</p>
+</section>
+
+<section id="ask-sec">
+  <h2><span class="n">?</span>Ask Claude</h2>
+  <div id="ask" style="display:flex;flex-direction:column;gap:10px">
+    <label for="q" class="small">Type your question, then tap "Send to Claude". GitHub opens with your question filled in; tap <b>Submit new issue</b> (you must be logged in to GitHub). Claude checks every 10 minutes and the answer appears below. Reload this page to see it.</label>
+    <textarea id="q" placeholder="e.g. In Lemma F, why does L2 stay a variable in the IH?"></textarea>
+    <div class="btns">
+      <button id="send" type="button">Send to Claude</button>
+      <button id="copy" type="button" class="ghost">Copy question + guide for another AI</button>
+    </div>
+    <p id="status" class="small" role="status"></p>
+    <h3>Answers</h3>
+    <div id="log" aria-live="polite"><p class="small">Loading answers…</p></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const q = $('#q'), status = $('#status'), log = $('#log');
+  const REPO = 'nightfury1103/nightfury1103.github.io';
+  function guideText(){
+    const parts = [];
+    document.querySelectorAll('main > section:not(#ask-sec), main > header').forEach(s => parts.push(s.innerText));
+    return parts.join('\n\n').slice(0, 60000);
+  }
+  const SYS = 'You are a patient tutor for the JAIST I217 Functional Programming (CafeOBJ) final exam. The student is studying from the guide below. Answer clearly and briefly; write proofs in the exact course format (Proof by structural induction on X, fresh constants, I. Base case, II. Induction case, WTS, IH, two reduction traces with "by [label]", end box).\n\n=== GUIDE ===\n';
+  $('#send').addEventListener('click', () => {
+    const text = q.value.trim();
+    if(!text){ status.textContent = 'Type a question first.'; return; }
+    const title = '[FP] ' + text.replace(/\s+/g,' ').slice(0, 70);
+    const url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
+    window.location.href = url;
+  });
+  $('#copy').addEventListener('click', async () => {
+    const payload = SYS + guideText() + '\n=== QUESTION ===\n' + (q.value.trim() || '(type your question here)');
+    try { await navigator.clipboard.writeText(payload); status.textContent = 'Copied. Paste it into claude.ai, ChatGPT or Gemini.'; }
+    catch(e){ q.value = payload; q.focus(); q.select(); status.textContent = 'Copy was blocked. The text is now selected in the box; copy it manually.'; }
+  });
+  function add(cls, text){ const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text; log.appendChild(d); }
+  fetch('answers.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).then(items => {
+    log.textContent = '';
+    if(!items.length){ log.innerHTML = '<p class="small">No answers yet. Your questions and Claude\'s answers will appear here, newest first.</p>'; return; }
+    items.slice().reverse().forEach(it => { add('q', 'Q (#' + it.issue + '): ' + it.question); add('a', it.answer); });
+  }).catch(() => { log.innerHTML = '<p class="small">Answers could not be loaded. Check your connection and reload.</p>'; });
+})();
+</script>
+
+</body>
+</html>
