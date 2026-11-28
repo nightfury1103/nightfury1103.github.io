@@ -1,1 +1,7 @@
-[]
+[
+ {
+  "issue": 2,
+  "question": "Được ghi mấy trang cheatsheet và bắt buộc ghi bằng tay hay có thể gõ máy?",
+  "answer": "Số trang: không giới hạn. Sau giờ học (phút 100:11) có bạn hỏi \"How many pages of notes?\", thầy trả lời: \"Any number. No limitation.\" Điều kiện duy nhất là phải là giấy (\"Only paper materials\").\n\nGõ máy rồi in ra: được. Thầy nói mọi thứ in trên giấy đều dùng được (\"any printed things\"), kể cả ảnh chụp bằng điện thoại đã in ra (phút 72:43). Thứ bị cấm là thiết bị điện tử: điện thoại, laptop, máy tính bảng.\n\nTuy vậy, thầy KHUYÊN tự tay chép các bài chứng minh vào vở (phút 74:41 và 81:00): \"you need to write all of them on your notes\". Đó là lời khuyên để học cho thuộc, không phải quy định. Cách nên làm:\n1. In chương trình của đề (bước 1) và các chứng minh đã có (bước 4–7) để mang vào phòng thi.\n2. Tự tay chép lại ít nhất các chứng minh: L @ nil = L, rev(L1 @ L2) = rev(L2) @ rev(L1), rev(rev(L)) = L, và hai bổ đề fold-@ của buổi học. Chép tay giúp bạn quen format, nên khi thi viết nhanh và đúng hơn.\n\nLưu ý: bài làm trong phòng thi phải viết tay hoàn toàn. Không có máy tính và không chạy CafeOBJ (phút 100:40)."
+ }
+]
