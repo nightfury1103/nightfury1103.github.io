@@ -81,6 +81,11 @@ button:disabled{opacity:.5;cursor:default}
 .msg.a{background:var(--code-bg);border:1px solid var(--line);font-size:.95rem}
 .small{font-size:.85rem;color:var(--muted)}
 .cta{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
+.focus{gap:14px}
+.focus li{display:flex;flex-direction:column;gap:4px}
+.focus label{cursor:pointer}
+.focus input{width:1.1em;height:1.1em;vertical-align:-2px;accent-color:var(--accent)}
+.focus li.done>label b{text-decoration:line-through;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 </style>
@@ -95,8 +100,45 @@ html{scroll-behavior:smooth}
 </header>
 
 <nav class="steps" aria-label="Các bước">
-  <a href="#s0">0 Quy định thi</a><a href="#start">★ Học từ số 0</a><a href="#s1">1 Chương trình</a><a href="#s2">2 Reduction trace</a><a href="#s3">3 Format chứng minh</a><a href="#s4">4 Chứng minh 1</a><a href="#s5">5 Chứng minh 2</a><a href="#s6">6 Bổ đề HW12</a><a href="#s7">7 Đề dự đoán</a><a href="#s8">8 Bài giảng 1–12</a><a href="#s9">9 Luyện thêm</a><a href="#ask-sec">Hỏi Claude</a>
+  <a href="#focus">! Thầy dặn</a><a href="#s0">0 Quy định thi</a><a href="#start">★ Học từ số 0</a><a href="#s1">1 Chương trình</a><a href="#s2">2 Reduction trace</a><a href="#s3">3 Format chứng minh</a><a href="#s4">4 Chứng minh 1</a><a href="#s5">5 Chứng minh 2</a><a href="#s6">6 Bổ đề HW12</a><a href="#s7">7 Đề dự đoán</a><a href="#s8">8 Bài giảng 1–12</a><a href="#s9">9 Luyện thêm</a><a href="#ask-sec">Hỏi Claude</a>
 </nav>
+
+<section id="focus">
+  <h2><span class="n">!</span>Thầy dặn ôn những gì (tập trung vào đây)</h2>
+  <p>Đây là mọi điều thầy dặn trong buổi tutorial, theo thứ tự quan trọng. Bấm mốc phút để nghe đúng lời thầy; bấm "Ôn ở đây" để tới phần tương ứng. Làm xong thì đánh dấu ô.</p>
+  <ol class="focus">
+    <li><label><input type="checkbox" id="f1"> <b>Thuộc Homework 12, bài 2: rev(rev(L)) = L và hai bổ đề của nó.</b></label>
+      <p>Thầy viết "Exercise 2 of homework 12" <b>ba lần</b>: <span class="quote">"three times means very important… please guess my intention."</span> Trên bảng có đúng ba phương trình: <code>rev(rev(L)) = L</code>, <code>rev(L1 @ L2) = rev(L2) @ rev(L1)</code>, <code>L @ nil = L</code>.</p>
+      <p class="small"><a href="video.html#t4251">Nghe 70:51</a> · <a href="video.html#t4983">83:03</a> · <a href="video.html#t5656">94:16</a> · <a href="#s6">Ôn ở đây (bước 6)</a></p></li>
+    <li><label><input type="checkbox" id="f2"> <b>Tự làm lại hai chứng minh của buổi học.</b></label>
+      <p><code>fold-@(LL, L) = L @ fold-@(LL, ql-nil)</code> và <code>fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</code>. Thầy bảo cả lớp tự làm trước rồi mới chữa: <span class="quote">"Please try to do yourself first."</span> và <span class="quote">"Today I give you two equations. All of you understand my intention?"</span></p>
+      <p class="small"><a href="video.html#t1105">Nghe 18:25</a> · <a href="video.html#t2896">48:16</a> · <a href="video.html#t5607">93:27</a> · <a href="#s4">Ôn ở đây (bước 4–5)</a></p></li>
+    <li><label><input type="checkbox" id="f3"> <b>Đọc hiểu được chương trình trên màn hình; chụp và in ra.</b></label>
+      <p><span class="quote">"Take photo… print it. That's paper material. You can use it."</span> Không đọc được chương trình thì không làm được bài. Đề chỉ tới mức list của list.</p>
+      <p class="small"><a href="video.html#t300">Nghe 05:00</a> · <a href="video.html#t5356">89:16</a> · <a href="#s1">Ôn ở đây (bước 1)</a></p></li>
+    <li><label><input type="checkbox" id="f4"> <b>Dùng AI sinh đề từ chương trình này, rồi tự tay chứng minh và chép vào vở.</b></label>
+      <p><span class="quote">"Feed this into AI, asking AI please give me several possible proof problems… and please prove them… but you need to write all of them on your notes."</span> Các đề T1–T4, P5 trong trang này chính là việc đó.</p>
+      <p class="small"><a href="video.html#t4430">Nghe 73:50</a> · <a href="video.html#t4838">80:38</a> · <a href="#s7">Ôn ở đây (bước 7)</a></p></li>
+    <li><label><input type="checkbox" id="f5"> <b>Hiểu ví dụ list cụ thể: rev, map-rev, fold-@ cho cùng phần tử, cùng thứ tự.</b></label>
+      <p>Thầy tính <code>rev</code> và <code>map-rev</code> trên [[a,b],[c],[d,e]], rồi hỏi: <span class="quote">"What makes it exactly the same?"</span> Đây là gợi ý cho định lý T1.</p>
+      <p class="small"><a href="video.html#t4518">Nghe 75:18</a> · <a href="#s2">Ôn ở đây (bước 2)</a> · <a href="#s7">T1 (bước 7)</a></p></li>
+    <li><label><input type="checkbox" id="f6"> <b>Viết reduction trace thật chặt chẽ.</b></label>
+      <p><span class="quote">"I believe all of you are able to write reduction traces very rigorously. Don't forget underscore."</span> Ngoặc phải đúng: <span class="quote">"This pair of parentheses is very important. If you don't write it, your answer is incorrect."</span></p>
+      <p class="small"><a href="video.html#t521">Nghe 08:41</a> · <a href="video.html#t2597">43:17</a> · <a href="video.html#t4586">76:26</a> · <a href="#s2">Ôn ở đây (bước 2)</a></p></li>
+    <li><label><input type="checkbox" id="f7"> <b>Viết đúng format chứng minh của môn.</b></label>
+      <p>"Proof by structural induction on …", fresh constant, base case, induction case, WTS, IH (được viết tắt), ô vuông kết thúc.</p>
+      <p class="small"><a href="video.html#t4870">Nghe 81:10</a> · <a href="#s3">Ôn ở đây (bước 3)</a></p></li>
+    <li><label><input type="checkbox" id="f8"> <b>Nắm chiến lược: chọn biến quy nạp, tìm bổ đề, tổng quát hóa.</b></label>
+      <p>Hai trace không gặp nhau → nối bằng một phương trình, đổi fresh constant thành biến; quá cụ thể (list một phần tử / rỗng) → tổng quát hóa. Biến quy nạp = đối số mà hàm chia trường hợp rỗng / không rỗng.</p>
+      <p class="small"><a href="video.html#t5043">Nghe 84:03</a> · <a href="video.html#t5155">85:55</a> · <a href="#s3">Ôn ở đây (bước 3)</a></p></li>
+    <li><label><input type="checkbox" id="f9"> <b>Chỉ dùng phương trình từ trái sang phải.</b></label>
+      <p>Áp dụng cho phương trình của chương trình, bổ đề, assoc@ và IH. Thầy: về toán thì đúng, nhưng trong môn này chiều ngược lại không được chấp nhận.</p>
+      <p class="small"><a href="video.html#t5962">Nghe 99:22</a> · <a href="#s3">Ôn ở đây (bước 3)</a></p></li>
+    <li><label><input type="checkbox" id="f10"> <b>Chuẩn bị vở ghi; khi thi viết rõ, không tẩy.</b></label>
+      <p><span class="quote">"Your notes will help you a lot."</span> Ghi chép không giới hạn trang, chỉ cần là giấy. Viết sai thì gạch đi; viết rõ để thầy đọc được.</p>
+      <p class="small"><a href="video.html#t4345">Nghe 72:25</a> · <a href="video.html#t5443">90:43</a> · <a href="video.html#t6011">100:11</a> · <a href="#s0">Quy định thi (bước 0)</a></p></li>
+  </ol>
+</section>
 
 <section id="s0">
   <h2><span class="n">0</span>Kỳ thi như thế nào</h2>
@@ -646,6 +688,12 @@ mod! QID-LIST-LIST {
   const $ = s => document.querySelector(s);
   const q = $('#q'), status = $('#status'), log = $('#log');
   const REPO = 'nightfury1103/nightfury1103.github.io';
+  document.querySelectorAll('.focus input[type=checkbox]').forEach(cb => {
+    try { cb.checked = localStorage.getItem('fp-'+cb.id) === '1'; } catch(e){}
+    const li = cb.closest('li'); li.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', () => { li.classList.toggle('done', cb.checked); try { localStorage.setItem('fp-'+cb.id, cb.checked ? '1' : '0'); } catch(e){} });
+  });
+
   function guideText(){
     const parts = [];
     document.querySelectorAll('main > section:not(#ask-sec), main > header').forEach(s => parts.push(s.innerText));

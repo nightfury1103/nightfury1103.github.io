@@ -105,6 +105,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   const au = document.getElementById('au'), now = document.getElementById('now');
   const fmt = t => { const m=Math.floor(t/60), s=Math.floor(t%60); return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
   function jump(t){ try{ au.currentTime = t; const p = au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} now.textContent = 'Đang nghe từ ' + fmt(t); }
+  const m = location.hash.match(/^#t(\d+)$/);
+  if(m){ const t=+m[1]; au.addEventListener('loadedmetadata', () => { au.currentTime = t; }, {once:true}); try{ au.load(); }catch(e){} now.textContent = 'Bấm ▶ để nghe từ ' + fmt(t); }
   const chBox = document.getElementById('chapters');
   CH.forEach(([t,title,body,key]) => {
     const d = document.createElement('div'); d.className='ch';
