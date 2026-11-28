@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I217 Tutorial Replay</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%}
+/* Layout: sticky player bar on top, chapters then transcript in one column */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#dde2e9;
+  --accent:#2f5d9e; --accent-soft:#e6eef9; --hint:#9a5b00; --hint-soft:#fff3dd; --now:#fff0c2;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414; --now:#3a3115; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414; --now:#3a3115; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding-block:16px 80px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:1.6rem;margin:0}
+h2{font-size:1.2rem;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+audio{width:100%}
+.small{font-size:.85rem;color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch button,.ln button{font-family:var(--f-mono);font-size:.85rem;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;cursor:pointer}
+.ch b{display:block}
+.ch .key{background:var(--hint-soft);border-left:3px solid var(--hint);padding:4px 8px;border-radius:4px;margin-top:4px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:4px 6px;border-radius:6px}
+.ln.now{background:var(--now)}
+.ln span{overflow-wrap:anywhere}
+.gap{color:var(--muted);font-style:italic;font-size:.85rem;padding:2px 6px}
+code{font-family:var(--f-mono);font-size:.9em}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <p><a href="index.html">← Về trang ôn thi</a></p>
+    <h1>Nghe lại buổi Tutorial Hour (26/11)</h1>
+    <p class="small">Chỉ có tiếng (camera quá xa, bảng không đọc được; ảnh bảng đã có trong trang ôn thi). Transcript tạo tự động bằng Whisper rồi sửa các lỗi nghe nhầm rõ ràng; một vài câu vẫn có thể sai. Những khoảng im lặng dài là lúc thầy viết bảng.</p>
+  </header>
+  <div class="bar">
+    <audio id="au" controls preload="metadata" src="tutorial.m4a"></audio>
+    <p class="small" id="now">Bấm vào mốc thời gian bất kỳ để nghe từ đó.</p>
+  </div>
+
+  <section>
+    <h2>Các phần của buổi học (tóm tắt tiếng Việt)</h2>
+    <div id="chapters"></div>
+  </section>
+
+  <section>
+    <h2>Transcript đầy đủ (tiếng Anh)</h2>
+    <div id="tx"><p class="small">Đang tải transcript…</p></div>
+  </section>
+</main>
+<script>
+(function(){
+  const CH = [
+    [0,'00:00 Chờ bắt đầu','Phòng học, chưa nói gì.'],
+    [300,'05:00 Chụp ảnh chương trình','Lời khuyên đầu tiên: chụp ảnh chương trình trên màn hình rồi IN ra. Phòng thi cấm điện thoại nhưng được mang giấy. Không đọc hiểu được chương trình thì không làm được bài chứng minh.', 'Chương trình trên màn hình chính là chương trình của đề thi.'],
+    [354,'05:54 Giải thích chương trình','LIST là module generic (có tham số). Thay QID vào được list của QID, đổi tên thành QidList và ql-nil. Thay tiếp QidList vào được list của list, đổi tên QidListList và qll-nil. _@_ và rev định nghĩa một lần nhưng dùng được cho cả hai.'],
+    [521,'08:41 Viết reduction trace trên bảng','Thầy viết trace của rev(LL) với LL = [[a,b],[c],[d,e]] (xem ảnh trong trang ôn thi, bước 2). Có nhiều redex thì chọn cái nào cũng được. Chương trình không có if-then-else.'],
+    [872,'14:32 Phương trình generic dùng cho mọi bản','"Các phương trình định nghĩa trong module generic dùng được cho cả QidList và QidListList." Thầy nói buổi này có quay video để xem lại.'],
+    [1105,'18:25 Hai phương trình cần chứng minh','Thầy viết hai phương trình lên bảng và cho cả lớp tự làm trước: fold-@(LL, L) = L @ fold-@(LL, ql-nil) và fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L)).', 'Hai phương trình này là hai bổ đề cho bài kiểu đề thi.'],
+    [1615,'26:55 Câu hỏi về fold-@','Một bạn hỏi tham số của fold-@: đối số 1 là QidListList, đối số 2 là QidList; list QID rỗng tên là ql-nil.'],
+    [1914,'31:54 Chứng minh 1: fold-@(LL, L) = L @ fold-@(LL, ql-nil)','Quy nạp trên LL (kiểu QidListList). Khai báo fresh constant (chưa biết cần gì thì viết sau). Hai trường hợp: base case và induction case. Được viết tắt W2S/WTS (what to show).'],
+    [2174,'36:14 Base case bị kẹt → bổ đề A','Không có phương trình nào rewrite được l @ ql-nil. Cần bổ đề L @ nil = L — "phần của homework 12". Để chứng minh rev(rev(L)) = L cần rev(L1 @ L2) = rev(L2) @ rev(L1), và để chứng minh cái đó lại cần L @ nil = L. Hàm tên là rev, không phải rev1. Bổ đề cho LIST generic dùng được cho mọi bản.', 'Ba phương trình HW12 này có thể cần trong đề.'],
+    [2371,'39:31 Induction case, ngoặc rất quan trọng','Viết IH, WTS, hai trace. "Cặp ngoặc này rất quan trọng — sai ngoặc là sai bài."'],
+    [2616,'43:36 Có phải chứng minh assoc@ không?','Không. Mọi chứng minh đã có trong lecture notes thì dùng luôn như bổ đề, không cần chứng minh lại (ví dụ tính kết hợp của _@_).'],
+    [2836,'47:16 Kết thúc bằng ô vuông','Nhớ vẽ ô vuông (hoặc QED) để báo hết chứng minh — ô vuông là đơn giản nhất.'],
+    [2896,'48:16 Chứng minh 2: fold-@(LL1 @ LL2, L)','Cho cả lớp tự làm trước. Sau đó thầy viết lên bảng. "Chứng minh này đơn giản hơn, không dùng bổ đề nào khác." Quy nạp trên LL1. Có một chỗ thầy viết sai và tự sửa (63:49).'],
+    [3925,'65:19 Induction case của chứng minh 2','IH: thay biến quy nạp bằng fresh constant. Dùng IH, rồi chuyển sang vế phải.'],
+    [4251,'70:51 "Exercise 2 of homework 12" — viết ba lần','Thầy viết lại bài 2 của homework 12 (rev(rev(L)) = L). "Bài này dùng hai bổ đề." "Hai phương trình hôm nay tương ứng với các bổ đề."', 'Viết ba lần = rất quan trọng. Phải thuộc HW12 bài 2 và các bổ đề của nó.'],
+    [4345,'72:25 Quy định phòng thi','Cấm PC, điện thoại, mọi thiết bị điện tử. Được dùng mọi thứ trên giấy: ảnh chụp đã in, ghi chép. "Ghi chép sẽ giúp các bạn rất nhiều."'],
+    [4430,'73:50 Gợi ý 1: dùng AI để luyện','Đưa chương trình (ảnh đã chụp) cho AI, nhờ AI sinh vài bài chứng minh có thể ra thi, rồi chứng minh chúng. AI giúp được, nhưng phải TỰ TAY chép mọi bài và lời giải vào vở.'],
+    [4518,'75:18 Gợi ý 2: list cụ thể đầu buổi','Quay lại list [[a,b],[c],[d,e]]. map-rev đảo từng list con, rev đảo thứ tự ngoài, nhưng kết quả vẫn là list của list (QidListList), khác sort với QidList. "Cái gì làm nó giống hệt cái này?" — cùng phần tử, cùng thứ tự.', 'Gợi ý mạnh: rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil) (đề dự đoán T1).'],
+    [4795,'79:55 Tổng quát hóa, đưa cho AI','Có thể làm thảo luận này tổng quát với các hàm trên màn hình, đưa cho AI để có ứng viên đề rất tốt.'],
+    [4870,'81:10 Format bắt buộc','Theo đúng format của môn: "Proof by structural induction on …", khai báo fresh constant, base case, induction case, WTS, IH (được viết tắt), ô vuông kết thúc.'],
+    [4931,'82:11 Hỏi đáp: 3 câu hỏi','(1) Chọn biến quy nạp thế nào? (2) Kinh nghiệm tổng quát hóa bổ đề? (3) Trong đề có phải chứng minh lại các bổ đề đó không? — Với câu 3 thầy chỉ nhắc lại: "viết ba lần nghĩa là rất quan trọng, hãy đoán ý tôi".'],
+    [5043,'84:03 Chiến lược tổng quát hóa','Mọi thứ cần chứng minh là phương trình. Viết hai trace. Không gặp nhau thì nối hai term bằng một phương trình, thay fresh constant bằng biến. Nếu quá cụ thể (list một phần tử hoặc rỗng) thì tổng quát hóa thành list bất kỳ.'],
+    [5155,'85:55 Chọn biến quy nạp','Nhìn định nghĩa hàm: đối số nào được chia trường hợp rỗng / không rỗng (số: 0 / khác 0) thì chọn biến ở đó. Với _@_ luôn chọn L1 vì L1 luôn là đối số đầu.'],
+    [5301,'88:21 Vì sao L lại là "phần tử"?','Trong module LIST generic, phần tử có thể là bất cứ gì — kể cả một list. Trong QidListList, mỗi phần tử là một QidList.'],
+    [5356,'89:16 Tối đa là list của list','Không bao giờ có list của list của list. "Hãy đoán ý tôi vì sao tôi cho xem chương trình này." Đọc CafeOBJ khó, nên thầy cho xem trước.'],
+    [5443,'90:43 Giấy thi và cách viết','100 phút là đủ nếu chuẩn bị tốt. Khoảng 6 tờ, 12 mặt. Viết sai thì gạch đi, đừng tẩy. Viết rõ — thầy không đọc được thì tính sai. Đừng vội.'],
+    [5607,'93:27 Có bao nhiêu bài?','Ít bài không có nghĩa là dễ: chỉ một bài mà không gợi ý gì là khó nhất. "Hôm nay tôi cho các bạn hai phương trình. Các bạn hiểu ý tôi." Lại nhắc HW12 bài 2.'],
+    [5693,'94:53 Cách tính điểm','Homework + thi; trên 100 tính 100; từ 60 là đậu. Nếu đã làm homework, khoảng 20 điểm thi là đủ đậu — nhưng cố nhiều hơn. Chuẩn bị vở ghi. Hẹn thứ Ba tuần sau. (Đoạn này nghe không rõ hẳn.)'],
+    [5962,'99:22 Sau giờ: chỉ dùng trái → phải','Một bạn hỏi dùng assoc@ theo chiều phải sang trái được không. Thầy: về toán học thì hoàn toàn đúng, nhưng TRONG MÔN NÀY phương trình chỉ được dùng từ trái sang phải — chiều ngược lại không được chấp nhận.', 'Áp dụng cho mọi phương trình, bổ đề và IH.'],
+    [6011,'100:11 Ghi chép bao nhiêu trang?','Không giới hạn, miễn là giấy. Thi viết tay hoàn toàn, không có máy tính, không chạy CafeOBJ.'],
+  ];
+  const au = document.getElementById('au'), now = document.getElementById('now');
+  const fmt = t => { const m=Math.floor(t/60), s=Math.floor(t%60); return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
+  function jump(t){ try{ au.currentTime = t; const p = au.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} now.textContent = 'Đang nghe từ ' + fmt(t); }
+  const chBox = document.getElementById('chapters');
+  CH.forEach(([t,title,body,key]) => {
+    const d = document.createElement('div'); d.className='ch';
+    const b = document.createElement('button'); b.type='button'; b.textContent = fmt(t); b.addEventListener('click',()=>jump(t));
+    const c = document.createElement('div');
+    const h = document.createElement('b'); h.textContent = title.replace(/^\d+:\d+ /,''); c.appendChild(h);
+    const p = document.createElement('p'); p.textContent = body; c.appendChild(p);
+    if(key){ const k=document.createElement('p'); k.className='key'; k.textContent='★ '+key; c.appendChild(k); }
+    d.appendChild(b); d.appendChild(c); chBox.appendChild(d);
+  });
+  const tx = document.getElementById('tx'); let lines = [];
+  fetch('transcript.json').then(r=>r.json()).then(rows => {
+    tx.textContent=''; let prev=0;
+    rows.forEach(r => {
+      if(r.t - prev > 90){ const g=document.createElement('div'); g.className='gap'; g.textContent='… ' + Math.round((r.t-prev)/60) + ' phút im lặng (thầy viết bảng / lớp tự làm) …'; tx.appendChild(g); }
+      const d=document.createElement('div'); d.className='ln';
+      const b=document.createElement('button'); b.type='button'; b.textContent=fmt(r.t); b.addEventListener('click',()=>jump(r.t));
+      const s=document.createElement('span'); s.textContent=r.x;
+      d.appendChild(b); d.appendChild(s); tx.appendChild(d); lines.push([r.t,d]); prev=r.t;
+    });
+  }).catch(()=>{ tx.innerHTML='<p class="small">Không tải được transcript. Kiểm tra kết nối rồi tải lại trang.</p>'; });
+  let cur=null;
+  au.addEventListener('timeupdate', () => {
+    const t=au.currentTime; let hit=null;
+    for(const [s,d] of lines){ if(s<=t) hit=d; else break; }
+    if(hit!==cur){ if(cur) cur.classList.remove('now'); if(hit) hit.classList.add('now'); cur=hit; }
+  });
+})();
+</script>
+</body>
+</html>

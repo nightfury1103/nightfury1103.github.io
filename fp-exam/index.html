@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -34,7 +34,8 @@ h2{font-size:1.35rem;font-weight:700;display:flex;gap:10px;align-items:baseline}
 h2 .n{font-family:var(--f-mono);color:var(--accent);font-size:1rem}
 h3{font-size:1.05rem;font-weight:600;margin-top:6px}
 p{margin:0}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+a{color:var(--accent)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:60px}
 .lede{color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:99px}
@@ -66,9 +67,8 @@ nav.steps a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2p
 table{border-collapse:collapse;font-size:.9rem;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-/* Ask panel */
 #ask{border-color:var(--accent)}
-#ask textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#ask textarea{width:100%;min-height:90px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);padding:8px 14px;cursor:pointer}
 button.ghost{background:transparent;color:var(--accent)}
@@ -78,41 +78,132 @@ button:disabled{opacity:.5;cursor:default}
 .msg.q{background:var(--accent-soft)}
 .msg.a{background:var(--code-bg);border:1px solid var(--line);font-size:.95rem}
 .small{font-size:.85rem;color:var(--muted)}
-.copybtn{font-size:.8rem;padding:4px 10px;align-self:flex-start}
+.cta{display:inline-block;font-weight:600;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:8px 14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
-section{scroll-margin-top:60px}
 </style>
-
 </head>
 <body>
 <main>
 <header style="display:flex;flex-direction:column;gap:10px">
   <div class="meta"><span class="chip">I217 Functional Programming</span><span class="chip">CafeOBJ</span><span class="chip">JAIST 2026</span></div>
-  <h1>I217 Final Exam Guide</h1>
-  <p class="lede">Built from the tutorial-hour recording (Nov 26) and lecture notes 1–12. Steps 1–7 follow the video in order; step 8 covers the lecture notes. Open each proof, try it on paper first, then compare. Questions go to Claude through the box at the bottom.</p>
+  <h1>Ôn thi cuối kỳ I217</h1>
+  <p class="lede">Soạn từ video buổi Tutorial Hour (26/11) và lecture notes 1–12. Nếu chưa biết gì, đọc phần ★ "Học từ số 0" trước. Bước 1–7 đi theo đúng thứ tự trong video; bước 8 tóm tắt lecture notes; bước 9 là bài luyện thêm. Mỗi chứng minh: tự làm ra giấy trước, rồi mới mở đáp án. Có câu hỏi thì gửi cho Claude ở ô cuối trang.</p>
+  <p><a class="cta" href="video.html">▶ Nghe lại buổi tutorial kèm transcript</a></p>
 </header>
 
-<nav class="steps" aria-label="Steps">
-  <a href="#s0">0 Exam rules</a><a href="#s1">1 Program</a><a href="#s2">2 Traces</a><a href="#s3">3 Proof format</a><a href="#s4">4 Proof 1</a><a href="#s5">5 Proof 2</a><a href="#s6">6 HW12 lemmas</a><a href="#s7">7 Likely exam</a><a href="#s8">8 Lectures 1–12</a><a href="#s9">9 Practice</a><a href="#ask-sec">Ask Claude</a>
+<nav class="steps" aria-label="Các bước">
+  <a href="#s0">0 Quy định thi</a><a href="#start">★ Học từ số 0</a><a href="#s1">1 Chương trình</a><a href="#s2">2 Reduction trace</a><a href="#s3">3 Format chứng minh</a><a href="#s4">4 Chứng minh 1</a><a href="#s5">5 Chứng minh 2</a><a href="#s6">6 Bổ đề HW12</a><a href="#s7">7 Đề dự đoán</a><a href="#s8">8 Bài giảng 1–12</a><a href="#s9">9 Luyện thêm</a><a href="#ask-sec">Hỏi Claude</a>
 </nav>
 
 <section id="s0">
-  <h2><span class="n">0</span>What the exam is</h2>
+  <h2><span class="n">0</span>Kỳ thi như thế nào</h2>
   <ul>
-    <li><b>When:</b> Tuesday Dec 01, 10:50–12:30 (100 minutes). Check whether that slot is the exam or the "Tutorial Hour"; the course page lists both at that time.</li>
-    <li><b>No electronics:</b> phone, PC and any device are not allowed.</li>
-    <li><b>Paper is allowed:</b> any printed material and your own notes. <span class="quote">"Any printed of your pictures taken by your phone can be used at examination. And your notes. I think your notes will help you a lot."</span></li>
-    <li><b>Answer paper:</b> about 12 pages, both sides allowed. If something is wrong, cross it out instead of erasing (saves time).</li>
-    <li><b>Write clearly:</b> <span class="quote">"If I cannot recognize, I need to read your answers as incorrect ones."</span></li>
-    <li><b>Format:</b> mostly proof problems by structural induction on the program in step 1, plus reduction traces. <span class="quote">"If you prepare well, 100 minutes is enough time."</span></li>
+    <li><b>Thời gian:</b> thứ Ba 01/12, 10:50–12:30 (100 phút). Trang môn học ghi cả "Exam" và "Tutorial Hour" cùng giờ này — nên kiểm tra lại với lớp.</li>
+    <li><b>Không thiết bị điện tử:</b> cấm điện thoại, laptop và mọi thiết bị.</li>
+    <li><b>Được mang giấy:</b> mọi tài liệu in và ghi chép của bạn. <span class="quote">"Any printed of your pictures taken by your phone can be used at examination. And your notes. I think your notes will help you a lot."</span> (Ảnh chụp bằng điện thoại thì in ra giấy là được dùng. Ghi chép của bạn sẽ giúp rất nhiều.)</li>
+    <li><b>Giấy làm bài:</b> khoảng 12 trang, được viết cả hai mặt. Viết sai thì gạch chéo đi, đừng tẩy (tiết kiệm thời gian).</li>
+    <li><b>Viết rõ ràng:</b> <span class="quote">"If I cannot recognize, I need to read your answers as incorrect ones."</span> (Thầy không đọc được thì tính là sai.) Thầy nói thời gian đủ, đừng viết vội.</li>
+    <li><b>Điểm:</b> tổng homework + thi; từ 60 là đậu (trên 100 thì tính là 100). Thầy nói nếu đã làm homework, chỉ cần khoảng 20 điểm ở bài thi là đủ đậu — nhưng hãy cố nhiều hơn. (Phần này nghe không rõ hẳn trong video.)</li>
+    <li><b>Dạng đề:</b> chủ yếu là bài chứng minh bằng structural induction trên chương trình ở bước 1, cộng với reduction trace. <span class="quote">"If you prepare well, 100 minutes is enough time."</span></li>
   </ul>
-  <div class="hint"><b class="t">Action before the exam</b>Print step 1 (the program) and steps 4–7 (the proofs). He said to photograph the program and print it, and that writing the proofs into your own notes by hand is the best preparation.</div>
+  <div class="hint"><b class="t">Việc cần làm trước khi thi</b>In bước 1 (chương trình) và bước 4–7 (các chứng minh). Thầy dặn chụp ảnh chương trình rồi in ra, và cách ôn tốt nhất là tự tay chép các chứng minh vào vở.</div>
+</section>
+
+<section id="start">
+  <h2><span class="n">★</span>Học từ số 0 (đọc phần này trước)</h2>
+  <p>Phần này dành cho người chưa hiểu gì. Đi lần lượt từng bước; mỗi bước có một câu tự kiểm tra. Khi làm được hết, quay lại bước 1–9 bên dưới.</p>
+
+  <h3>Bước A. List được viết thế nào</h3>
+  <ul>
+    <li><code>ql-nil</code> là list rỗng (với list của list thì là <code>qll-nil</code>).</li>
+    <li><code>x | L</code> nghĩa là "gắn x vào đầu list L". Ví dụ list [a, b] viết là <code>'a | 'b | ql-nil</code>, đọc là <code>'a | ('b | ql-nil)</code> (dấu <code>|</code> nhóm từ phải sang).</li>
+    <li>List của list: mỗi phần tử là cả một list nên phải bọc ngoặc. [[a, b], [c]] viết là <code>('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil</code>.</li>
+  </ul>
+  <details><summary>Tự kiểm tra: viết [x, y, z] và [[a], [b, c]]</summary><div class="body"><p><code>'x | 'y | 'z | ql-nil</code> và <code>('a | ql-nil) | ('b | 'c | ql-nil) | qll-nil</code>.</p></div></details>
+
+  <h3>Bước B. Phương trình là luật "thay thế", chỉ từ trái sang phải</h3>
+  <p>Mỗi <code>eq</code> trong chương trình nói: "chỗ nào giống vế trái thì thay bằng vế phải". Các <b>biến</b> (khai báo bằng <code>var</code>/<code>vars</code>; trong chương trình này đều viết hoa: X, L, L2, LL) là <b>ô trống</b>: khớp với bất kỳ term nào đúng sort.</p>
+  <ul>
+    <li><code>[@1]: nil @ L2 = L2</code> — thấy "list rỗng @ cái gì đó" thì thay bằng "cái gì đó".</li>
+    <li><code>[@2]: (X | L) @ L2 = X | (L @ L2)</code> — nối list có đầu X: đưa X ra ngoài, nối phần còn lại.</li>
+    <li><code>[rev2]: rev(X | L) = rev(L) @ (X | nil)</code> — đảo list: đảo phần đuôi, rồi gắn X vào cuối.</li>
+    <li><code>[f@2]: fold-@(L | LL, L2) = fold-@(LL, L2 @ L)</code> — lấy list con đầu tiên L, nối vào sau L2, đi tiếp.</li>
+  </ul>
+  <p>Thầy dặn: chỉ được dùng theo chiều <b>trái → phải</b>.</p>
+
+  <h3>Bước C. Làm một bước rewrite</h3>
+  <ol>
+    <li>Tìm một phần của term có dạng giống vế trái của một phương trình (phần đó gọi là <b>redex</b>).</li>
+    <li>Ghi ra mỗi ô trống bằng gì (gọi là <b>substitution</b>).</li>
+    <li>Viết vế phải, điền các ô trống vào. Ghi <code>by [nhãn]</code>.</li>
+  </ol>
+  <p>Ví dụ: <code>('a | ql-nil) @ ('b | ql-nil)</code> khớp <code>[@2]</code> với X = <code>'a</code>, L = <code>ql-nil</code>, L2 = <code>'b | ql-nil</code>:</p>
+  <div class="trace">
+<div class="row"><span>('a | ql-nil) @ ('b | ql-nil)</span><span></span></div>
+<div class="row"><span>→ 'a | (ql-nil @ ('b | ql-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ 'a | 'b | ql-nil</span><span class="by">by [@1]</span></div>
+  </div>
+  <p>Chuỗi các bước như vậy, tới khi không thay được nữa, gọi là <b>reduction trace</b>.</p>
+  <details><summary>Tự kiểm tra: viết trace của rev('a | ql-nil)</summary><div class="body">
+  <div class="trace">
+<div class="row"><span>rev('a | ql-nil)</span><span></span></div>
+<div class="row"><span>→ rev(ql-nil) @ ('a | ql-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ ql-nil @ ('a | ql-nil)</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ 'a | ql-nil</span><span class="by">by [@1]</span></div>
+  </div></div></details>
+
+  <h3>Bước D. Vì sao cần quy nạp (induction)</h3>
+  <p>Đề bắt chứng minh một phương trình đúng với <b>mọi</b> list — vô số list, không thể thử hết. Quy nạp giống xếp domino; chỉ cần hai việc:</p>
+  <ol>
+    <li><b>Base case:</b> đúng với list rỗng (<code>nil</code>).</li>
+    <li><b>Induction case:</b> nếu đúng với một list <code>l</code> nào đó (đây là <b>IH</b>, giả thiết quy nạp), thì cũng đúng với list dài hơn một phần tử <code>e | l</code>.</li>
+  </ol>
+  <p>Có hai việc này thì đúng với mọi list: rỗng → 1 phần tử → 2 phần tử → …</p>
+
+  <h3>Bước E. Fresh constant và IH là gì</h3>
+  <ul>
+    <li><b>Fresh constant</b> (chữ thường: <code>l</code>, <code>ll</code> là list; <code>e</code> là một phần tử) là "một giá trị cụ thể nhưng không biết bên trong là gì". Vì không biết bên trong, ta không rewrite được bên trong nó — chỉ rewrite được những phần có dạng rõ ràng như <code>nil</code> hay <code>e | l</code>.</li>
+    <li><b>IH</b> là phương trình "đúng với l". Trong induction case, IH được dùng y như một phương trình của chương trình: thấy vế trái của IH thì thay bằng vế phải.</li>
+  </ul>
+
+  <h3>Bước F. Chứng minh đầu tiên, giải thích từng dòng</h3>
+  <div class="thm"><span class="name">Bổ đề A:</span> <code>L @ nil = L</code></div>
+  <div class="trace">
+<div class="hd">Dòng 1 — nói quy nạp trên biến nào (L là đối số đầu tiên của _@_):</div>
+<div class="row"><span>Proof by structural induction on L.</span><span></span></div>
+<div class="hd">Dòng 2 — khai báo fresh constant:</div>
+<div class="row"><span>Let e be a fresh constant of Elt.E, l a fresh constant of List.</span><span></span></div>
+<div class="hd">Base case — thay L bằng nil, viết điều cần chứng minh (WTS), rồi rewrite:</div>
+<div class="row"><span>I. Base case.  WTS: nil @ nil = nil</span><span></span></div>
+<div class="row"><span>nil @ nil → nil</span><span class="by">by [@1]</span></div>
+<div class="hd">Vế phải đã là nil, hai vế bằng nhau. Xong base case.</div>
+<div class="hd">Induction case — viết IH (thay L bằng l) và WTS (thay L bằng e | l):</div>
+<div class="row"><span>II. Induction case.  IH: l @ nil = l</span><span></span></div>
+<div class="row"><span>WTS: (e | l) @ nil = e | l</span><span></span></div>
+<div class="row"><span>(e | l) @ nil</span><span></span></div>
+<div class="row"><span>→ e | (l @ nil)</span><span class="by">by [@2]</span></div>
+<div class="hd">Bây giờ thấy "l @ nil" — đúng vế trái của IH, nên thay:</div>
+<div class="row"><span>→ e | l</span><span class="by">by (IH)</span></div>
+<div class="hd">Bằng vế phải. Xong. Vẽ ô vuông:</div>
+<div class="row"><span>∎</span><span></span></div>
+  </div>
+
+  <h3>Bước G. Công thức 6 bước cho mọi đề chứng minh</h3>
+  <ol>
+    <li><b>Chọn biến quy nạp:</b> biến nằm ở vị trí mà hàm chia trường hợp nil / x | L (đối số đầu của <code>_@_</code>; đối số LL của <code>fold-@</code>, <code>map-rev</code>).</li>
+    <li><b>Viết</b> "Proof by structural induction on …" và khai báo fresh constant cho mọi biến.</li>
+    <li><b>Base case:</b> thay biến quy nạp bằng nil, viết WTS, rewrite <b>từng vế riêng</b> cho tới khi không rewrite được nữa.</li>
+    <li><b>Induction case:</b> viết IH (biến quy nạp → l, <b>các biến khác giữ nguyên là biến</b>) và WTS (biến quy nạp → e | l). Rewrite từng vế; khi thấy chỗ khớp vế trái của IH thì dùng IH.</li>
+    <li><b>Nếu hai vế kẹt ở hai term khác nhau:</b> cần một bổ đề — viết phương trình "term kẹt 1 = term kẹt 2", đổi fresh constant thành biến, rồi chứng minh bổ đề đó riêng (cũng bằng 6 bước này). Nếu bổ đề vẫn kẹt, thử tổng quát hóa nó (thay list một phần tử / rỗng bằng list bất kỳ) hoặc đổi biến quy nạp.</li>
+    <li><b>Kết thúc</b> bằng ∎.</li>
+  </ol>
+  <div class="hint"><b class="t">Lộ trình ôn trên máy bay</b>1) Học Bước A–G ở trên. 2) Bước 1: đọc hiểu chương trình. 3) Bước 2: tự viết trace. 4) Bước 6: chép tay A, R, rev(rev(L)) = L. 5) Bước 4–5: chép tay F và G. 6) Bước 7: tự làm T1–T4 rồi so đáp án. Không hiểu chỗ nào thì gửi câu hỏi ở cuối trang.</div>
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>The exam program</h2>
-  <p>This was on screen for the whole tutorial. He opened with: <span class="quote">"Take photo… print it. That's paper material. You can use it."</span> and later <span class="quote">"Please guess my intention why I show it."</span> Expect the proof problems to be about these functions.</p>
+  <h2><span class="n">1</span>Chương trình của đề thi</h2>
+  <p>Slide này được chiếu suốt buổi tutorial. Thầy mở đầu bằng: <span class="quote">"Take photo… print it. That's paper material. You can use it."</span> và về sau nói <span class="quote">"Please guess my intention why I show it."</span> (Hãy đoán ý tôi vì sao tôi cho xem cái này.) Hãy chờ đợi các bài chứng minh trong đề xoay quanh các hàm này.</p>
 <pre>mod! LIST(E :: TRIV) {
   [List]
   op nil : -> List {constr} .
@@ -146,29 +237,29 @@ mod! QID-LIST-LIST {
   eq [mr1]: map-rev(qll-nil) = qll-nil .
   eq [mr2]: map-rev(L | LL) = rev(L) | map-rev(LL) .
 }</pre>
-  <h3>How to read it</h3>
+  <h3>Cách đọc</h3>
   <ul>
-    <li><code>LIST(E :: TRIV)</code> is a <b>generic</b> list. Elements have sort <code>Elt.E</code>; any sort can be plugged in.</li>
-    <li><code>QID-LIST</code> plugs in <code>QID</code> (quoted identifiers like <code>'a</code>, <code>'b</code>). Renaming: <code>List</code> becomes <code>QidList</code>, <code>nil</code> becomes <code>ql-nil</code>. Example: <code>'a | 'b | ql-nil</code>.</li>
-    <li><code>QID-LIST-LIST</code> plugs in <code>QID-LIST</code> itself, so each <b>element is a QidList</b>. Renaming: <code>QidListList</code>, <code>qll-nil</code>. Example: <code>('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil</code>.</li>
-    <li>So <code>_@_</code> and <code>rev</code> exist on <b>both</b> QidList and QidListList, from the same 4 generic equations [@1] [@2] [rev1] [rev2].</li>
-    <li><code>fold-@(LL, L2)</code> walks through LL and appends each inner list onto the accumulator L2. In effect <code>fold-@(LL, L2) = L2 @ (all lists of LL joined)</code>. With <code>L2 = ql-nil</code> it flattens LL.</li>
-    <li><code>map-rev(LL)</code> reverses every inner list but keeps their order.</li>
+    <li><code>LIST(E :: TRIV)</code> là list <b>tổng quát (generic)</b>. Phần tử có sort <code>Elt.E</code>; có thể thay vào sort bất kỳ.</li>
+    <li><code>QID-LIST</code> thay <code>QID</code> vào (quoted identifier như <code>'a</code>, <code>'b</code>). Đổi tên: <code>List</code> thành <code>QidList</code>, <code>nil</code> thành <code>ql-nil</code>. Ví dụ: <code>'a | 'b | ql-nil</code>.</li>
+    <li><code>QID-LIST-LIST</code> thay chính <code>QID-LIST</code> vào, nên <b>mỗi phần tử là một QidList</b>. Đổi tên: <code>QidListList</code>, <code>qll-nil</code>. Ví dụ: <code>('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil</code>.</li>
+    <li>Vì vậy <code>_@_</code> và <code>rev</code> có trên <b>cả hai</b> QidList và QidListList, cùng từ 4 phương trình generic [@1] [@2] [rev1] [rev2].</li>
+    <li><code>fold-@(LL, L2)</code> đi qua LL và nối từng list con vào sau biến tích lũy L2. Thực chất <code>fold-@(LL, L2) = L2 @ (tất cả list con của LL nối lại)</code>. Với <code>L2 = ql-nil</code> nó "làm phẳng" LL.</li>
+    <li><code>map-rev(LL)</code> đảo ngược từng list con nhưng giữ nguyên thứ tự các list con.</li>
   </ul>
-  <div class="hint"><b class="t">Teacher's hint</b><span class="quote">"Even if nil refers to the nil defined in the generic list… it can be used for all instantiations."</span> Any lemma proved for generic <code>LIST</code> (such as <code>L @ nil = L</code> or associativity) can be used on QidList <b>and</b> on QidListList.</div>
-  <div class="hint"><b class="t">Teacher's hint</b><span class="quote">"I never give you any problems with list of list of list… up to list of list."</span> Nothing deeper than QidListList will appear.</div>
+  <div class="hint"><b class="t">Gợi ý của thầy</b><span class="quote">"Even if nil refers to the nil defined in the generic list… it can be used for all instantiations."</span> Bổ đề nào chứng minh cho <code>LIST</code> generic (như <code>L @ nil = L</code> hay tính kết hợp) đều dùng được cho QidList <b>và</b> QidListList.</div>
+  <div class="hint"><b class="t">Gợi ý của thầy</b><span class="quote">"I never give you any problems with list of list of list… up to list of list."</span> Đề sẽ không có gì sâu hơn QidListList (list của list).</div>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>Reduction traces (warm-up)</h2>
-  <p>He first wrote a reduction trace of a ground term from this program. Rules he stressed:</p>
+  <h2><span class="n">2</span>Reduction trace (khởi động)</h2>
+  <p>Đầu buổi thầy viết reduction trace của một ground term trong chương trình này. Những điều thầy nhấn mạnh:</p>
   <ul>
-    <li>When there are several redexes, <b>you may choose any one</b>.</li>
-    <li>Write each step on a new line with <code>by [label]</code>, using the equation labels from the program (<code>[@1]</code>, <code>[f@2]</code>, …).</li>
-    <li><span class="quote">"Don't forget underscore."</span> The operator is <code>_@_</code>, not <code>@</code>, when you name it.</li>
-    <li>Parentheses must be exactly right.</li>
+    <li>Khi có nhiều redex, <b>chọn redex nào cũng được</b>.</li>
+    <li>Mỗi bước một dòng, ghi <code>by [nhãn]</code> theo nhãn phương trình trong chương trình (<code>[@1]</code>, <code>[f@2]</code>, …).</li>
+    <li><span class="quote">"Don't forget underscore."</span> Khi gọi tên toán tử thì viết <code>_@_</code>, không phải <code>@</code>.</li>
+    <li>Dấu ngoặc phải chính xác tuyệt đối.</li>
   </ul>
-  <h3>Example: flatten a list of lists</h3>
+  <h3>Ví dụ: làm phẳng list của list</h3>
   <div class="trace">
 <div class="row"><span>fold-@(('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil, ql-nil)</span><span></span></div>
 <div class="row"><span>→ fold-@(('c | ql-nil) | qll-nil, ql-nil @ ('a | 'b | ql-nil))</span><span class="by">by [f@2]</span></div>
@@ -179,89 +270,109 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ 'a | 'b | (ql-nil @ ('c | ql-nil))</span><span class="by">by [@2]</span></div>
 <div class="row"><span>→ 'a | 'b | 'c | ql-nil</span><span class="by">by [@1]</span></div>
   </div>
-  <h3>Example: map-rev, then rev of the outer list</h3>
-  <p>Let <code>LL = ('a | 'b | ql-nil) | ('c | 'd | ql-nil) | qll-nil</code>.</p>
+  <h3>Ví dụ của thầy: rev, map-rev và fold-@ trên cùng một list của list</h3>
+  <p>Thầy dùng <code>LL = ('a | 'b | ql-nil) | ('c | ql-nil) | ('d | 'e | ql-nil) | qll-nil</code> (tức là [[a,b],[c],[d,e]]). Ảnh bảng đầu buổi (trace của <code>rev(LL)</code>):</p>
+  <img src="board-trace.jpg" alt="Bảng trắng: reduction trace của rev trên list của list" loading="lazy" style="border-radius:8px;border:1px solid var(--line)">
   <ul>
-    <li><code>map-rev(LL)</code> = <code>('b | 'a | ql-nil) | ('d | 'c | ql-nil) | qll-nil</code> (each inner list reversed).</li>
-    <li><code>rev(map-rev(LL))</code> = <code>('d | 'c | ql-nil) | ('b | 'a | ql-nil) | qll-nil</code> (outer order reversed, a QidListList).</li>
-    <li><code>rev(fold-@(LL, ql-nil))</code> = <code>rev('a | 'b | 'c | 'd | ql-nil)</code> = <code>'d | 'c | 'b | 'a | ql-nil</code> (a QidList).</li>
+    <li><code>rev(LL)</code> = <code>('d | 'e | ql-nil) | ('c | ql-nil) | ('a | 'b | ql-nil) | qll-nil</code> (đảo thứ tự các list con, bên trong giữ nguyên).</li>
+    <li><code>map-rev(LL)</code> = <code>('b | 'a | ql-nil) | ('c | ql-nil) | ('e | 'd | ql-nil) | qll-nil</code> (đảo bên trong từng list con).</li>
+    <li><code>rev(map-rev(LL))</code> = <code>('e | 'd | ql-nil) | ('c | ql-nil) | ('b | 'a | ql-nil) | qll-nil</code> (QidListList).</li>
+    <li><code>rev(fold-@(LL, ql-nil))</code> = <code>rev('a | 'b | 'c | 'd | 'e | ql-nil)</code> = <code>'e | 'd | 'c | 'b | 'a | ql-nil</code> (QidList).</li>
   </ul>
-  <div class="hint"><b class="t">The key hint (video 75:00–80:00)</b>He computed exactly this comparison: the last two have <b>the same elements in the same order</b>, but different sorts (QidListList vs QidList). He asked <span class="quote">"What makes it exactly the same?"</span> The answer is applying <code>fold-@( _ , ql-nil)</code> to the list of lists. This points to the theorem in step 7: <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code>.</div>
-  <details><summary>Practice: write the full trace of rev(fold-@(LL, ql-nil)) for this LL</summary><div class="body"><p>Do it on paper with every <code>by [label]</code>. Check: the final term must be <code>'d | 'c | 'b | 'a | ql-nil</code>. You can pick any redex order; different orders give the same normal form.</p></div></details>
+    <details><summary>Trace đầy đủ của rev(LL) mà thầy viết đầu buổi</summary><div class="body">
+  <div class="trace">
+<div class="row"><span>rev(('a | 'b | ql-nil) | ('c | ql-nil) | ('d | 'e | ql-nil) | qll-nil)</span><span></span></div>
+<div class="row"><span>→ rev(('c | ql-nil) | ('d | 'e | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ (rev(('d | 'e | ql-nil) | qll-nil) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ ((rev(qll-nil) @ (('d | 'e | ql-nil) | qll-nil)) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ ((qll-nil @ (('d | 'e | ql-nil) | qll-nil)) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ ((('d | 'e | ql-nil) | qll-nil) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ (('d | 'e | ql-nil) | (qll-nil @ (('c | ql-nil) | qll-nil))) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ (('d | 'e | ql-nil) | ('c | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil)</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ ('d | 'e | ql-nil) | ((('c | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ ('d | 'e | ql-nil) | ('c | ql-nil) | (qll-nil @ (('a | 'b | ql-nil) | qll-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ ('d | 'e | ql-nil) | ('c | ql-nil) | ('a | 'b | ql-nil) | qll-nil</span><span class="by">by [@1]</span></div>
+  </div><p class="small">Ở đây phần tử X của [@2] và [rev2] là cả một QidList, ví dụ X = <code>('d | 'e | ql-nil)</code>. Đó là lý do thầy nhắc "phần tử có thể là list".</p></div></details>
+
+  <div class="hint"><b class="t">Gợi ý quan trọng nhất (video phút 75–80)</b>Thầy tính đúng phép so sánh này: hai kết quả cuối có <b>cùng các phần tử theo cùng thứ tự</b>, nhưng khác sort (QidListList và QidList). Thầy hỏi <span class="quote">"What makes it exactly the same?"</span> (Cái gì làm chúng giống hệt nhau?) Câu trả lời: áp <code>fold-@( _ , ql-nil)</code> lên list của list. Điều này chỉ thẳng tới định lý ở bước 7: <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code>.</div>
+  <details><summary>Luyện tập: viết đầy đủ trace của rev(fold-@(LL, ql-nil)) với LL ở trên</summary><div class="body"><p>Làm ra giấy, ghi đủ <code>by [nhãn]</code> cho từng bước. Kiểm tra: kết quả cuối phải là <code>'e | 'd | 'c | 'b | 'a | ql-nil</code>. Chọn redex theo thứ tự nào cũng được; dạng chuẩn cuối cùng vẫn như nhau.</p></div></details>
 </section>
 
 <section id="s3">
-  <h2><span class="n">3</span>Proof format (what he grades)</h2>
-  <p>He listed these as things you must not forget (video 81:00):</p>
+  <h2><span class="n">3</span>Format chứng minh (thầy chấm theo cái này)</h2>
+  <p>Thầy liệt kê những thứ không được quên (video phút 81):</p>
   <ol>
-    <li>State <b>"Proof by structural induction on <i>X</i>"</b> (name the variable).</li>
-    <li>Introduce <b>fresh constants</b> (e.g. "let <code>l, l2</code> be fresh constants of QidList, <code>ll</code> a fresh constant of QidListList"). You can write this line later if you don't know yet which ones you need.</li>
-    <li><b>I. Base case</b>, with <b>WTS</b> (what to show).</li>
-    <li><b>II. Induction case</b>, with WTS and the <b>IH</b> (induction hypothesis) written out.</li>
-    <li>Two reduction traces, one per side, with <code>by [label]</code> on every step.</li>
-    <li>A box ∎ (or QED) at the end of every proof.</li>
+    <li>Ghi rõ <b>"Proof by structural induction on <i>X</i>"</b> (nêu tên biến quy nạp).</li>
+    <li>Khai báo <b>fresh constant</b> (ví dụ "let <code>l, l2</code> be fresh constants of QidList, <code>ll</code> a fresh constant of QidListList"). Chưa biết cần những hằng nào thì có thể viết dòng này sau.</li>
+    <li><b>I. Base case</b>, có <b>WTS</b> (what to show — điều cần chứng minh).</li>
+    <li><b>II. Induction case</b>, có WTS và viết ra <b>IH</b> (induction hypothesis — giả thiết quy nạp).</li>
+    <li>Hai reduction trace, mỗi vế một trace, bước nào cũng có <code>by [nhãn]</code>.</li>
+    <li>Kết thúc mỗi chứng minh bằng ô vuông ∎ (hoặc QED).</li>
   </ol>
-  <p class="small">Abbreviations he allows: WTS = what to show, IH = induction hypothesis, ∎ = end of proof.</p>
-  <h3>The strategy (he called this "very important")</h3>
+  <p class="small">Viết tắt thầy cho phép: WTS = what to show, IH = induction hypothesis, ∎ = hết chứng minh.</p>
+  <h3>Chiến lược (thầy nói "rất quan trọng")</h3>
   <ol>
-    <li>Everything to prove is an equation <code>lhs = rhs</code>.</li>
-    <li>Write two traces, one from each side. If they reach the same term, that case is done.</li>
-    <li>If they get stuck on <b>different</b> terms, connect them with a <b>lemma</b>: write the equation between the two stuck terms and replace the fresh constants with variables.</li>
-    <li>If the lemma looks too specific (it has a singleton list <code>e | nil</code> or an empty list), <b>make it generic</b>: replace it with a general list. Lecture 12 does exactly this with <code>sr2(L1, E | nil)</code> → <code>sr2(L1, E2 | L2)</code>.</li>
-    <li>Proofs that appear in the lecture notes (e.g. associativity of <code>_@_</code>) <b>can be used without proving them again</b>. Just cite them.</li>
+    <li>Mọi thứ cần chứng minh đều là một phương trình <code>vế trái = vế phải</code>.</li>
+    <li>Viết hai trace, mỗi vế một trace. Nếu chúng tới cùng một term thì xong trường hợp đó.</li>
+    <li>Nếu kẹt ở hai term <b>khác nhau</b>, nối chúng bằng một <b>bổ đề (lemma)</b>: viết phương trình giữa hai term bị kẹt, rồi thay các fresh constant bằng biến.</li>
+    <li>Nếu bổ đề trông quá cụ thể (có list một phần tử <code>e | nil</code> hoặc list rỗng), <b>tổng quát hóa nó</b>: thay bằng một list bất kỳ. Lecture 12 làm đúng như vậy với <code>sr2(L1, E | nil)</code> → <code>sr2(L1, E2 | L2)</code>.</li>
+    <li>Chứng minh nào đã có trong lecture notes (ví dụ tính kết hợp của <code>_@_</code>) thì <b>được dùng luôn, không cần chứng minh lại</b>. Chỉ cần trích dẫn.</li>
+    <li><b>Chỉ dùng phương trình từ trái sang phải.</b> Sau giờ học (phút 99) có bạn hỏi dùng assoc@ theo chiều phải → trái được không; thầy trả lời: về toán thì đúng, nhưng <b>trong môn này không chấp nhận</b>. Điều này áp dụng cho phương trình của chương trình, bổ đề và cả IH.</li>
   </ol>
-  <h3>Which variable to do induction on</h3>
-  <p>Look at the function definitions. Pick the argument that the equations split into cases on (<code>nil</code> vs <code>X | L</code>; for numbers <code>0</code> vs <code>s(X)</code>). For <code>_@_</code> that is the <b>first</b> argument, so in <code>L1 @ L2</code> choose L1. For <code>fold-@</code> and <code>map-rev</code> it is the QidListList argument <code>LL</code>.</p>
-  <h3>The IH and free variables</h3>
-  <p>In the IH, only the induction variable becomes a fresh constant; <b>other variables stay variables</b>. Example: proving <code>P(LL, L2)</code> by induction on LL, the IH is <code>P(ll, L2)</code> for <b>all</b> L2. Both fold-@ proofs below need this.</p>
+  <h3>Chọn biến nào để quy nạp</h3>
+  <p>Nhìn vào định nghĩa hàm. Chọn đối số mà các phương trình chia trường hợp theo nó (<code>nil</code> và <code>X | L</code>; với số tự nhiên là <code>0</code> và <code>s(X)</code>). Với <code>_@_</code> đó là đối số <b>thứ nhất</b>, nên trong <code>L1 @ L2</code> chọn L1. Với <code>fold-@</code> và <code>map-rev</code> là đối số QidListList <code>LL</code>.</p>
+  <h3>IH và các biến tự do</h3>
+  <p>Trong IH, chỉ biến quy nạp được thay bằng fresh constant; <b>các biến khác vẫn giữ là biến</b>. Ví dụ: chứng minh <code>P(LL, L2)</code> bằng quy nạp trên LL, thì IH là <code>P(ll, L2)</code> với <b>mọi</b> L2. Cả hai chứng minh về fold-@ bên dưới đều cần điều này.</p>
 </section>
 
 <section id="s4">
-  <h2><span class="n">4</span>Proof 1 from the tutorial</h2>
-  <p class="small">Reconstructed from the audio and the readable parts of the whiteboard. The board itself is too small in the recording to copy line by line.</p>
-  <div class="thm"><span class="name">Lemma F (accumulator of fold-@).</span> <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code></div>
-  <p>Matches what he said: induction on LL; the base case gets stuck and needs the lemma <code>L @ nil = L</code> ("lemma A", from generic LIST); the induction case uses the IH twice and associativity of <code>_@_</code> (<span class="quote">"you can find the proof on lecture notes and you can use it without proving it again"</span>), and <span class="quote">"this pair of parentheses is very important."</span></p>
-  <details><summary>Show the proof</summary><div class="body">
+  <h2><span class="n">4</span>Chứng minh 1 trong buổi tutorial</h2>
+  <div class="thm"><span class="name">Bổ đề F (biến tích lũy của fold-@).</span> <code>fold-@(LL, L) = L @ fold-@(LL, ql-nil)</code></div>
+  <p class="small">Đã đối chiếu với ảnh bảng của bạn: đúng phương trình và đúng các bước. Thầy đặt tên fresh constant là <code>l, l'</code>; bên dưới dùng <code>l2, l</code> — tên nào cũng được.</p>
+  <img src="board-proof1.jpg" alt="Bảng trắng: chứng minh fold-@(LL, L) = L @ fold-@(LL, ql-nil)" loading="lazy" style="border-radius:8px;border:1px solid var(--line)">
+  <p>Khớp với lời thầy: quy nạp trên LL; base case bị kẹt và cần bổ đề <code>L @ nil = L</code> ("lemma A", từ LIST generic); induction case dùng IH hai lần và tính kết hợp của <code>_@_</code> (<span class="quote">"you can find the proof on lecture notes and you can use it without proving it again"</span>), và <span class="quote">"this pair of parentheses is very important."</span> (cặp ngoặc này rất quan trọng).</p>
+  <details><summary>Xem chứng minh</summary><div class="body">
   <p>Proof by structural induction on LL. Let <code>l, l2</code> be fresh constants of QidList and <code>ll</code> a fresh constant of QidListList.</p>
   <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil, l2) = l2 @ fold-@(qll-nil, ql-nil)</code></p>
   <div class="trace">
 <div class="row"><span>fold-@(qll-nil, l2)</span><span></span></div>
 <div class="row"><span>→ l2</span><span class="by">by [f@1]</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>l2 @ fold-@(qll-nil, ql-nil)</span><span></span></div>
 <div class="row"><span>→ l2 @ ql-nil</span><span class="by">by [f@1]</span></div>
 <div class="row"><span>→ l2</span><span class="by">by (lemma A: L @ nil = L)</span></div>
   </div>
-  <p class="small">No program equation rewrites <code>l2 @ ql-nil</code>; that is why lemma A is needed. Its proof is in step 6.</p>
-  <p><b>II. Induction case.</b> WTS: <code>fold-@(l | ll, l2) = l2 @ fold-@(l | ll, ql-nil)</code><br>IH: <code>fold-@(ll, L2) = L2 @ fold-@(ll, ql-nil)</code> (L2 stays a variable)</p>
+  <p class="small">Không có phương trình nào trong chương trình rút gọn được <code>l2 @ ql-nil</code>; vì vậy cần lemma A. Chứng minh của nó ở bước 6.</p>
+  <p><b>II. Induction case.</b> WTS: <code>fold-@(l | ll, l2) = l2 @ fold-@(l | ll, ql-nil)</code><br>IH: <code>fold-@(ll, L2) = L2 @ fold-@(ll, ql-nil)</code> (L2 vẫn là biến)</p>
   <div class="trace">
 <div class="row"><span>fold-@(l | ll, l2)</span><span></span></div>
 <div class="row"><span>→ fold-@(ll, l2 @ l)</span><span class="by">by [f@2]</span></div>
 <div class="row"><span>→ (l2 @ l) @ fold-@(ll, ql-nil)</span><span class="by">by (IH)</span></div>
 <div class="row"><span>→ l2 @ (l @ fold-@(ll, ql-nil))</span><span class="by">by (assoc@)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>l2 @ fold-@(l | ll, ql-nil)</span><span></span></div>
 <div class="row"><span>→ l2 @ fold-@(ll, ql-nil @ l)</span><span class="by">by [f@2]</span></div>
 <div class="row"><span>→ l2 @ fold-@(ll, l)</span><span class="by">by [@1]</span></div>
 <div class="row"><span>→ l2 @ (l @ fold-@(ll, ql-nil))</span><span class="by">by (IH)</span></div>
-<div class="eq">Both sides reach the same term.</div>
+<div class="eq">Hai vế tới cùng một term.</div>
   </div>
   <p class="qed">∎</p>
   </div></details>
 </section>
 
 <section id="s5">
-  <h2><span class="n">5</span>Proof 2 from the tutorial</h2>
-  <p>He said: <span class="quote">"This proof is a bit more straightforward than the previous one; this proof never uses any other lemmas."</span> The fold-@ equation that fits this (and that the likely exam theorem needs) is:</p>
-  <div class="thm"><span class="name">Lemma G (fold-@ over concatenation).</span> <code>fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</code></div>
-  <p class="small">The exact second equation is not readable in the recording. If your classmates' notes show a different one, prove that one with the same method.</p>
-  <details><summary>Show the proof</summary><div class="body">
-  <p>Proof by structural induction on LL1 (the first argument of <code>_@_</code>). Let <code>l, l1</code> be fresh constants of QidList and <code>ll1, ll2</code> fresh constants of QidListList.</p>
+  <h2><span class="n">5</span>Chứng minh 2 trong buổi tutorial</h2>
+  <p>Thầy nói: <span class="quote">"This proof is a bit more straightforward than the previous one; this proof never uses any other lemmas."</span> (Chứng minh này đơn giản hơn cái trước; không dùng bổ đề nào khác.) Phương trình thầy chứng minh (xem ảnh bảng):</p>
+  <div class="thm"><span class="name">Bổ đề G (fold-@ trên phép nối).</span> <code>fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</code></div>
+  <p class="small">Đã đối chiếu với ảnh bảng: đúng phương trình và đúng các bước. Bên phải bảng là ba phương trình của HW12 (bước 6).</p>
+  <img src="board-proof2.jpg" alt="Bảng trắng: chứng minh fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))" loading="lazy" style="border-radius:8px;border:1px solid var(--line)">
+  <details><summary>Xem chứng minh</summary><div class="body">
+  <p>Proof by structural induction on LL1 (đối số thứ nhất của <code>_@_</code>). Let <code>l, l1</code> be fresh constants of QidList and <code>ll1, ll2</code> fresh constants of QidListList.</p>
   <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil @ ll2, l) = fold-@(ll2, fold-@(qll-nil, l))</code></p>
   <div class="trace">
 <div class="row"><span>fold-@(qll-nil @ ll2, l)</span><span></span></div>
 <div class="row"><span>→ fold-@(ll2, l)</span><span class="by">by [@1]</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>fold-@(ll2, fold-@(qll-nil, l))</span><span></span></div>
 <div class="row"><span>→ fold-@(ll2, l)</span><span class="by">by [f@1]</span></div>
   </div>
@@ -271,22 +382,23 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ fold-@(l1 | (ll1 @ ll2), l)</span><span class="by">by [@2]</span></div>
 <div class="row"><span>→ fold-@(ll1 @ ll2, l @ l1)</span><span class="by">by [f@2]</span></div>
 <div class="row"><span>→ fold-@(ll2, fold-@(ll1, l @ l1))</span><span class="by">by (IH)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>fold-@(ll2, fold-@(l1 | ll1, l))</span><span></span></div>
 <div class="row"><span>→ fold-@(ll2, fold-@(ll1, l @ l1))</span><span class="by">by [f@2]</span></div>
-<div class="eq">Same term. Note the IH is used with L := l @ l1, which is why L must stay a variable.</div>
+<div class="eq">Cùng một term. Chú ý IH được dùng với L := l @ l1, vì vậy L phải giữ là biến.</div>
   </div>
   <p class="qed">∎</p>
   </div></details>
 </section>
 
 <section id="s6">
-  <h2><span class="n">6</span>Homework 12, exercise 2 (he wrote this three times)</h2>
-  <div class="hint"><b class="t">Biggest hint in the video</b>He wrote "Exercise 2 of homework 12" on the board <b>three times</b> and said <span class="quote">"three times means very important… please guess my intention."</span> He also said the two tutorial equations are lemmas related to it. Know every proof in this step by heart.</div>
-  <p>Homework 12, exercise 2: prove <code>rev(rev(L)) = L</code> for all lists L. It needs two lemmas. Here <code>rev</code> is the generic one from step 1 (<span class="quote">"our function name is rev, not rev1"</span>), so these hold for QidList and QidListList.</p>
+  <h2><span class="n">6</span>Homework 12, bài 2 (thầy viết ba lần)</h2>
+  <div class="hint"><b class="t">Gợi ý lớn nhất trong video</b>Thầy viết "Exercise 2 of homework 12" lên bảng <b>ba lần</b> và nói <span class="quote">"three times means very important… please guess my intention."</span> (Ba lần nghĩa là rất quan trọng… hãy đoán ý tôi.) Thầy cũng nói hai phương trình trong buổi tutorial là các bổ đề liên quan tới nó. Phải thuộc lòng mọi chứng minh ở bước này.</div>
+  <p>Trên bảng (góc phải ảnh ở bước 5) thầy viết đúng ba phương trình: <code>rev(rev(L)) = L</code>, <code>rev(L1 @ L2) = rev(L2) @ rev(L1)</code>, <code>L @ nil = L</code>. Bổ đề A và R chỉ có trong homework, không có trong lecture notes, nên <b>trong bài thi hãy chứng minh lại chúng</b> (chỉ assoc@ là được dùng không cần chứng minh).</p>
+  <p>Homework 12, bài 2: chứng minh <code>rev(rev(L)) = L</code> với mọi list L. Cần hai bổ đề. Ở đây <code>rev</code> là hàm generic ở bước 1 (<span class="quote">"our function name is rev, not rev1"</span>), nên các kết quả này đúng cho cả QidList và QidListList.</p>
 
-  <div class="thm"><span class="name">Lemma A.</span> <code>L @ nil = L</code></div>
-  <details><summary>Show the proof (no other lemmas)</summary><div class="body">
+  <div class="thm"><span class="name">Bổ đề A.</span> <code>L @ nil = L</code></div>
+  <details><summary>Xem chứng minh (không dùng bổ đề khác)</summary><div class="body">
   <p>Proof by structural induction on L. Let <code>e</code> be a fresh constant of Elt.E and <code>l</code> a fresh constant of List.</p>
   <p><b>I. Base case.</b> WTS: <code>nil @ nil = nil</code></p>
   <div class="trace"><div class="row"><span>nil @ nil → nil</span><span class="by">by [@1]</span></div></div>
@@ -297,15 +409,15 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ e | l</span><span class="by">by (IH)</span></div>
   </div><p class="qed">∎</p></div></details>
 
-  <div class="thm"><span class="name">Associativity (assoc@).</span> <code>(L1 @ L2) @ L3 = L1 @ (L2 @ L3)</code> — proved in lecture 12; cite it, no need to reprove.</div>
+  <div class="thm"><span class="name">Tính kết hợp (assoc@).</span> <code>(L1 @ L2) @ L3 = L1 @ (L2 @ L3)</code> — đã chứng minh trong lecture 12; chỉ cần trích dẫn, không chứng minh lại.</div>
 
-  <div class="thm"><span class="name">Lemma R (rev over @).</span> <code>rev(L1 @ L2) = rev(L2) @ rev(L1)</code></div>
-  <details><summary>Show the proof (uses lemma A and assoc@)</summary><div class="body">
+  <div class="thm"><span class="name">Bổ đề R (rev trên phép nối).</span> <code>rev(L1 @ L2) = rev(L2) @ rev(L1)</code></div>
+  <details><summary>Xem chứng minh (dùng bổ đề A và assoc@)</summary><div class="body">
   <p>Proof by structural induction on L1. Let <code>e</code> be a fresh constant of Elt.E and <code>l1, l2</code> fresh constants of List.</p>
   <p><b>I. Base case.</b> WTS: <code>rev(nil @ l2) = rev(l2) @ rev(nil)</code></p>
   <div class="trace">
 <div class="row"><span>rev(nil @ l2) → rev(l2)</span><span class="by">by [@1]</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>rev(l2) @ rev(nil)</span><span></span></div>
 <div class="row"><span>→ rev(l2) @ nil</span><span class="by">by [rev1]</span></div>
 <div class="row"><span>→ rev(l2)</span><span class="by">by (lemma A)</span></div>
@@ -317,13 +429,13 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ rev(l1 @ l2) @ (e | nil)</span><span class="by">by [rev2]</span></div>
 <div class="row"><span>→ (rev(l2) @ rev(l1)) @ (e | nil)</span><span class="by">by (IH)</span></div>
 <div class="row"><span>→ rev(l2) @ (rev(l1) @ (e | nil))</span><span class="by">by (assoc@)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>rev(l2) @ rev(e | l1)</span><span></span></div>
 <div class="row"><span>→ rev(l2) @ (rev(l1) @ (e | nil))</span><span class="by">by [rev2]</span></div>
   </div><p class="qed">∎</p></div></details>
 
-  <div class="thm"><span class="name">Theorem (HW12 ex. 2).</span> <code>rev(rev(L)) = L</code></div>
-  <details><summary>Show the proof (uses lemma R)</summary><div class="body">
+  <div class="thm"><span class="name">Định lý (HW12 bài 2).</span> <code>rev(rev(L)) = L</code></div>
+  <details><summary>Xem chứng minh (dùng bổ đề R)</summary><div class="body">
   <p>Proof by structural induction on L. Let <code>e</code> be a fresh constant of Elt.E and <code>l</code> a fresh constant of List.</p>
   <p><b>I. Base case.</b> WTS: <code>rev(rev(nil)) = nil</code></p>
   <div class="trace">
@@ -343,22 +455,22 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ e | (nil @ l)</span><span class="by">by [@2]</span></div>
 <div class="row"><span>→ e | l</span><span class="by">by [@1]</span></div>
   </div><p class="qed">∎</p>
-  <p class="small">Alternative lemma some students used: <code>rev(L @ (E | nil)) = E | rev(L)</code>. Either is fine; he said "it depends on what lemma you use."</p></div></details>
+  <p class="small">Bổ đề khác mà một số bạn dùng: <code>rev(L @ (E | nil)) = E | rev(L)</code>. Cách nào cũng được; thầy nói "it depends on what lemma you use."</p></div></details>
 </section>
 
 <section id="s7">
-  <h2><span class="n">7</span>Likely exam problems</h2>
-  <p>He gave two equations in the tutorial and said <span class="quote">"All of you understand my intention."</span> He also said asking an AI to generate candidate proof problems from this program and practicing them by hand is a good way to prepare. These are the strongest candidates. Try each on paper first.</p>
+  <h2><span class="n">7</span>Đề dự đoán</h2>
+  <p>Thầy cho hai phương trình trong buổi tutorial và nói <span class="quote">"All of you understand my intention."</span> (Các bạn đều hiểu ý tôi.) Thầy cũng gợi ý: đưa chương trình này cho AI, nhờ AI sinh ra các bài chứng minh có thể ra thi, rồi tự tay làm. Dưới đây là các ứng viên mạnh nhất. Tự làm ra giấy trước.</p>
 
-  <div class="thm"><span class="name">T1 (main candidate, from the 75–80 min hint).</span> <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code></div>
-  <details><summary>Show the proof (uses F, G, R)</summary><div class="body">
+  <div class="thm"><span class="name">T1 (ứng viên chính, từ gợi ý phút 75–80).</span> <code>rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</code></div>
+  <details><summary>Xem chứng minh (dùng F, G, R)</summary><div class="body">
   <p>Proof by structural induction on LL. Let <code>l</code> be a fresh constant of QidList and <code>ll</code> a fresh constant of QidListList.</p>
   <p><b>I. Base case.</b> WTS: <code>rev(fold-@(qll-nil, ql-nil)) = fold-@(rev(map-rev(qll-nil)), ql-nil)</code></p>
   <div class="trace">
 <div class="row"><span>rev(fold-@(qll-nil, ql-nil))</span><span></span></div>
 <div class="row"><span>→ rev(ql-nil)</span><span class="by">by [f@1]</span></div>
 <div class="row"><span>→ ql-nil</span><span class="by">by [rev1]</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>fold-@(rev(map-rev(qll-nil)), ql-nil)</span><span></span></div>
 <div class="row"><span>→ fold-@(rev(qll-nil), ql-nil)</span><span class="by">by [mr1]</span></div>
 <div class="row"><span>→ fold-@(qll-nil, ql-nil)</span><span class="by">by [rev1]</span></div>
@@ -372,20 +484,20 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ rev(l @ fold-@(ll, ql-nil))</span><span class="by">by (lemma F)</span></div>
 <div class="row"><span>→ rev(fold-@(ll, ql-nil)) @ rev(l)</span><span class="by">by (lemma R)</span></div>
 <div class="row"><span>→ fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)</span><span class="by">by (IH)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>fold-@(rev(map-rev(l | ll)), ql-nil)</span><span></span></div>
 <div class="row"><span>→ fold-@(rev(rev(l) | map-rev(ll)), ql-nil)</span><span class="by">by [mr2]</span></div>
 <div class="row"><span>→ fold-@(rev(map-rev(ll)) @ (rev(l) | qll-nil), ql-nil)</span><span class="by">by [rev2]</span></div>
 <div class="row"><span>→ fold-@(rev(l) | qll-nil, fold-@(rev(map-rev(ll)), ql-nil))</span><span class="by">by (lemma G)</span></div>
 <div class="row"><span>→ fold-@(qll-nil, fold-@(rev(map-rev(ll)), ql-nil) @ rev(l))</span><span class="by">by [f@2]</span></div>
 <div class="row"><span>→ fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)</span><span class="by">by [f@1]</span></div>
-<div class="eq">Same term.</div>
+<div class="eq">Cùng một term.</div>
   </div><p class="qed">∎</p>
-  <p class="small">Note: lemma R is used on QidList here, and [rev2] on QidListList. Both come from the one generic LIST module.</p></div></details>
+  <p class="small">Chú ý: bổ đề R ở đây dùng trên QidList, còn [rev2] dùng trên QidListList. Cả hai đến từ cùng một module LIST generic.</p></div></details>
 
   <div class="thm"><span class="name">T2.</span> <code>map-rev(map-rev(LL)) = LL</code></div>
-  <details><summary>Show the proof (uses rev(rev(L)) = L from HW12)</summary><div class="body">
-  <p>Induction on LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
+  <details><summary>Xem chứng minh (dùng rev(rev(L)) = L từ HW12)</summary><div class="body">
+  <p>Quy nạp trên LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
   <p><b>I.</b> <code>map-rev(map-rev(qll-nil)) → map-rev(qll-nil)</code> by [mr1] <code>→ qll-nil</code> by [mr1]. ✓</p>
   <p><b>II.</b> IH: <code>map-rev(map-rev(ll)) = ll</code></p>
   <div class="trace">
@@ -397,8 +509,8 @@ mod! QID-LIST-LIST {
   </div><p class="qed">∎</p></div></details>
 
   <div class="thm"><span class="name">T3.</span> <code>map-rev(LL1 @ LL2) = map-rev(LL1) @ map-rev(LL2)</code></div>
-  <details><summary>Show the proof (no lemmas)</summary><div class="body">
-  <p>Induction on LL1; fresh <code>l</code> : QidList, <code>ll1, ll2</code> : QidListList.</p>
+  <details><summary>Xem chứng minh (không cần bổ đề)</summary><div class="body">
+  <p>Quy nạp trên LL1; fresh <code>l</code> : QidList, <code>ll1, ll2</code> : QidListList.</p>
   <p><b>I.</b> <code>map-rev(qll-nil @ ll2) → map-rev(ll2)</code> by [@1]; <code>map-rev(qll-nil) @ map-rev(ll2) → qll-nil @ map-rev(ll2)</code> by [mr1] <code>→ map-rev(ll2)</code> by [@1]. ✓</p>
   <p><b>II.</b> IH: <code>map-rev(ll1 @ LL2) = map-rev(ll1) @ map-rev(LL2)</code></p>
   <div class="trace">
@@ -406,15 +518,15 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ map-rev(l | (ll1 @ ll2))</span><span class="by">by [@2]</span></div>
 <div class="row"><span>→ rev(l) | map-rev(ll1 @ ll2)</span><span class="by">by [mr2]</span></div>
 <div class="row"><span>→ rev(l) | (map-rev(ll1) @ map-rev(ll2))</span><span class="by">by (IH)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>map-rev(l | ll1) @ map-rev(ll2)</span><span></span></div>
 <div class="row"><span>→ (rev(l) | map-rev(ll1)) @ map-rev(ll2)</span><span class="by">by [mr2]</span></div>
 <div class="row"><span>→ rev(l) | (map-rev(ll1) @ map-rev(ll2))</span><span class="by">by [@2]</span></div>
   </div><p class="qed">∎</p></div></details>
 
   <div class="thm"><span class="name">T4.</span> <code>rev(map-rev(LL)) = map-rev(rev(LL))</code></div>
-  <details><summary>Show the proof (uses T3)</summary><div class="body">
-  <p>Induction on LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
+  <details><summary>Xem chứng minh (dùng T3)</summary><div class="body">
+  <p>Quy nạp trên LL; fresh <code>l</code> : QidList, <code>ll</code> : QidListList.</p>
   <p><b>I.</b> <code>rev(map-rev(qll-nil)) → rev(qll-nil) → qll-nil</code> by [mr1], [rev1]; <code>map-rev(rev(qll-nil)) → map-rev(qll-nil) → qll-nil</code> by [rev1], [mr1]. ✓</p>
   <p><b>II.</b> IH: <code>rev(map-rev(ll)) = map-rev(rev(ll))</code></p>
   <div class="trace">
@@ -422,7 +534,7 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ rev(rev(l) | map-rev(ll))</span><span class="by">by [mr2]</span></div>
 <div class="row"><span>→ rev(map-rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by [rev2]</span></div>
 <div class="row"><span>→ map-rev(rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by (IH)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>map-rev(rev(l | ll))</span><span></span></div>
 <div class="row"><span>→ map-rev(rev(ll) @ (l | qll-nil))</span><span class="by">by [rev2]</span></div>
 <div class="row"><span>→ map-rev(rev(ll)) @ map-rev(l | qll-nil)</span><span class="by">by (T3)</span></div>
@@ -430,46 +542,46 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ map-rev(rev(ll)) @ (rev(l) | qll-nil)</span><span class="by">by [mr1]</span></div>
   </div><p class="qed">∎</p></div></details>
 
-  <div class="hint"><b class="t">Practice the way he suggested</b>Before Tuesday, handwrite F, G, A, R, rev(rev(L)) = L and T1–T4 in your notes in exact course format, then bring the printed program and those notes. In the exam, you can cite any lemma you prove in your answer, plus anything proved in the lecture notes.</div>
+  <div class="hint"><b class="t">Ôn theo cách thầy gợi ý</b>Trước thứ Ba, tự tay chép F, G, A, R, rev(rev(L)) = L và T1–T4 vào vở theo đúng format của môn, rồi mang chương trình đã in và vở đó vào phòng thi. Trong bài thi, bạn được trích dẫn mọi bổ đề bạn đã chứng minh trong bài làm, cộng với mọi thứ đã chứng minh trong lecture notes.</div>
 </section>
 
 <section id="s8">
-  <h2><span class="n">8</span>Lecture notes 1–12 in one page</h2>
-  <p class="small">The tutorial focused on lectures 3, 4, 11 and 12. The rest is background you need to read the program.</p>
+  <h2><span class="n">8</span>Lecture notes 1–12 trong một trang</h2>
+  <p class="small">Buổi tutorial tập trung vào lecture 3, 4, 11 và 12. Phần còn lại là nền tảng để đọc hiểu chương trình.</p>
   <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Topic</th><th>What to know for the exam</th></tr></thead>
+    <thead><tr><th>#</th><th>Chủ đề</th><th>Cần biết cho kỳ thi</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Sorts, operators, terms, equations</td><td>Read <code>op f : S1 S2 -> S</code>, <code>var</code>, <code>eq</code>, <code>red</code>, <code>open … close</code>. Sorts are sets, e.g. NzNat ⊂ Nat.</td></tr>
-      <tr><td>2</td><td>Modules, order-sorted, lists of Nat</td><td><code>mod!</code>, imports <code>pr(…)</code>, subsorts <code>[Nil NnNatList &lt; NatList]</code>, <code>{constr}</code> constructors, <code>_|_</code> and <code>_@_</code>.</td></tr>
-      <tr><td>3</td><td>Term rewriting</td><td>Pattern match = find a substitution σ with σ(pattern) = term; sub-terms and positions; redex (instance of an equation's left side) and contractum; one-step rewrite; reduction; traces. <b>Used directly in exam traces.</b></td></tr>
-      <tr><td>4</td><td>Parameterized modules</td><td><code>mod! LIST(E :: TRIV)</code>, <code>Elt.E</code>, instantiation <code>LIST(QID)</code>, renaming <code>* {sort List -> QidList, op nil -> ql-nil}</code>. <b>This is how the exam program is built.</b></td></tr>
-      <tr><td>5</td><td>Tables (maps)</td><td>Key/value lists with lookup and update by pattern matching.</td></tr>
-      <tr><td>6</td><td>Infinite lists, E-strategy</td><td>Local strategy <code>{strat: (1 0)}</code> (eager: argument first) vs <code>{strat: (0 1 0)}</code> (try the top first, lazy). Sieve of Eratosthenes, Hamming's problem.</td></tr>
-      <tr><td>7</td><td>Multisets</td><td>Operators with <code>{assoc comm}</code> attributes; matching modulo AC.</td></tr>
-      <tr><td>8–10</td><td>Minila: interpreter, VM, compiler</td><td>An abstract syntax tree for a small language; interpreter = evaluate the tree; VM = stack machine instructions; compiler = tree → instructions; correctness = interpret(p) equals run(compile(p)).</td></tr>
-      <tr><td>11</td><td>Verification on natural numbers</td><td>Peano <code>0, s(X)</code>; induction on X: base <code>0</code>, step <code>s(x)</code>; assoc/comm of + and *; tail-recursive factorial with a generalized lemma.</td></tr>
-      <tr><td>12</td><td>Verification on lists</td><td>Induction on L: base <code>nil</code>, step <code>e | l</code>; assoc@; rev1 = rev2 via lemma <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code> (the "make it generic" step). Exercise 2: <code>rev(rev(L)) = L</code>. <b>Core of the exam.</b></td></tr>
+      <tr><td>1</td><td>Sort, toán tử, term, phương trình</td><td>Đọc được <code>op f : S1 S2 -> S</code>, <code>var</code>, <code>eq</code>, <code>red</code>, <code>open … close</code>. Sort là tập hợp, ví dụ NzNat ⊂ Nat.</td></tr>
+      <tr><td>2</td><td>Module, order-sorted, list số tự nhiên</td><td><code>mod!</code>, import <code>pr(…)</code>, subsort <code>[Nil NnNatList &lt; NatList]</code>, constructor <code>{constr}</code>, <code>_|_</code> và <code>_@_</code>.</td></tr>
+      <tr><td>3</td><td>Term rewriting</td><td>Pattern match = tìm substitution σ sao cho σ(pattern) = term; sub-term và vị trí; redex (instance của vế trái một phương trình) và contractum; one-step rewrite; reduction; trace. <b>Dùng trực tiếp khi viết trace trong đề.</b></td></tr>
+      <tr><td>4</td><td>Parameterized module</td><td><code>mod! LIST(E :: TRIV)</code>, <code>Elt.E</code>, instantiation <code>LIST(QID)</code>, renaming <code>* {sort List -> QidList, op nil -> ql-nil}</code>. <b>Chương trình của đề được xây đúng theo cách này.</b></td></tr>
+      <tr><td>5</td><td>Table (map)</td><td>List cặp key/value, tra cứu và cập nhật bằng pattern matching.</td></tr>
+      <tr><td>6</td><td>Infinite list, E-strategy</td><td>Local strategy <code>{strat: (1 0)}</code> (eager: rút gọn đối số trước) và <code>{strat: (0 1 0)}</code> (thử ở đỉnh trước, lazy). Sàng Eratosthenes, bài toán Hamming.</td></tr>
+      <tr><td>7</td><td>Multiset</td><td>Toán tử có thuộc tính <code>{assoc comm}</code>; matching modulo AC.</td></tr>
+      <tr><td>8–10</td><td>Minila: interpreter, VM, compiler</td><td>Cây cú pháp trừu tượng cho một ngôn ngữ nhỏ; interpreter = tính giá trị trên cây; VM = máy ngăn xếp chạy lệnh; compiler = cây → dãy lệnh; tính đúng = interpret(p) bằng run(compile(p)).</td></tr>
+      <tr><td>11</td><td>Kiểm chứng trên số tự nhiên</td><td>Peano <code>0, s(X)</code>; quy nạp trên X: base <code>0</code>, bước <code>s(x)</code>; kết hợp/giao hoán của + và *; factorial đệ quy đuôi với bổ đề tổng quát hóa.</td></tr>
+      <tr><td>12</td><td>Kiểm chứng trên list</td><td>Quy nạp trên L: base <code>nil</code>, bước <code>e | l</code>; assoc@; rev1 = rev2 nhờ bổ đề <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code> (bước "tổng quát hóa"). Bài 2: <code>rev(rev(L)) = L</code>. <b>Trọng tâm của đề thi.</b></td></tr>
     </tbody>
   </table></div>
-  <h3>Lecture 12's tail-recursive reverse (pattern to copy)</h3>
-  <p>The stuck terms were <code>sr2(l1, nil) @ (e | nil)</code> and <code>sr2(l1, e | nil)</code>. The direct lemma <code>sr2(L1, E | nil) = sr2(L1, nil) @ (E | nil)</code> is too specific (singleton), so make it generic: <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code>. Lemma F in step 4 follows the same idea: <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code>.</p>
+  <h3>Reverse đệ quy đuôi trong lecture 12 (mẫu để bắt chước)</h3>
+  <p>Hai term bị kẹt là <code>sr2(l1, nil) @ (e | nil)</code> và <code>sr2(l1, e | nil)</code>. Bổ đề trực tiếp <code>sr2(L1, E | nil) = sr2(L1, nil) @ (E | nil)</code> quá cụ thể (list một phần tử), nên tổng quát hóa: <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code>. Bổ đề F ở bước 4 theo đúng ý tưởng này: <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code>.</p>
 </section>
 
 <section id="s9">
-  <h2><span class="n">9</span>More practice</h2>
-  <p>Do these on paper first, then open the answer.</p>
+  <h2><span class="n">9</span>Luyện thêm</h2>
+  <p>Làm ra giấy trước, rồi mới mở đáp án.</p>
 
   <h3>Pattern matching (lecture 3, slide 8)</h3>
-  <p>Can the ground term match the pattern? If yes, give the substitution. The module is NATLIST: <code>hd</code>, <code>tl</code>, <code>_@_</code>, with variables X : Nat and L, L2 : NatList.</p>
-  <details><summary>1. tl(1 | 0 | nil) and tl(X | L)</summary><div class="body"><p>Yes: {X ← 1, L ← 0 | nil}.</p></div></details>
-  <details><summary>2. tl(tl(1 | 0 | nil)) and tl(X | L)</summary><div class="body"><p>No. The argument is <code>tl(1 | 0 | nil)</code>, whose top operator is <code>tl</code>, not <code>_|_</code>. Matching is purely syntactic, so it does not reduce the argument first.</p></div></details>
-  <details><summary>3. (4 | 3 | nil) @ (2 | 1 | 0 | nil) and (X | L) @ L2</summary><div class="body"><p>Yes: {X ← 4, L ← 3 | nil, L2 ← 2 | 1 | 0 | nil}.</p></div></details>
-  <details><summary>4. nil @ (2 | 1 | 0 | nil) and nil @ L2</summary><div class="body"><p>Yes: {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
-  <details><summary>5. 4 | ((3 | nil) @ (2 | 1 | 0 | nil)) and (X | L) @ L2</summary><div class="body"><p>No. The top operator of the term is <code>_|_</code>, but the pattern's is <code>_@_</code>. (Its sub-term <code>(3 | nil) @ (2 | 1 | 0 | nil)</code> does match, with {X ← 3, L ← nil, L2 ← 2 | 1 | 0 | nil}; that sub-term is a redex.)</p></div></details>
-  <details><summary>6. 4 | 3 | (nil @ (2 | 1 | 0 | nil)) and nil @ L2</summary><div class="body"><p>No at the top (top operator is <code>_|_</code>). The sub-term <code>nil @ (2 | 1 | 0 | nil)</code> matches with {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+  <p>Ground term có match được pattern không? Nếu có, cho substitution. Module là NATLIST: <code>hd</code>, <code>tl</code>, <code>_@_</code>, với biến X : Nat và L, L2 : NatList.</p>
+  <details><summary>1. tl(1 | 0 | nil) và tl(X | L)</summary><div class="body"><p>Có: {X ← 1, L ← 0 | nil}.</p></div></details>
+  <details><summary>2. tl(tl(1 | 0 | nil)) và tl(X | L)</summary><div class="body"><p>Không. Đối số là <code>tl(1 | 0 | nil)</code>, toán tử đỉnh là <code>tl</code>, không phải <code>_|_</code>. Matching thuần cú pháp, không rút gọn đối số trước.</p></div></details>
+  <details><summary>3. (4 | 3 | nil) @ (2 | 1 | 0 | nil) và (X | L) @ L2</summary><div class="body"><p>Có: {X ← 4, L ← 3 | nil, L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+  <details><summary>4. nil @ (2 | 1 | 0 | nil) và nil @ L2</summary><div class="body"><p>Có: {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+  <details><summary>5. 4 | ((3 | nil) @ (2 | 1 | 0 | nil)) và (X | L) @ L2</summary><div class="body"><p>Không. Toán tử đỉnh của term là <code>_|_</code>, còn của pattern là <code>_@_</code>. (Sub-term <code>(3 | nil) @ (2 | 1 | 0 | nil)</code> thì match, với {X ← 3, L ← nil, L2 ← 2 | 1 | 0 | nil}; sub-term đó là một redex.)</p></div></details>
+  <details><summary>6. 4 | 3 | (nil @ (2 | 1 | 0 | nil)) và nil @ L2</summary><div class="body"><p>Không match ở đỉnh (toán tử đỉnh là <code>_|_</code>). Sub-term <code>nil @ (2 | 1 | 0 | nil)</code> match với {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
 
-  <h3>Reduction trace on the exam program</h3>
-  <details><summary>Write the trace of rev('a | 'b | ql-nil)</summary><div class="body">
+  <h3>Reduction trace trên chương trình của đề</h3>
+  <details><summary>Viết trace của rev('a | 'b | ql-nil)</summary><div class="body">
   <div class="trace">
 <div class="row"><span>rev('a | 'b | ql-nil)</span><span></span></div>
 <div class="row"><span>→ rev('b | ql-nil) @ ('a | ql-nil)</span><span class="by">by [rev2]</span></div>
@@ -479,23 +591,23 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ 'b | (ql-nil @ ('a | ql-nil))</span><span class="by">by [@2]</span></div>
 <div class="row"><span>→ 'b | 'a | ql-nil</span><span class="by">by [@1]</span></div>
   </div></div></details>
-  <details><summary>Write the trace of map-rev(('a | 'b | ql-nil) | qll-nil)</summary><div class="body">
+  <details><summary>Viết trace của map-rev(('a | 'b | ql-nil) | qll-nil)</summary><div class="body">
   <div class="trace">
 <div class="row"><span>map-rev(('a | 'b | ql-nil) | qll-nil)</span><span></span></div>
 <div class="row"><span>→ rev('a | 'b | ql-nil) | map-rev(qll-nil)</span><span class="by">by [mr2]</span></div>
 <div class="row"><span>→ rev('a | 'b | ql-nil) | qll-nil</span><span class="by">by [mr1]</span></div>
-<div class="row"><span>→ … (the 6 steps of the trace above) …</span><span></span></div>
+<div class="row"><span>→ … (6 bước của trace ở trên) …</span><span></span></div>
 <div class="row"><span>→ ('b | 'a | ql-nil) | qll-nil</span><span></span></div>
-  </div><p class="small">In the exam, write every step; the "…" here only saves space.</p></div></details>
+  </div><p class="small">Trong bài thi phải viết đủ mọi bước; dấu "…" ở đây chỉ để tiết kiệm chỗ.</p></div></details>
 
-  <h3>One more proof</h3>
+  <h3>Thêm một chứng minh</h3>
   <div class="thm"><span class="name">P5.</span> <code>fold-@(LL, L2 @ L3) = L2 @ fold-@(LL, L3)</code></div>
-  <details><summary>Show the proof (uses only assoc@)</summary><div class="body">
+  <details><summary>Xem chứng minh (chỉ dùng assoc@)</summary><div class="body">
   <p>Proof by structural induction on LL. Let <code>l, l2, l3</code> be fresh constants of QidList and <code>ll</code> a fresh constant of QidListList.</p>
   <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil, l2 @ l3) = l2 @ fold-@(qll-nil, l3)</code></p>
   <div class="trace">
 <div class="row"><span>fold-@(qll-nil, l2 @ l3) → l2 @ l3</span><span class="by">by [f@1]</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>l2 @ fold-@(qll-nil, l3) → l2 @ l3</span><span class="by">by [f@1]</span></div>
   </div>
   <p><b>II. Induction case.</b> WTS: <code>fold-@(l | ll, l2 @ l3) = l2 @ fold-@(l | ll, l3)</code><br>IH: <code>fold-@(ll, L2 @ L3) = L2 @ fold-@(ll, L3)</code></p>
@@ -504,25 +616,25 @@ mod! QID-LIST-LIST {
 <div class="row"><span>→ fold-@(ll, (l2 @ l3) @ l)</span><span class="by">by [f@2]</span></div>
 <div class="row"><span>→ fold-@(ll, l2 @ (l3 @ l))</span><span class="by">by (assoc@)</span></div>
 <div class="row"><span>→ l2 @ fold-@(ll, l3 @ l)</span><span class="by">by (IH)</span></div>
-<div class="hd">other side</div>
+<div class="hd">vế còn lại</div>
 <div class="row"><span>l2 @ fold-@(l | ll, l3)</span><span></span></div>
 <div class="row"><span>→ l2 @ fold-@(ll, l3 @ l)</span><span class="by">by [f@2]</span></div>
   </div><p class="qed">∎</p>
-  <p class="small">With L3 := ql-nil and lemma A this gives Lemma F again. It is a good example of a more generic lemma being easier to prove.</p></div></details>
+  <p class="small">Với L3 := ql-nil và bổ đề A, ta lại được bổ đề F. Đây là ví dụ cho thấy bổ đề tổng quát hơn lại dễ chứng minh hơn.</p></div></details>
 </section>
 
 <section id="ask-sec">
-  <h2><span class="n">?</span>Ask Claude</h2>
+  <h2><span class="n">?</span>Hỏi Claude</h2>
   <div id="ask" style="display:flex;flex-direction:column;gap:10px">
-    <label for="q" class="small">Type your question, then tap "Send to Claude". GitHub opens with your question filled in; tap <b>Submit new issue</b> (you must be logged in to GitHub). Claude checks every 10 minutes and the answer appears below. Reload this page to see it.</label>
-    <textarea id="q" placeholder="e.g. In Lemma F, why does L2 stay a variable in the IH?"></textarea>
+    <label for="q" class="small">Gõ câu hỏi (tiếng Việt hay tiếng Anh đều được), rồi bấm "Gửi cho Claude". GitHub sẽ mở ra với câu hỏi đã điền sẵn; bấm <b>Submit new issue</b> (cần đăng nhập GitHub). Claude kiểm tra mỗi 10 phút và câu trả lời hiện ở dưới. Tải lại trang để xem.</label>
+    <textarea id="q" placeholder="Ví dụ: Trong bổ đề F, tại sao L2 vẫn là biến trong IH?"></textarea>
     <div class="btns">
-      <button id="send" type="button">Send to Claude</button>
-      <button id="copy" type="button" class="ghost">Copy question + guide for another AI</button>
+      <button id="send" type="button">Gửi cho Claude</button>
+      <button id="copy" type="button" class="ghost">Sao chép câu hỏi + tài liệu cho AI khác</button>
     </div>
     <p id="status" class="small" role="status"></p>
-    <h3>Answers</h3>
-    <div id="log" aria-live="polite"><p class="small">Loading answers…</p></div>
+    <h3>Câu trả lời</h3>
+    <div id="log" aria-live="polite"><p class="small">Đang tải câu trả lời…</p></div>
   </div>
 </section>
 </main>
@@ -537,27 +649,25 @@ mod! QID-LIST-LIST {
     document.querySelectorAll('main > section:not(#ask-sec), main > header').forEach(s => parts.push(s.innerText));
     return parts.join('\n\n').slice(0, 60000);
   }
-  const SYS = 'You are a patient tutor for the JAIST I217 Functional Programming (CafeOBJ) final exam. The student is studying from the guide below. Answer clearly and briefly; write proofs in the exact course format (Proof by structural induction on X, fresh constants, I. Base case, II. Induction case, WTS, IH, two reduction traces with "by [label]", end box).\n\n=== GUIDE ===\n';
+  const SYS = 'Bạn là gia sư kiên nhẫn cho kỳ thi cuối kỳ môn I217 Functional Programming (CafeOBJ) ở JAIST. Hãy trả lời bằng tiếng Việt, rõ ràng và ngắn gọn; khi viết chứng minh thì giữ đúng format của môn (Proof by structural induction on X, fresh constants, I. Base case, II. Induction case, WTS, IH, hai reduction trace có "by [nhãn]", ô vuông kết thúc). Sinh viên đang học theo tài liệu dưới đây.\n\n=== TÀI LIỆU ===\n';
   $('#send').addEventListener('click', () => {
     const text = q.value.trim();
-    if(!text){ status.textContent = 'Type a question first.'; return; }
+    if(!text){ status.textContent = 'Hãy gõ câu hỏi trước.'; return; }
     const title = '[FP] ' + text.replace(/\s+/g,' ').slice(0, 70);
-    const url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
-    window.location.href = url;
+    window.location.href = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
   });
   $('#copy').addEventListener('click', async () => {
-    const payload = SYS + guideText() + '\n=== QUESTION ===\n' + (q.value.trim() || '(type your question here)');
-    try { await navigator.clipboard.writeText(payload); status.textContent = 'Copied. Paste it into claude.ai, ChatGPT or Gemini.'; }
-    catch(e){ q.value = payload; q.focus(); q.select(); status.textContent = 'Copy was blocked. The text is now selected in the box; copy it manually.'; }
+    const payload = SYS + guideText() + '\n=== CÂU HỎI ===\n' + (q.value.trim() || '(gõ câu hỏi ở đây)');
+    try { await navigator.clipboard.writeText(payload); status.textContent = 'Đã sao chép. Dán vào claude.ai, ChatGPT hoặc Gemini.'; }
+    catch(e){ q.value = payload; q.focus(); q.select(); status.textContent = 'Không sao chép tự động được. Nội dung đã được chọn trong ô; hãy tự sao chép.'; }
   });
   function add(cls, text){ const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text; log.appendChild(d); }
   fetch('answers.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).then(items => {
     log.textContent = '';
-    if(!items.length){ log.innerHTML = '<p class="small">No answers yet. Your questions and Claude\'s answers will appear here, newest first.</p>'; return; }
-    items.slice().reverse().forEach(it => { add('q', 'Q (#' + it.issue + '): ' + it.question); add('a', it.answer); });
-  }).catch(() => { log.innerHTML = '<p class="small">Answers could not be loaded. Check your connection and reload.</p>'; });
+    if(!items.length){ log.innerHTML = '<p class="small">Chưa có câu trả lời nào. Câu hỏi của bạn và câu trả lời của Claude sẽ hiện ở đây, mới nhất ở trên.</p>'; return; }
+    items.slice().reverse().forEach(it => { add('q', 'Hỏi (#' + it.issue + '): ' + it.question); add('a', it.answer); });
+  }).catch(() => { log.innerHTML = '<p class="small">Không tải được câu trả lời. Kiểm tra kết nối rồi tải lại trang.</p>'; });
 })();
 </script>
-
 </body>
 </html>
