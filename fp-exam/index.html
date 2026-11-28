@@ -94,7 +94,7 @@ section{scroll-margin-top:60px}
 </header>
 
 <nav class="steps" aria-label="Steps">
-  <a href="#s0">0 Exam rules</a><a href="#s1">1 Program</a><a href="#s2">2 Traces</a><a href="#s3">3 Proof format</a><a href="#s4">4 Proof 1</a><a href="#s5">5 Proof 2</a><a href="#s6">6 HW12 lemmas</a><a href="#s7">7 Likely exam</a><a href="#s8">8 Lectures 1–12</a><a href="#ask-sec">Ask Claude</a>
+  <a href="#s0">0 Exam rules</a><a href="#s1">1 Program</a><a href="#s2">2 Traces</a><a href="#s3">3 Proof format</a><a href="#s4">4 Proof 1</a><a href="#s5">5 Proof 2</a><a href="#s6">6 HW12 lemmas</a><a href="#s7">7 Likely exam</a><a href="#s8">8 Lectures 1–12</a><a href="#s9">9 Practice</a><a href="#ask-sec">Ask Claude</a>
 </nav>
 
 <section id="s0">
@@ -453,6 +453,62 @@ mod! QID-LIST-LIST {
   </table></div>
   <h3>Lecture 12's tail-recursive reverse (pattern to copy)</h3>
   <p>The stuck terms were <code>sr2(l1, nil) @ (e | nil)</code> and <code>sr2(l1, e | nil)</code>. The direct lemma <code>sr2(L1, E | nil) = sr2(L1, nil) @ (E | nil)</code> is too specific (singleton), so make it generic: <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code>. Lemma F in step 4 follows the same idea: <code>fold-@(LL, L2) = L2 @ fold-@(LL, ql-nil)</code>.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>More practice</h2>
+  <p>Do these on paper first, then open the answer.</p>
+
+  <h3>Pattern matching (lecture 3, slide 8)</h3>
+  <p>Can the ground term match the pattern? If yes, give the substitution. The module is NATLIST: <code>hd</code>, <code>tl</code>, <code>_@_</code>, with variables X : Nat and L, L2 : NatList.</p>
+  <details><summary>1. tl(1 | 0 | nil) and tl(X | L)</summary><div class="body"><p>Yes: {X ← 1, L ← 0 | nil}.</p></div></details>
+  <details><summary>2. tl(tl(1 | 0 | nil)) and tl(X | L)</summary><div class="body"><p>No. The argument is <code>tl(1 | 0 | nil)</code>, whose top operator is <code>tl</code>, not <code>_|_</code>. Matching is purely syntactic, so it does not reduce the argument first.</p></div></details>
+  <details><summary>3. (4 | 3 | nil) @ (2 | 1 | 0 | nil) and (X | L) @ L2</summary><div class="body"><p>Yes: {X ← 4, L ← 3 | nil, L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+  <details><summary>4. nil @ (2 | 1 | 0 | nil) and nil @ L2</summary><div class="body"><p>Yes: {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+  <details><summary>5. 4 | ((3 | nil) @ (2 | 1 | 0 | nil)) and (X | L) @ L2</summary><div class="body"><p>No. The top operator of the term is <code>_|_</code>, but the pattern's is <code>_@_</code>. (Its sub-term <code>(3 | nil) @ (2 | 1 | 0 | nil)</code> does match, with {X ← 3, L ← nil, L2 ← 2 | 1 | 0 | nil}; that sub-term is a redex.)</p></div></details>
+  <details><summary>6. 4 | 3 | (nil @ (2 | 1 | 0 | nil)) and nil @ L2</summary><div class="body"><p>No at the top (top operator is <code>_|_</code>). The sub-term <code>nil @ (2 | 1 | 0 | nil)</code> matches with {L2 ← 2 | 1 | 0 | nil}.</p></div></details>
+
+  <h3>Reduction trace on the exam program</h3>
+  <details><summary>Write the trace of rev('a | 'b | ql-nil)</summary><div class="body">
+  <div class="trace">
+<div class="row"><span>rev('a | 'b | ql-nil)</span><span></span></div>
+<div class="row"><span>→ rev('b | ql-nil) @ ('a | ql-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ (rev(ql-nil) @ ('b | ql-nil)) @ ('a | ql-nil)</span><span class="by">by [rev2]</span></div>
+<div class="row"><span>→ (ql-nil @ ('b | ql-nil)) @ ('a | ql-nil)</span><span class="by">by [rev1]</span></div>
+<div class="row"><span>→ ('b | ql-nil) @ ('a | ql-nil)</span><span class="by">by [@1]</span></div>
+<div class="row"><span>→ 'b | (ql-nil @ ('a | ql-nil))</span><span class="by">by [@2]</span></div>
+<div class="row"><span>→ 'b | 'a | ql-nil</span><span class="by">by [@1]</span></div>
+  </div></div></details>
+  <details><summary>Write the trace of map-rev(('a | 'b | ql-nil) | qll-nil)</summary><div class="body">
+  <div class="trace">
+<div class="row"><span>map-rev(('a | 'b | ql-nil) | qll-nil)</span><span></span></div>
+<div class="row"><span>→ rev('a | 'b | ql-nil) | map-rev(qll-nil)</span><span class="by">by [mr2]</span></div>
+<div class="row"><span>→ rev('a | 'b | ql-nil) | qll-nil</span><span class="by">by [mr1]</span></div>
+<div class="row"><span>→ … (the 6 steps of the trace above) …</span><span></span></div>
+<div class="row"><span>→ ('b | 'a | ql-nil) | qll-nil</span><span></span></div>
+  </div><p class="small">In the exam, write every step; the "…" here only saves space.</p></div></details>
+
+  <h3>One more proof</h3>
+  <div class="thm"><span class="name">P5.</span> <code>fold-@(LL, L2 @ L3) = L2 @ fold-@(LL, L3)</code></div>
+  <details><summary>Show the proof (uses only assoc@)</summary><div class="body">
+  <p>Proof by structural induction on LL. Let <code>l, l2, l3</code> be fresh constants of QidList and <code>ll</code> a fresh constant of QidListList.</p>
+  <p><b>I. Base case.</b> WTS: <code>fold-@(qll-nil, l2 @ l3) = l2 @ fold-@(qll-nil, l3)</code></p>
+  <div class="trace">
+<div class="row"><span>fold-@(qll-nil, l2 @ l3) → l2 @ l3</span><span class="by">by [f@1]</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>l2 @ fold-@(qll-nil, l3) → l2 @ l3</span><span class="by">by [f@1]</span></div>
+  </div>
+  <p><b>II. Induction case.</b> WTS: <code>fold-@(l | ll, l2 @ l3) = l2 @ fold-@(l | ll, l3)</code><br>IH: <code>fold-@(ll, L2 @ L3) = L2 @ fold-@(ll, L3)</code></p>
+  <div class="trace">
+<div class="row"><span>fold-@(l | ll, l2 @ l3)</span><span></span></div>
+<div class="row"><span>→ fold-@(ll, (l2 @ l3) @ l)</span><span class="by">by [f@2]</span></div>
+<div class="row"><span>→ fold-@(ll, l2 @ (l3 @ l))</span><span class="by">by (assoc@)</span></div>
+<div class="row"><span>→ l2 @ fold-@(ll, l3 @ l)</span><span class="by">by (IH)</span></div>
+<div class="hd">other side</div>
+<div class="row"><span>l2 @ fold-@(l | ll, l3)</span><span></span></div>
+<div class="row"><span>→ l2 @ fold-@(ll, l3 @ l)</span><span class="by">by [f@2]</span></div>
+  </div><p class="qed">∎</p>
+  <p class="small">With L3 := ql-nil and lemma A this gives Lemma F again. It is a good example of a more generic lemma being easier to prove.</p></div></details>
 </section>
 
 <section id="ask-sec">
