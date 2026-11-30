@@ -35,6 +35,7 @@ audio{width:100%}
 section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
 .ch:first-of-type{border-top:0}
+.ch audio{width:100%;margin-top:4px}
 .ch button,.ln button{font-family:var(--f-mono);font-size:.85rem;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;cursor:pointer}
 .ch b{display:block}
 .ch .key{background:var(--hint-soft);border-left:3px solid var(--hint);padding:4px 8px;border-radius:4px;margin-top:4px}
@@ -58,6 +59,14 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p class="small" id="now">Bấm vào mốc thời gian bất kỳ để nghe từ đó.</p>
   </div>
 
+  <section id="lec14">
+    <h2>Bài giảng cuối (lecture 14, sáng 26/11) — các đoạn quan trọng</h2>
+    <p class="small">Cùng ngày với buổi tutorial. Bài giảng về CITP (công cụ chứng minh), nhưng nửa sau và sau giờ học có những câu quan trọng cho kỳ thi.</p>
+    <div class="ch"><span class="small mono">101:47</span><div><b>Phạm vi thi: lecture 11 và 12</b><p>"So lecture… class 11 and class 12… I clearly, clearly [say] the scope of the examination."</p><audio controls preload="none" src="lec14_scope.m4a"></audio></div></div>
+    <div class="ch"><span class="small mono">98:45</span><div><b>Tài liệu được mang vào</b><p>Mọi tài liệu giấy, kể cả sách — "nhưng tôi không nghĩ sách sẽ giúp. Vở ghi của bạn sẽ giúp." Hãy dự buổi tutorial chiều nay.</p><audio controls preload="none" src="lec14_paper.m4a"></audio></div></div>
+    <div class="ch"><span class="small mono">64:55</span><div><b>Chỉ dùng phương trình trái → phải</b><p>Về toán, phương trình dùng được cả hai chiều; nhưng trong môn này chỉ trái → phải, "vì CafeOBJ làm như vậy". Vì thế phải chứng minh riêng Lemma 1 rev2(L) = rev1(L) dù nó chỉ là Theorem 1 đảo chiều.</p><audio controls preload="none" src="lec14_l2r.m4a"></audio></div></div>
+    <div class="ch"><span class="small mono">105:55</span><div><b>Trong thi dùng "proof by reduction" được không?</b><p>"Either. But the standard strategy is structural induction." Cả hai cách đều cần bổ đề.</p><audio controls preload="none" src="lec14_red.m4a"></audio></div></div>
+  </section>
   <section>
     <h2>Các phần của buổi học (tóm tắt tiếng Việt)</h2>
     <div id="chapters"></div>

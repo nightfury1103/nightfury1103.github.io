@@ -60,6 +60,7 @@ td code{font-size:.85em}
 <header style="display:flex;flex-direction:column;gap:6px">
   <p class="noprint"><a href="index.html">← Về trang ôn thi</a></p>
   <h1>Bảng tra cứu bổ đề — I217</h1>
+  <p class="key"><b>Phạm vi thi: lecture 11 và 12</b> (thầy nói rõ ở bài giảng cuối, phút 101:47). Mục 1–6: chương trình của buổi tutorial. Mục 7: rev1/rev2 (lecture 12 + bài giảng cuối). Mục 8: số tự nhiên (lecture 11).</p>
   <p class="small">Mọi phương trình của chương trình và mọi bổ đề/định lý đã chứng minh, kèm chứng minh rút gọn. Trong bài thi phải viết đủ format (Proof by structural induction on…, fresh constants, Base case, Induction case, WTS, IH, ∎). Chỉ dùng phương trình trái → phải. In ra: dùng chức năng in của trình duyệt (Safari: nút Chia sẻ → In).</p>
 </header>
 
@@ -234,7 +235,125 @@ II. IH: rev(map-rev(ll)) = map-rev(rev(ll))
 <pre class="pf">fold-@(ll1 @ ll2, ql-nil) →[G] fold-@(ll2, fold-@(ll1, ql-nil)) →[F] fold-@(ll1, ql-nil) @ fold-@(ll2, ql-nil)</pre>
 </div>
 
-<h2>6. Nhớ khi làm bài</h2>
+<h2>7. Lecture 12 + bài giảng cuối: rev1, rev2 (trong phạm vi thi)</h2>
+<div class="card">
+<div class="tbl"><table>
+  <thead><tr><th>Nhãn</th><th>Phương trình (module LIST2, lecture 12)</th></tr></thead>
+  <tbody>
+    <tr><td><code>(r1-1)</code></td><td><code>rev1(nil) = nil</code></td></tr>
+    <tr><td><code>(r1-2)</code></td><td><code>rev1(E | L1) = rev1(L1) @ (E | nil)</code></td></tr>
+    <tr><td><code>(r2)</code></td><td><code>rev2(L1) = sr2(L1, nil)</code></td></tr>
+    <tr><td><code>(sr2-1)</code></td><td><code>sr2(nil, L2) = L2</code></td></tr>
+    <tr><td><code>(sr2-2)</code></td><td><code>sr2(E | L1, L2) = sr2(L1, E | L2)</code></td></tr>
+  </tbody>
+</table></div>
+<p class="small">Trích dẫn được (có trong lecture 12): assoc@, <b>ctrr</b> <code>rev1(L) = rev2(L)</code>, <b>p-sr2</b> <code>sr2(L1, E2 | L2) = sr2(L1, nil) @ (E2 | L2)</code>. Bài giảng cuối, thầy viết lên bảng đúng các định lý dưới đây.</p>
+<img src="board-lec14-thm.jpg" alt="Bảng trắng bài giảng cuối: Theorem 1-3 và Lemma 1 chứng minh by reduction" loading="lazy" style="border-radius:6px;border:1px solid var(--line)">
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">Th1</span><span class="stmt">rev1(L) = rev2(L)</span><span class="small">(ctrr — lecture 12, trích dẫn được)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L1</span><span><b>Cần:</b> p-sr2 (p-sr2 cần assoc@)</span></div>
+<pre class="pf">I.  rev1(nil) →(r1-1) nil ;  rev2(nil) →(r2) sr2(nil, nil) →(sr2-1) nil
+II. IH: rev1(l1) = rev2(l1)
+    rev1(e | l1) →(r1-2) rev1(l1) @ (e | nil) →(IH) rev2(l1) @ (e | nil) →(r2) sr2(l1, nil) @ (e | nil)
+    rev2(e | l1) →(r2) sr2(e | l1, nil) →(sr2-2) sr2(l1, e | nil) →(p-sr2) sr2(l1, nil) @ (e | nil)</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">Lem1</span><span class="stmt">rev2(L) = rev1(L)</span><span class="small">(bài giảng cuối — proof by reduction)</span></div>
+  <div class="meta"><span><b>Không quy nạp</b></span><span><b>Cần:</b> Th1</span><span><b>Fresh:</b> l : List</span></div>
+<pre class="pf">WTS: rev2(l) = rev1(l)
+rev1(l) →(Th1) rev2(l)          ∎   (rewrite vế phải; vế trái đã là rev2(l))</pre>
+  <p class="key">Về toán không cần chứng minh (chỉ là Th1 đảo chiều), nhưng vì chỉ được dùng trái → phải nên phải có Lem1 riêng. Thầy dùng ví dụ này để giải thích luật đó.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">Th3</span><span class="stmt">rev2(rev2(L)) = L</span><span class="small">(cách 1: by reduction)</span></div>
+  <div class="meta"><span><b>Không quy nạp</b></span><span><b>Cần:</b> Lem1, Th2 = rev1(rev1(L)) = L (HW12)</span><span><b>Fresh:</b> l : List</span></div>
+<pre class="pf">WTS: rev2(rev2(l)) = l
+rev2(rev2(l)) →(Lem1) rev1(rev2(l)) →(Lem1) rev1(rev1(l)) →(Th2) l     ∎</pre>
+  <p class="key">Thầy: proof by reduction được phép trong bài thi ("Either"), nhưng chiến lược chuẩn là structural induction; cả hai cách đều cần bổ đề.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">Q</span><span class="stmt">sr2(sr2(L, E | L2), nil) = rev1(E | L2) @ L</span><span class="small">(bổ đề tổng quát hóa thầy viết sau giờ học)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L</span><span><b>Cần:</b> assoc@, p-sr2, Th1</span><span><b>Fresh:</b> e e2 : Elt.E, l l2 : List</span></div>
+<pre class="pf">I.  WTS: sr2(sr2(nil, e2 | l2), nil) = rev1(e2 | l2) @ nil
+    sr2(sr2(nil, e2 | l2), nil) →(sr2-1) sr2(e2 | l2, nil) →(sr2-2) sr2(l2, e2 | nil)
+      →(p-sr2) sr2(l2, nil) @ (e2 | nil)
+    rev1(e2 | l2) @ nil →(r1-2) (rev1(l2) @ (e2 | nil)) @ nil →(assoc@) rev1(l2) @ ((e2 | nil) @ nil)
+      →(@2) rev1(l2) @ (e2 | (nil @ nil)) →(@1) rev1(l2) @ (e2 | nil)
+      →(Th1) rev2(l2) @ (e2 | nil) →(r2) sr2(l2, nil) @ (e2 | nil)
+II. IH: sr2(sr2(l, E | L2), nil) = rev1(E | L2) @ l        (E, L2 vẫn là biến)
+    WTS: sr2(sr2(e | l, e2 | l2), nil) = rev1(e2 | l2) @ (e | l)
+    sr2(sr2(e | l, e2 | l2), nil) →(sr2-2) sr2(sr2(l, e | e2 | l2), nil)
+      →(IH) rev1(e | e2 | l2) @ l →(r1-2) (rev1(e2 | l2) @ (e | nil)) @ l
+      →(assoc@) rev1(e2 | l2) @ ((e | nil) @ l) →(@2) rev1(e2 | l2) @ (e | (nil @ l)) →(@1) rev1(e2 | l2) @ (e | l)
+    (bằng vế phải)                                                    ∎</pre>
+  <p class="key">Cách tìm Q: trong Th3 bị kẹt ở <code>sr2(sr2(l, e | nil), nil)</code> = <code>e | l</code>. Bổ đề <code>sr2(sr2(L, E | nil), nil) = E | L</code> quá cụ thể (list một phần tử) → tổng quát hóa <code>E | nil</code> thành <code>E | L2</code>.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">Th3</span><span class="stmt">rev2(rev2(L)) = L</span><span class="small">(cách 2: by structural induction — bài tập thầy giao)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L</span><span><b>Cần:</b> Q</span><span><b>Fresh:</b> e : Elt.E, l : List</span></div>
+<pre class="pf">I.  rev2(rev2(nil)) →(r2) rev2(sr2(nil, nil)) →(sr2-1) rev2(nil) →(r2) sr2(nil, nil) →(sr2-1) nil
+II. IH: rev2(rev2(l)) = l
+    rev2(rev2(e | l)) →(r2) rev2(sr2(e | l, nil)) →(sr2-2) rev2(sr2(l, e | nil)) →(r2) sr2(sr2(l, e | nil), nil)
+      →(Q) rev1(e | nil) @ l →(r1-2) (rev1(nil) @ (e | nil)) @ l →(r1-1) (nil @ (e | nil)) @ l
+      →(@1) (e | nil) @ l →(@2) e | (nil @ l) →(@1) e | l                ∎</pre>
+  <p class="small">Ở đây IH không cần dùng; viết IH ra vẫn đúng format.</p>
+</div>
+
+<h2>8. Lecture 11: số tự nhiên Peano (trong phạm vi thi)</h2>
+<div class="card">
+<div class="tbl"><table>
+  <thead><tr><th>Nhãn</th><th>Phương trình</th></tr></thead>
+  <tbody>
+    <tr><td><code>(+1) (+2)</code></td><td><code>0 + Y = Y</code> ; <code>s(X) + Y = s(X + Y)</code></td></tr>
+    <tr><td><code>(*1) (*2)</code></td><td><code>0 * Y = 0</code> ; <code>s(X) * Y = (X * Y) + Y</code></td></tr>
+    <tr><td><code>(f1-1) (f1-2)</code></td><td><code>fact1(0) = s(0)</code> ; <code>fact1(s(X)) = s(X) * fact1(X)</code></td></tr>
+    <tr><td><code>(f2) (sf2-1) (sf2-2)</code></td><td><code>fact2(X) = sfact2(X, s(0))</code> ; <code>sfact2(0, Y) = Y</code> ; <code>sfact2(s(X), Y) = sfact2(X, s(X) * Y)</code></td></tr>
+  </tbody>
+</table></div>
+<p class="small">Quy nạp trên số: base <code>0</code>, bước <code>s(x)</code>; biến quy nạp là đối số mà hàm chia 0 / s(X) (đối số đầu của + và *). Mọi kết quả dưới đây có trong lecture 11 → trích dẫn được trong bài thi.</p>
+</div>
+<pre class="tree">rz+   X + 0 = X                        ← không cần gì
+rs+   X + s(Y) = s(X + Y)               ← không cần gì
+assoc+ (X + Y) + Z = X + (Y + Z)        ← không cần gì
+comm+ X + Y = Y + X                     ← rz+, rs+
+d*o+  (X + Y) * Z = (X * Z) + (Y * Z)   ← assoc+, comm+
+assoc* (X * Y) * Z = X * (Y * Z)        ← d*o+
+rz*   X * 0 = 0                         ← không cần gì
+rs*   X * s(Y) = (X * Y) + X            ← comm+, assoc+
+comm* X * Y = Y * X                     ← rz*, rs*
+p-sf2 Y * sfact2(X, Z) = sfact2(X, Y * Z)   ← comm*, assoc*
+trf   fact1(X) = fact2(X)               ← p-sf2</pre>
+<div class="card">
+  <div class="head"><span class="tag">mẫu</span><span class="stmt">rz+: X + 0 = X</span></div>
+<pre class="pf">Proof by structural induction on X. Let x be a fresh constant of PNat.
+I.  0 + 0 →(+1) 0
+II. IH: x + 0 = x
+    s(x) + 0 →(+2) s(x + 0) →(IH) s(x)        ∎</pre>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">comm+</span><span class="stmt">X + Y = Y + X</span></div>
+<pre class="pf">I.  0 + y →(+1) y ;  y + 0 →(rz+) y
+II. IH: x + Y = Y + x
+    s(x) + y →(+2) s(x + y) →(IH) s(y + x) ;  y + s(x) →(rs+) s(y + x)        ∎</pre>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">trf</span><span class="stmt">fact1(X) = fact2(X)</span></div>
+<pre class="pf">I.  fact1(0) →(f1-1) s(0) ;  fact2(0) →(f2) sfact2(0, s(0)) →(sf2-1) s(0)
+II. IH: fact1(x) = fact2(x)
+    fact1(s(x)) →(f1-2) s(x) * fact1(x) →(IH) s(x) * fact2(x) →(f2) s(x) * sfact2(x, s(0))
+      →(p-sf2) sfact2(x, s(x) * s(0))
+    fact2(s(x)) →(f2) sfact2(s(x), s(0)) →(sf2-2) sfact2(x, s(x) * s(0))        ∎</pre>
+  <p class="key">Chỗ kẹt <code>s(x) * sfact2(x, s(0))</code> vs <code>sfact2(x, s(x) * s(0))</code> → bổ đề tổng quát hóa p-sf2 (giống p-sr2 của lecture 12).</p>
+</div>
+<p class="small">Chứng minh đầy đủ của tất cả bổ đề lecture 11 có trong <a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote11.pdf">lectureNote11.pdf</a> và lecture 12 trong <a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote12.pdf">lectureNote12.pdf</a>. <b>Hãy in hai file này</b> mang vào phòng thi (được phép mọi tài liệu giấy).</p>
+
+<h2>9. Nhớ khi làm bài</h2>
 <div class="card">
   <ul style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px">
     <li>Chỉ dùng phương trình, bổ đề, IH theo chiều <b>trái → phải</b>. Đề viết ngược chiều thì rewrite vế bên kia cho tới khi gặp nhau.</li>
