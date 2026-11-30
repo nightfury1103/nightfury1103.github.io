@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I217 Lemma Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+/* Layout: one column of compact lemma cards; prints as dense A4 sheets */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#dde2e9;
+  --accent:#2f5d9e; --accent-soft:#e6eef9; --hint:#9a5b00; --hint-soft:#fff3dd; --code-bg:#eef1f5;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414; --code-bg:#151a22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --accent-soft:#1f2b3d; --hint:#f0b45a; --hint-soft:#2e2414; --code-bg:#151a22; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:820px;margin:0 auto;padding-block:16px 60px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.1rem;margin:8px 0 0}
+p{margin:0}
+a{color:var(--accent)}
+.small{font-size:.82rem;color:var(--muted)}
+code,.mono{font-family:var(--f-mono)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;break-inside:avoid;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tag{font-family:var(--f-mono);font-weight:700;color:var(--accent);min-width:2.6em}
+.stmt{font-family:var(--f-mono);font-weight:600;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.pf{font-family:var(--f-mono);font-size:.78rem;line-height:1.45;background:var(--code-bg);border-radius:6px;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.key{background:var(--hint-soft);border-left:3px solid var(--hint);padding:4px 8px;border-radius:4px;font-size:.85rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:.85rem;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td code{font-size:.85em}
+.tree{font-family:var(--f-mono);font-size:.82rem;white-space:pre;overflow-x:auto;background:var(--code-bg);border-radius:6px;padding:8px 10px;margin:0}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#bbb;--accent:#000;--code-bg:#f2f2f2;--hint-soft:#f2f2f2;--hint:#000}
+  body{font-size:10.5px;padding:0}
+  main{max-width:none;padding:0;gap:6px}
+  .noprint{display:none!important}
+  .card{padding:5px 7px;border-radius:4px}
+  .pf{font-size:9px;padding:4px 6px}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:6px">
+  <p class="noprint"><a href="index.html">← Về trang ôn thi</a></p>
+  <h1>Bảng tra cứu bổ đề — I217</h1>
+  <p class="small">Mọi phương trình của chương trình và mọi bổ đề/định lý đã chứng minh, kèm chứng minh rút gọn. Trong bài thi phải viết đủ format (Proof by structural induction on…, fresh constants, Base case, Induction case, WTS, IH, ∎). Chỉ dùng phương trình trái → phải. In ra: dùng chức năng in của trình duyệt (Safari: nút Chia sẻ → In).</p>
+</header>
+
+<h2>1. Phương trình của chương trình</h2>
+<div class="card"><div class="tbl"><table>
+  <thead><tr><th>Nhãn</th><th>Phương trình</th><th>Nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td><code>[@1]</code></td><td><code>nil @ L2 = L2</code></td><td>nối list rỗng</td></tr>
+    <tr><td><code>[@2]</code></td><td><code>(X | L) @ L2 = X | (L @ L2)</code></td><td>đưa phần tử đầu ra ngoài</td></tr>
+    <tr><td><code>[rev1]</code></td><td><code>rev(nil) = nil</code></td><td>đảo list rỗng</td></tr>
+    <tr><td><code>[rev2]</code></td><td><code>rev(X | L) = rev(L) @ (X | nil)</code></td><td>đảo đuôi, gắn X vào cuối</td></tr>
+    <tr><td><code>[f@1]</code></td><td><code>fold-@(qll-nil, L2) = L2</code></td><td>hết list con → trả biến tích lũy</td></tr>
+    <tr><td><code>[f@2]</code></td><td><code>fold-@(L | LL, L2) = fold-@(LL, L2 @ L)</code></td><td>nối list con đầu vào sau L2</td></tr>
+    <tr><td><code>[mr1]</code></td><td><code>map-rev(qll-nil) = qll-nil</code></td><td></td></tr>
+    <tr><td><code>[mr2]</code></td><td><code>map-rev(L | LL) = rev(L) | map-rev(LL)</code></td><td>đảo từng list con</td></tr>
+  </tbody>
+</table></div>
+<p class="small">[@1] [@2] [rev1] [rev2] là generic: dùng cho cả QidList (nil = ql-nil) và QidListList (nil = qll-nil). Biến: X : Elt.E (phần tử); L, L2 : QidList; LL : QidListList.</p></div>
+
+<h2>2. Bổ đề nào dùng bổ đề nào</h2>
+<pre class="tree">assoc@  (lecture notes — dùng không cần chứng minh)
+A   L @ nil = L                         ← không cần gì
+R   rev(L1 @ L2) = rev(L2) @ rev(L1)    ← A, assoc@
+RR  rev(rev(L)) = L                     ← R
+F   fold-@(LL, L) = L @ fold-@(LL, ql-nil)        ← A, assoc@
+G   fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))   ← không cần gì
+P5  fold-@(LL, L2 @ L3) = L2 @ fold-@(LL, L3)     ← assoc@
+T1  rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)  ← F, R, G
+T2  map-rev(map-rev(LL)) = LL           ← RR
+T3  map-rev(LL1 @ LL2) = map-rev(LL1) @ map-rev(LL2)   ← không cần gì
+T4  rev(map-rev(LL)) = map-rev(rev(LL)) ← T3
+V1  rev(fold-@(rev(map-rev(LL)), ql-nil)) = fold-@(LL, ql-nil)  ← T1, T4, T2, RR
+V2  fold-@(LL1 @ LL2, ql-nil) = fold-@(LL1, ql-nil) @ fold-@(LL2, ql-nil)  ← G, F</pre>
+<p class="small">A, R, RR, F, G không có trong lecture notes → trong bài thi hãy viết cả chứng minh. Chỉ assoc@ là trích dẫn được.</p>
+
+<h2>3. Bổ đề cơ bản (HW12)</h2>
+
+<div class="card">
+  <div class="head"><span class="tag">assoc@</span><span class="stmt">(L1 @ L2) @ L3 = L1 @ (L2 @ L3)</span></div>
+  <div class="meta"><span><b>Nguồn:</b> lecture 12 — trích dẫn, không cần chứng minh</span><span><b>Chiều dùng:</b> chỉ (..@..)@.. → ..@(..@..)</span></div>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">A</span><span class="stmt">L @ nil = L</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L</span><span><b>Cần:</b> không</span><span><b>Fresh:</b> e : Elt.E, l : List</span></div>
+<pre class="pf">I.  nil @ nil →[@1] nil
+II. IH: l @ nil = l
+    (e | l) @ nil →[@2] e | (l @ nil) →[IH] e | l</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">R</span><span class="stmt">rev(L1 @ L2) = rev(L2) @ rev(L1)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L1</span><span><b>Cần:</b> A, assoc@</span><span><b>Fresh:</b> e : Elt.E, l1 l2 : List</span></div>
+<pre class="pf">I.  rev(nil @ l2) →[@1] rev(l2)
+    rev(l2) @ rev(nil) →[rev1] rev(l2) @ nil →[A] rev(l2)
+II. IH: rev(l1 @ L2) = rev(L2) @ rev(l1)
+    rev((e | l1) @ l2) →[@2] rev(e | (l1 @ l2)) →[rev2] rev(l1 @ l2) @ (e | nil)
+      →[IH] (rev(l2) @ rev(l1)) @ (e | nil) →[assoc@] rev(l2) @ (rev(l1) @ (e | nil))
+    rev(l2) @ rev(e | l1) →[rev2] rev(l2) @ (rev(l1) @ (e | nil))</pre>
+  <p class="key">Chỗ kẹt: base case ra <code>rev(l2) @ nil</code> → cần A.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">RR</span><span class="stmt">rev(rev(L)) = L</span><span class="small">(HW12 bài 2 — thầy viết 3 lần)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L</span><span><b>Cần:</b> R</span><span><b>Fresh:</b> e : Elt.E, l : List</span></div>
+<pre class="pf">I.  rev(rev(nil)) →[rev1] rev(nil) →[rev1] nil
+II. IH: rev(rev(l)) = l
+    rev(rev(e | l)) →[rev2] rev(rev(l) @ (e | nil)) →[R] rev(e | nil) @ rev(rev(l))
+      →[IH] rev(e | nil) @ l →[rev2] (rev(nil) @ (e | nil)) @ l →[rev1] (nil @ (e | nil)) @ l
+      →[@1] (e | nil) @ l →[@2] e | (nil @ l) →[@1] e | l</pre>
+</div>
+
+<h2>4. Bổ đề về fold-@ (hai chứng minh của buổi tutorial)</h2>
+
+<div class="card">
+  <div class="head"><span class="tag">F</span><span class="stmt">fold-@(LL, L) = L @ fold-@(LL, ql-nil)</span><span class="small">(chứng minh 1 trên bảng)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL</span><span><b>Cần:</b> A, assoc@</span><span><b>Fresh:</b> l l' : QidList, ll : QidListList</span></div>
+<pre class="pf">I.  fold-@(qll-nil, l) →[f@1] l
+    l @ fold-@(qll-nil, ql-nil) →[f@1] l @ ql-nil →[A] l
+II. IH: fold-@(ll, L) = L @ fold-@(ll, ql-nil)      (L vẫn là biến)
+    fold-@(l' | ll, l) →[f@2] fold-@(ll, l @ l') →[IH] (l @ l') @ fold-@(ll, ql-nil)
+      →[assoc@] l @ (l' @ fold-@(ll, ql-nil))
+    l @ fold-@(l' | ll, ql-nil) →[f@2] l @ fold-@(ll, ql-nil @ l') →[@1] l @ fold-@(ll, l')
+      →[IH] l @ (l' @ fold-@(ll, ql-nil))</pre>
+  <p class="key">IH dùng 2 lần với L khác nhau (L := l @ l' và L := l') → L phải giữ là biến.</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">G</span><span class="stmt">fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</span><span class="small">(chứng minh 2 trên bảng)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL1</span><span><b>Cần:</b> không</span><span><b>Fresh:</b> l l1 : QidList, ll1 ll2 : QidListList</span></div>
+<pre class="pf">I.  fold-@(qll-nil @ ll2, l) →[@1] fold-@(ll2, l)
+    fold-@(ll2, fold-@(qll-nil, l)) →[f@1] fold-@(ll2, l)
+II. IH: fold-@(ll1 @ LL2, L) = fold-@(LL2, fold-@(ll1, L))
+    fold-@((l1 | ll1) @ ll2, l) →[@2] fold-@(l1 | (ll1 @ ll2), l) →[f@2] fold-@(ll1 @ ll2, l @ l1)
+      →[IH] fold-@(ll2, fold-@(ll1, l @ l1))
+    fold-@(ll2, fold-@(l1 | ll1, l)) →[f@2] fold-@(ll2, fold-@(ll1, l @ l1))</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">P5</span><span class="stmt">fold-@(LL, L2 @ L3) = L2 @ fold-@(LL, L3)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL</span><span><b>Cần:</b> assoc@</span><span><b>Fresh:</b> l l2 l3 : QidList, ll : QidListList</span></div>
+<pre class="pf">I.  fold-@(qll-nil, l2 @ l3) →[f@1] l2 @ l3 ;  l2 @ fold-@(qll-nil, l3) →[f@1] l2 @ l3
+II. IH: fold-@(ll, L2 @ L3) = L2 @ fold-@(ll, L3)
+    fold-@(l | ll, l2 @ l3) →[f@2] fold-@(ll, (l2 @ l3) @ l) →[assoc@] fold-@(ll, l2 @ (l3 @ l))
+      →[IH] l2 @ fold-@(ll, l3 @ l)
+    l2 @ fold-@(l | ll, l3) →[f@2] l2 @ fold-@(ll, l3 @ l)</pre>
+</div>
+
+<h2>5. Định lý dự đoán</h2>
+
+<div class="card">
+  <div class="head"><span class="tag">T1</span><span class="stmt">rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</span><span class="small">(khả năng cao nhất)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL</span><span><b>Cần:</b> F, R, G</span><span><b>Fresh:</b> l : QidList, ll : QidListList</span></div>
+<pre class="pf">I.  rev(fold-@(qll-nil, ql-nil)) →[f@1] rev(ql-nil) →[rev1] ql-nil
+    fold-@(rev(map-rev(qll-nil)), ql-nil) →[mr1] fold-@(rev(qll-nil), ql-nil) →[rev1] fold-@(qll-nil, ql-nil) →[f@1] ql-nil
+II. IH: rev(fold-@(ll, ql-nil)) = fold-@(rev(map-rev(ll)), ql-nil)
+    rev(fold-@(l | ll, ql-nil)) →[f@2] rev(fold-@(ll, ql-nil @ l)) →[@1] rev(fold-@(ll, l))
+      →[F] rev(l @ fold-@(ll, ql-nil)) →[R] rev(fold-@(ll, ql-nil)) @ rev(l)
+      →[IH] fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)
+    fold-@(rev(map-rev(l | ll)), ql-nil) →[mr2] fold-@(rev(rev(l) | map-rev(ll)), ql-nil)
+      →[rev2] fold-@(rev(map-rev(ll)) @ (rev(l) | qll-nil), ql-nil)
+      →[G] fold-@(rev(l) | qll-nil, fold-@(rev(map-rev(ll)), ql-nil))
+      →[f@2] fold-@(qll-nil, fold-@(rev(map-rev(ll)), ql-nil) @ rev(l))
+      →[f@1] fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)</pre>
+  <p class="key">R dùng trên QidList; [rev2] ở vế phải dùng trên QidListList (phần tử là rev(l)).</p>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">T2</span><span class="stmt">map-rev(map-rev(LL)) = LL</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL</span><span><b>Cần:</b> RR</span></div>
+<pre class="pf">I.  map-rev(map-rev(qll-nil)) →[mr1] map-rev(qll-nil) →[mr1] qll-nil
+II. IH: map-rev(map-rev(ll)) = ll
+    map-rev(map-rev(l | ll)) →[mr2] map-rev(rev(l) | map-rev(ll)) →[mr2] rev(rev(l)) | map-rev(map-rev(ll))
+      →[RR] l | map-rev(map-rev(ll)) →[IH] l | ll</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">T3</span><span class="stmt">map-rev(LL1 @ LL2) = map-rev(LL1) @ map-rev(LL2)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL1</span><span><b>Cần:</b> không</span></div>
+<pre class="pf">I.  map-rev(qll-nil @ ll2) →[@1] map-rev(ll2)
+    map-rev(qll-nil) @ map-rev(ll2) →[mr1] qll-nil @ map-rev(ll2) →[@1] map-rev(ll2)
+II. IH: map-rev(ll1 @ LL2) = map-rev(ll1) @ map-rev(LL2)
+    map-rev((l | ll1) @ ll2) →[@2] map-rev(l | (ll1 @ ll2)) →[mr2] rev(l) | map-rev(ll1 @ ll2)
+      →[IH] rev(l) | (map-rev(ll1) @ map-rev(ll2))
+    map-rev(l | ll1) @ map-rev(ll2) →[mr2] (rev(l) | map-rev(ll1)) @ map-rev(ll2)
+      →[@2] rev(l) | (map-rev(ll1) @ map-rev(ll2))</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">T4</span><span class="stmt">rev(map-rev(LL)) = map-rev(rev(LL))</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> LL</span><span><b>Cần:</b> T3</span></div>
+<pre class="pf">I.  rev(map-rev(qll-nil)) →[mr1] rev(qll-nil) →[rev1] qll-nil
+    map-rev(rev(qll-nil)) →[rev1] map-rev(qll-nil) →[mr1] qll-nil
+II. IH: rev(map-rev(ll)) = map-rev(rev(ll))
+    rev(map-rev(l | ll)) →[mr2] rev(rev(l) | map-rev(ll)) →[rev2] rev(map-rev(ll)) @ (rev(l) | qll-nil)
+      →[IH] map-rev(rev(ll)) @ (rev(l) | qll-nil)
+    map-rev(rev(l | ll)) →[rev2] map-rev(rev(ll) @ (l | qll-nil)) →[T3] map-rev(rev(ll)) @ map-rev(l | qll-nil)
+      →[mr2] map-rev(rev(ll)) @ (rev(l) | map-rev(qll-nil)) →[mr1] map-rev(rev(ll)) @ (rev(l) | qll-nil)</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">V1</span><span class="stmt">rev(fold-@(rev(map-rev(LL)), ql-nil)) = fold-@(LL, ql-nil)</span></div>
+  <div class="meta"><span><b>Không cần quy nạp</b></span><span><b>Cần:</b> T1, T4, T2, RR</span><span><b>Fresh:</b> ll : QidListList</span></div>
+<pre class="pf">rev(fold-@(rev(map-rev(ll)), ql-nil)) →[T1] fold-@(rev(map-rev(rev(map-rev(ll)))), ql-nil)
+  →[T4] fold-@(rev(map-rev(map-rev(rev(ll)))), ql-nil) →[T2] fold-@(rev(rev(ll)), ql-nil)
+  →[RR] fold-@(ll, ql-nil)</pre>
+</div>
+
+<div class="card">
+  <div class="head"><span class="tag">V2</span><span class="stmt">fold-@(LL1 @ LL2, ql-nil) = fold-@(LL1, ql-nil) @ fold-@(LL2, ql-nil)</span></div>
+  <div class="meta"><span><b>Không cần quy nạp</b></span><span><b>Cần:</b> G, F</span></div>
+<pre class="pf">fold-@(ll1 @ ll2, ql-nil) →[G] fold-@(ll2, fold-@(ll1, ql-nil)) →[F] fold-@(ll1, ql-nil) @ fold-@(ll2, ql-nil)</pre>
+</div>
+
+<h2>6. Nhớ khi làm bài</h2>
+<div class="card">
+  <ul style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:3px">
+    <li>Chỉ dùng phương trình, bổ đề, IH theo chiều <b>trái → phải</b>. Đề viết ngược chiều thì rewrite vế bên kia cho tới khi gặp nhau.</li>
+    <li>Biến quy nạp: đối số mà hàm chia nil / x | L (đối số đầu của _@_; LL của fold-@, map-rev).</li>
+    <li>IH: chỉ biến quy nạp → fresh constant; biến khác giữ là biến.</li>
+    <li>Kẹt ở hai term khác nhau → viết bổ đề "term 1 = term 2", đổi fresh constant thành biến; quá cụ thể thì tổng quát hóa.</li>
+    <li><b>Bẫy:</b> <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), rev(L))</code> là SAI. Đúng: <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), ql-nil) @ rev(L)</code>.</li>
+    <li>Ngoặc phải chính xác; viết <code>_@_</code> có gạch dưới khi gọi tên toán tử; kết thúc bằng ∎.</li>
+  </ul>
+</div>
+</main>
+</body>
+</html>
