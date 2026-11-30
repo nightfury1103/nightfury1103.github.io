@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I217 Exam Cheat Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+/* Layout: dense single column of numbered blocks; print = A4, black on white */
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2430; --muted:#4b5565; --line:#d5dbe3;
+  --accent:#2f5d9e; --hint-soft:#fff3dd; --hint:#9a5b00; --code-bg:#eef1f5;
+  --f-sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --hint-soft:#2e2414; --hint:#f0b45a; --code-bg:#151a22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a2029; --ink:#e3e8ef; --muted:#9aa5b3; --line:#2c3542;
+  --accent:#7fa8e6; --hint-soft:#2e2414; --hint:#f0b45a; --code-bg:#151a22; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto;padding-block:14px 50px;display:flex;flex-direction:column;gap:10px}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:1.05rem;margin:10px 0 0;padding-bottom:2px;border-bottom:2px solid var(--accent)}
+h3{font-size:.92rem;margin:4px 0 0}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.2em}
+li{margin:1px 0}
+a{color:var(--accent)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;break-inside:avoid;min-width:0}
+.t{font-family:var(--f-mono);font-weight:700;color:var(--accent)}
+.st{font-family:var(--f-mono);font-weight:600;overflow-wrap:anywhere}
+.m{font-size:.8rem;color:var(--muted)}
+pre{font-family:var(--f-mono);font-size:.76rem;line-height:1.4;background:var(--code-bg);border-radius:4px;padding:5px 7px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:var(--f-mono);font-size:.9em}
+.key{background:var(--hint-soft);border-left:3px solid var(--hint);padding:3px 7px;border-radius:3px;font-size:.84rem}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:.8rem;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:2px 5px;text-align:left;vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#222;--line:#999;--accent:#000;--code-bg:#f0f0f0;--hint-soft:#eee;--hint:#000}
+  html{font-size:10px}
+  body{font-size:9.6px;padding:0}
+  h1{font-size:15px}
+  h3{font-size:10.5px}
+  main{max-width:none;padding:0;gap:5px}
+  .noprint{display:none!important}
+  pre{font-size:8.4px;padding:3px 5px}
+  h2{font-size:11.5px;margin-top:5px;break-after:avoid}
+  .box{padding:4px 6px;border-radius:3px}
+  a{color:#000;text-decoration:none}
+  @page{size:A4;margin:9mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="box">
+  <p class="noprint"><a href="index.html">← Về trang ôn thi</a> · <a href="cheatsheet.pdf">Tải PDF để in</a></p>
+  <h1>I217 Functional Programming — Cheat sheet thi cuối kỳ</h1>
+  <p class="m">Thứ Ba 01/12, 10:50–12:30 (100 phút) · Phạm vi: <b>lecture 11 và 12</b> (thầy nói ở bài giảng cuối) · Được mang mọi tài liệu giấy, không thiết bị điện tử · Viết tay, rõ ràng, sai thì gạch (đừng tẩy).</p>
+</header>
+
+<h2>1. Quy tắc chấm và cách viết</h2>
+<div class="cols">
+<div class="box">
+  <h3>Format bắt buộc (thầy dặn ở phút 81)</h3>
+<pre>Theorem: lhs = rhs
+Proof. By structural induction on X.
+  Let x, y be fresh constants of S (one per variable), e a fresh constant of Elt.E.
+(1) Base case
+  WTS: lhs = rhs  with X := nil (or 0), other variables := fresh constants
+  lhs
+  → ...            by [label]
+  rhs
+  → ...            by [label]
+(2) Induction case
+  IH:  lhs = rhs  with X := x;  other variables STAY variables
+  WTS: lhs = rhs  with X := e | x (or s(x)), other variables := fresh constants
+  lhs
+  → ...            by [label]
+  → ...            by (IH)
+  rhs
+  → ...            by [label]
+□</pre>
+  <p class="m">Được viết tắt: WTS, IH, □. Mỗi bước một dòng, ghi "by [nhãn]". Ngoặc phải chính xác. Gọi tên toán tử có gạch dưới: <code>_@_</code>.</p>
+</div>
+<div class="box">
+  <h3>Luật</h3>
+  <ul>
+    <li><b>Chỉ trái → phải</b> cho mọi phương trình, bổ đề, IH (cả assoc@). Đề viết ngược → rewrite vế còn lại cho tới khi gặp nhau.</li>
+    <li><b>Định nghĩa</b> (các <code>eq</code> trong chương trình đề cho) không bao giờ phải chứng minh.</li>
+    <li><b>Bổ đề có chứng minh trong 14 lecture notes</b> → trích dẫn, không cần chứng minh (tutorial 43:49). Mục 4.</li>
+    <li>Mọi bổ đề khác bạn dùng (homework, bảng trắng, tự nghĩ ra) → <b>chứng minh</b> trong bài, trừ khi đề cho sẵn.</li>
+    <li>"Proof by reduction" (chỉ rewrite, không quy nạp) được chấp nhận; chiến lược chuẩn là quy nạp.</li>
+    <li>Chọn biến quy nạp: đối số mà hàm chia trường hợp nil / e|L (0 / s(X)). <code>_@_</code>, <code>_+_</code>, <code>_*_</code>: đối số đầu. fold-@, map-rev: LL.</li>
+    <li>Kẹt ở 2 term khác nhau → bổ đề "term1 = term2", đổi fresh constant thành biến. Quá cụ thể (e|nil, nil, s(0)) → tổng quát hóa.</li>
+    <li>Thử bổ đề tự nghĩ trên list nhỏ trước khi chứng minh.</li>
+  </ul>
+</div>
+</div>
+
+<h2>2. Chương trình của buổi tutorial (thầy chiếu cả buổi)</h2>
+<div class="box">
+<div class="cols">
+<pre>mod! LIST(E :: TRIV) {
+  [List]
+  op nil : -> List {constr} .
+  op _|_ : Elt.E List -> List {constr} .
+  op _@_ : List List -> List .
+  op rev : List -> List .
+  var X : Elt.E .
+  vars L L2 : List .
+  eq [@1]: nil @ L2 = L2 .
+  eq [@2]: (X | L) @ L2 = X | (L @ L2) .
+  eq [rev1]: rev(nil) = nil .
+  eq [rev2]: rev(X | L) = rev(L) @ (X | nil) .
+}
+mod! QID-LIST principal-sort QidList {
+  pr(LIST(QID) * {sort List -> QidList,
+                  op nil -> ql-nil,})
+}</pre>
+<pre>mod! QID-LIST-LIST {
+  pr(LIST(QID-LIST)
+     * {sort List -> QidListList,
+        op nil -> qll-nil,})
+  op fold-@ : QidListList QidList -> QidList .
+  op map-rev : QidListList -> QidListList .
+  vars L L2 : QidList .
+  var LL : QidListList .
+  eq [f@1]: fold-@(qll-nil, L2) = L2 .
+  eq [f@2]: fold-@(L | LL, L2) = fold-@(LL, L2 @ L) .
+  eq [mr1]: map-rev(qll-nil) = qll-nil .
+  eq [mr2]: map-rev(L | LL) = rev(L) | map-rev(LL) .
+}</pre>
+</div>
+  <p class="m">[@1] [@2] [rev1] [rev2] dùng cho cả QidList (nil = ql-nil) và QidListList (nil = qll-nil; phần tử là cả một QidList). Không bao giờ sâu hơn list của list. Ví dụ: [[a,b],[c]] = <code>('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil</code>.</p>
+</div>
+
+<h2>3. Chương trình của lecture 11 và 12</h2>
+<div class="cols">
+<div class="box">
+  <h3>Lecture 11 — PNat</h3>
+<pre>op 0 : -> PNat {constr} .  op s : PNat -> PNat {constr} .
+eq 0 + Y = Y .               -- (+1)
+eq s(X) + Y = s(X + Y) .     -- (+2)
+eq 0 * Y = 0 .               -- (*1)
+eq s(X) * Y = (X * Y) + Y .  -- (*2)
+eq fact1(0) = s(0) .                  -- (f1-1)
+eq fact1(s(X)) = s(X) * fact1(X) .    -- (f1-2)
+eq fact2(X) = sfact2(X,s(0)) .        -- (f2)
+eq sfact2(0,Y) = Y .                  -- (sf2-1)
+eq sfact2(s(X),Y) = sfact2(X,s(X) * Y) . -- (sf2-2)</pre>
+</div>
+<div class="box">
+  <h3>Lecture 12 — LIST1 / LIST2</h3>
+<pre>eq nil @ L2 = L2 .                  -- (@1)
+eq (E | L1) @ L2 = E | (L1 @ L2) .  -- (@2)
+eq rev1(nil) = nil .                -- (r1-1)
+eq rev1(E | L1) = rev1(L1) @ (E | nil) . -- (r1-2)
+eq rev2(L1) = sr2(L1,nil) .         -- (r2)
+eq sr2(nil,L2) = L2 .               -- (sr2-1)
+eq sr2(E | L1,L2) = sr2(L1,E | L2) . -- (sr2-2)</pre>
+  <p class="m">Quy nạp trên list: base <code>nil</code>, bước <code>e | l</code>. Trên số: base <code>0</code>, bước <code>s(x)</code>.</p>
+</div>
+</div>
+
+<h2>4. Được trích dẫn (có chứng minh trong lecture notes)</h2>
+<div class="box"><div class="tbl"><table>
+  <thead><tr><th>Tên</th><th>Phương trình</th><th>Nguồn</th></tr></thead>
+  <tbody>
+    <tr><td><code>(assoc@)</code></td><td><code>(L1 @ L2) @ L3 = L1 @ (L2 @ L3)</code></td><td>L12 Thm 1</td></tr>
+    <tr><td><code>(ctrr)</code></td><td><code>rev1(L1) = rev2(L1)</code></td><td>L12 Thm 2</td></tr>
+    <tr><td><code>(p-sr2)</code></td><td><code>sr2(L1,E2 | L2) = sr2(L1,nil) @ (E2 | L2)</code></td><td>L12 Lemma 1</td></tr>
+    <tr><td><code>(assoc+)</code></td><td><code>(X + Y) + Z = X + (Y + Z)</code></td><td>L11 Thm 1</td></tr>
+    <tr><td><code>(comm+)</code></td><td><code>X + Y = Y + X</code></td><td>L11 Thm 2</td></tr>
+    <tr><td><code>(rz+)</code></td><td><code>X + 0 = X</code></td><td>L11 Lemma 1</td></tr>
+    <tr><td><code>(rs+)</code></td><td><code>X + s(Y) = s(X + Y)</code></td><td>L11 Lemma 2</td></tr>
+    <tr><td><code>(assoc*)</code></td><td><code>(X * Y) * Z = X * (Y * Z)</code></td><td>L11 Thm 3</td></tr>
+    <tr><td><code>(d*o+)</code></td><td><code>(X + Y) * Z = (X * Z) + (Y * Z)</code></td><td>L11 Lemma 3</td></tr>
+    <tr><td><code>(comm*)</code></td><td><code>X * Y = Y * X</code></td><td>L11 Thm 4</td></tr>
+    <tr><td><code>(rz*)</code></td><td><code>X * 0 = 0</code></td><td>L11 Lemma 4</td></tr>
+    <tr><td><code>(rs*)</code></td><td><code>X * s(Y) = (X * Y) + X</code></td><td>L11 Lemma 5</td></tr>
+    <tr><td><code>(p-sf2)</code></td><td><code>Y * sfact2(X,Z) = sfact2(X,Y * Z)</code></td><td>L11 Lemma 6</td></tr>
+    <tr><td><code>(trf)</code></td><td><code>fact1(X) = fact2(X)</code></td><td>L11 Thm 5</td></tr>
+  </tbody>
+</table></div>
+<p class="m">Đã kiểm tra cả 14 lecture notes: KHÔNG có chứng minh cho L @ nil = L, rev(L1 @ L2) = …, rev(rev(L)) = L, F, G. Những cái đó phải chứng minh (mục 5–6). assoc@ là generic → dùng được cho QidList và QidListList.</p>
+</div>
+
+<p class="key">Từ mục 5 trở đi, nhiều chứng minh được viết <b>rút gọn</b> để tiết kiệm chỗ (gộp nhiều bước trên một dòng, bỏ dòng "Proof. By structural induction on …", fresh constant, WTS). Khi làm bài, viết lại <b>đủ format như mục 1</b> và như các chứng minh đầy đủ A, R, RR, F, G, T1, Q.</p>
+<h2>5. Bổ đề list cơ bản (phải chứng minh — HW12)</h2>
+<div class="box">
+  <p><span class="t">A</span> <span class="st">L @ nil = L</span> <span class="m">· quy nạp trên L · không cần bổ đề</span></p>
+<pre>Proof. By structural induction on L. Let e be a fresh constant of Elt.E, l of List.
+(1) WTS: nil @ nil = nil.            nil @ nil → nil  by [@1]
+(2) IH: l @ nil = l.   WTS: (e | l) @ nil = e | l.
+    (e | l) @ nil → e | (l @ nil)  by [@2]
+                  → e | l          by (IH)                                          □</pre>
+</div>
+<div class="box">
+  <p><span class="t">R</span> <span class="st">rev(L1 @ L2) = rev(L2) @ rev(L1)</span> <span class="m">· quy nạp trên L1 · cần A, assoc@</span></p>
+<pre>Proof. By structural induction on L1. Let e be a fresh constant of Elt.E, l1, l2 of List.
+(1) WTS: rev(nil @ l2) = rev(l2) @ rev(nil).
+    rev(nil @ l2) → rev(l2)  by [@1]
+    rev(l2) @ rev(nil) → rev(l2) @ nil  by [rev1]  → rev(l2)  by (A)
+(2) IH: rev(l1 @ L2) = rev(L2) @ rev(l1).   WTS: rev((e | l1) @ l2) = rev(l2) @ rev(e | l1).
+    rev((e | l1) @ l2) → rev(e | (l1 @ l2))            by [@2]
+                       → rev(l1 @ l2) @ (e | nil)        by [rev2]
+                       → (rev(l2) @ rev(l1)) @ (e | nil) by (IH)
+                       → rev(l2) @ (rev(l1) @ (e | nil)) by (assoc@)
+    rev(l2) @ rev(e | l1) → rev(l2) @ (rev(l1) @ (e | nil)) by [rev2]               □</pre>
+</div>
+<div class="box">
+  <p><span class="t">RR</span> <span class="st">rev(rev(L)) = L</span> <span class="m">· HW12 bài 2 (thầy viết 3 lần) · quy nạp trên L · cần R</span></p>
+<pre>Proof. By structural induction on L. Let e be a fresh constant of Elt.E, l of List.
+(1) WTS: rev(rev(nil)) = nil.   rev(rev(nil)) → rev(nil) by [rev1] → nil by [rev1]
+(2) IH: rev(rev(l)) = l.   WTS: rev(rev(e | l)) = e | l.
+    rev(rev(e | l)) → rev(rev(l) @ (e | nil))     by [rev2]
+                    → rev(e | nil) @ rev(rev(l))  by (R)
+                    → rev(e | nil) @ l            by (IH)
+                    → (rev(nil) @ (e | nil)) @ l  by [rev2]
+                    → (nil @ (e | nil)) @ l       by [rev1]
+                    → (e | nil) @ l               by [@1]
+                    → e | (nil @ l)               by [@2]
+                    → e | l                       by [@1]                            □</pre>
+  <p class="m">Với rev1 của lecture 12 (Th2 <code>rev1(rev1(L)) = L</code>): giống hệt, thay rev → rev1, [rev1]/[rev2] → (r1-1)/(r1-2), [@1]/[@2] → (@1)/(@2); cần A và R1 <code>rev1(L1 @ L2) = rev1(L2) @ rev1(L1)</code> (chứng minh y như R).</p>
+</div>
+
+<h2>6. Bổ đề fold-@ (bảng tutorial — nên chứng minh)</h2>
+<div class="box">
+  <p><span class="t">F</span> <span class="st">fold-@(LL, L) = L @ fold-@(LL, ql-nil)</span> <span class="m">· chứng minh 1 trên bảng · quy nạp trên LL · cần A, assoc@</span></p>
+<pre>Proof. By structural induction on LL. Let l, l' be fresh constants of QidList, ll of QidListList.
+(1) WTS: fold-@(qll-nil, l) = l @ fold-@(qll-nil, ql-nil).
+    fold-@(qll-nil, l) → l  by [f@1]
+    l @ fold-@(qll-nil, ql-nil) → l @ ql-nil  by [f@1]  → l  by (A)
+(2) IH: fold-@(ll, L) = L @ fold-@(ll, ql-nil).    (L vẫn là biến)
+    WTS: fold-@(l' | ll, l) = l @ fold-@(l' | ll, ql-nil).
+    fold-@(l' | ll, l) → fold-@(ll, l @ l')                 by [f@2]
+                       → (l @ l') @ fold-@(ll, ql-nil)      by (IH)
+                       → l @ (l' @ fold-@(ll, ql-nil))      by (assoc@)
+    l @ fold-@(l' | ll, ql-nil) → l @ fold-@(ll, ql-nil @ l')  by [f@2]
+                                → l @ fold-@(ll, l')           by [@1]
+                                → l @ (l' @ fold-@(ll, ql-nil)) by (IH)            □</pre>
+</div>
+<div class="box">
+  <p><span class="t">G</span> <span class="st">fold-@(LL1 @ LL2, L) = fold-@(LL2, fold-@(LL1, L))</span> <span class="m">· chứng minh 2 trên bảng · quy nạp trên LL1 · không cần bổ đề</span></p>
+<pre>Proof. By structural induction on LL1. Let l, l1 be fresh constants of QidList, ll1, ll2 of QidListList.
+(1) WTS: fold-@(qll-nil @ ll2, l) = fold-@(ll2, fold-@(qll-nil, l)).
+    fold-@(qll-nil @ ll2, l) → fold-@(ll2, l)  by [@1]
+    fold-@(ll2, fold-@(qll-nil, l)) → fold-@(ll2, l)  by [f@1]
+(2) IH: fold-@(ll1 @ LL2, L) = fold-@(LL2, fold-@(ll1, L)).
+    WTS: fold-@((l1 | ll1) @ ll2, l) = fold-@(ll2, fold-@(l1 | ll1, l)).
+    fold-@((l1 | ll1) @ ll2, l) → fold-@(l1 | (ll1 @ ll2), l)        by [@2]
+                                → fold-@(ll1 @ ll2, l @ l1)          by [f@2]
+                                → fold-@(ll2, fold-@(ll1, l @ l1))   by (IH)
+    fold-@(ll2, fold-@(l1 | ll1, l)) → fold-@(ll2, fold-@(ll1, l @ l1)) by [f@2]     □</pre>
+</div>
+<div class="box">
+  <p><span class="t">P5</span> <span class="st">fold-@(LL, L2 @ L3) = L2 @ fold-@(LL, L3)</span> <span class="m">· quy nạp trên LL · cần assoc@</span></p>
+<pre>(1) fold-@(qll-nil, l2 @ l3) → l2 @ l3 by [f@1];  l2 @ fold-@(qll-nil, l3) → l2 @ l3 by [f@1]
+(2) IH: fold-@(ll, L2 @ L3) = L2 @ fold-@(ll, L3).
+    fold-@(l | ll, l2 @ l3) → fold-@(ll, (l2 @ l3) @ l) by [f@2] → fold-@(ll, l2 @ (l3 @ l)) by (assoc@)
+                            → l2 @ fold-@(ll, l3 @ l) by (IH)
+    l2 @ fold-@(l | ll, l3) → l2 @ fold-@(ll, l3 @ l) by [f@2]                       □</pre>
+</div>
+
+<h2>7. Định lý dự đoán cho chương trình tutorial</h2>
+<div class="box">
+  <p><span class="t">T1</span> <span class="st">rev(fold-@(LL, ql-nil)) = fold-@(rev(map-rev(LL)), ql-nil)</span> <span class="m">· khả năng cao nhất · quy nạp trên LL · cần F, R, G</span></p>
+<pre>Proof. By structural induction on LL. Let l be a fresh constant of QidList, ll of QidListList.
+(1) WTS: rev(fold-@(qll-nil, ql-nil)) = fold-@(rev(map-rev(qll-nil)), ql-nil).
+    rev(fold-@(qll-nil, ql-nil)) → rev(ql-nil) by [f@1] → ql-nil by [rev1]
+    fold-@(rev(map-rev(qll-nil)), ql-nil) → fold-@(rev(qll-nil), ql-nil) by [mr1]
+      → fold-@(qll-nil, ql-nil) by [rev1] → ql-nil by [f@1]
+(2) IH: rev(fold-@(ll, ql-nil)) = fold-@(rev(map-rev(ll)), ql-nil).
+    WTS: rev(fold-@(l | ll, ql-nil)) = fold-@(rev(map-rev(l | ll)), ql-nil).
+    rev(fold-@(l | ll, ql-nil)) → rev(fold-@(ll, ql-nil @ l))        by [f@2]
+                                → rev(fold-@(ll, l))                 by [@1]
+                                → rev(l @ fold-@(ll, ql-nil))        by (F)
+                                → rev(fold-@(ll, ql-nil)) @ rev(l)   by (R)
+                                → fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)   by (IH)
+    fold-@(rev(map-rev(l | ll)), ql-nil)
+      → fold-@(rev(rev(l) | map-rev(ll)), ql-nil)                    by [mr2]
+      → fold-@(rev(map-rev(ll)) @ (rev(l) | qll-nil), ql-nil)        by [rev2]
+      → fold-@(rev(l) | qll-nil, fold-@(rev(map-rev(ll)), ql-nil))   by (G)
+      → fold-@(qll-nil, fold-@(rev(map-rev(ll)), ql-nil) @ rev(l))   by [f@2]
+      → fold-@(rev(map-rev(ll)), ql-nil) @ rev(l)                    by [f@1]         □</pre>
+  <p class="key">Bẫy: <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), rev(L))</code> là SAI. Đúng: <code>rev(fold-@(LL, L)) = fold-@(rev(map-rev(LL)), ql-nil) @ rev(L)</code>.</p>
+</div>
+<div class="cols">
+<div class="box">
+  <p><span class="t">T2</span> <span class="st">map-rev(map-rev(LL)) = LL</span> <span class="m">· cần RR</span></p>
+<pre>(1) map-rev(map-rev(qll-nil)) → map-rev(qll-nil) by [mr1] → qll-nil by [mr1]
+(2) IH: map-rev(map-rev(ll)) = ll.
+    map-rev(map-rev(l | ll)) → map-rev(rev(l) | map-rev(ll)) by [mr2]
+      → rev(rev(l)) | map-rev(map-rev(ll)) by [mr2]
+      → l | map-rev(map-rev(ll)) by (RR) → l | ll by (IH)       □</pre>
+</div>
+<div class="box">
+  <p><span class="t">T3</span> <span class="st">map-rev(LL1 @ LL2) = map-rev(LL1) @ map-rev(LL2)</span> <span class="m">· không cần bổ đề</span></p>
+<pre>(1) map-rev(qll-nil @ ll2) → map-rev(ll2) by [@1]
+    map-rev(qll-nil) @ map-rev(ll2) → qll-nil @ map-rev(ll2) by [mr1] → map-rev(ll2) by [@1]
+(2) IH: map-rev(ll1 @ LL2) = map-rev(ll1) @ map-rev(LL2).
+    map-rev((l | ll1) @ ll2) → map-rev(l | (ll1 @ ll2)) by [@2]
+      → rev(l) | map-rev(ll1 @ ll2) by [mr2] → rev(l) | (map-rev(ll1) @ map-rev(ll2)) by (IH)
+    map-rev(l | ll1) @ map-rev(ll2) → (rev(l) | map-rev(ll1)) @ map-rev(ll2) by [mr2]
+      → rev(l) | (map-rev(ll1) @ map-rev(ll2)) by [@2]          □</pre>
+</div>
+<div class="box">
+  <p><span class="t">T4</span> <span class="st">rev(map-rev(LL)) = map-rev(rev(LL))</span> <span class="m">· cần T3</span></p>
+<pre>(1) rev(map-rev(qll-nil)) → rev(qll-nil) by [mr1] → qll-nil by [rev1]
+    map-rev(rev(qll-nil)) → map-rev(qll-nil) by [rev1] → qll-nil by [mr1]
+(2) IH: rev(map-rev(ll)) = map-rev(rev(ll)).
+    rev(map-rev(l | ll)) → rev(rev(l) | map-rev(ll)) by [mr2]
+      → rev(map-rev(ll)) @ (rev(l) | qll-nil) by [rev2] → map-rev(rev(ll)) @ (rev(l) | qll-nil) by (IH)
+    map-rev(rev(l | ll)) → map-rev(rev(ll) @ (l | qll-nil)) by [rev2]
+      → map-rev(rev(ll)) @ map-rev(l | qll-nil) by (T3)
+      → map-rev(rev(ll)) @ (rev(l) | map-rev(qll-nil)) by [mr2]
+      → map-rev(rev(ll)) @ (rev(l) | qll-nil) by [mr1]          □</pre>
+</div>
+<div class="box">
+  <p><span class="t">V1</span> <span class="st">rev(fold-@(rev(map-rev(LL)), ql-nil)) = fold-@(LL, ql-nil)</span> <span class="m">· by reduction · cần T1, T4, T2, RR</span></p>
+<pre>Let ll be a fresh constant of QidListList.
+rev(fold-@(rev(map-rev(ll)), ql-nil))
+  → fold-@(rev(map-rev(rev(map-rev(ll)))), ql-nil) by (T1)
+  → fold-@(rev(map-rev(map-rev(rev(ll)))), ql-nil) by (T4)
+  → fold-@(rev(rev(ll)), ql-nil) by (T2)
+  → fold-@(ll, ql-nil) by (RR)                                  □</pre>
+  <p><span class="t">V2</span> <span class="st">fold-@(LL1 @ LL2, ql-nil) = fold-@(LL1, ql-nil) @ fold-@(LL2, ql-nil)</span></p>
+<pre>fold-@(ll1 @ ll2, ql-nil) → fold-@(ll2, fold-@(ll1, ql-nil)) by (G)
+  → fold-@(ll1, ql-nil) @ fold-@(ll2, ql-nil) by (F)            □</pre>
+</div>
+</div>
+
+<h2>8. Lecture 12 + bài giảng cuối: rev1, rev2, sr2</h2>
+<div class="cols">
+<div class="box">
+  <p><span class="t">Lem1</span> <span class="st">rev2(L) = rev1(L)</span> <span class="m">· bảng bài giảng cuối · by reduction</span></p>
+<pre>Proof. By reduction. Let l be a fresh constant of List.
+WTS: rev2(l) = rev1(l).
+rev1(l) → rev2(l)  by (ctrr)                                    □</pre>
+  <p class="m">Chỉ là ctrr đảo chiều; vì luật trái → phải nên phải viết riêng.</p>
+  <p><span class="t">Th3</span> <span class="st">rev2(rev2(L)) = L</span> <span class="m">· by reduction · cần Lem1, Th2 (rev1(rev1(L)) = L, chứng minh như RR)</span></p>
+<pre>rev2(rev2(l)) → rev1(rev2(l)) by (Lem1) → rev1(rev1(l)) by (Lem1) → l by (Th2)   □</pre>
+</div>
+<div class="box">
+  <p><span class="t">S</span> <span class="st">sr2(L1, L2) = rev1(L1) @ L2</span> <span class="m">· quy nạp trên L1 · cần assoc@</span></p>
+<pre>(1) sr2(nil, l2) → l2 by (sr2-1);  rev1(nil) @ l2 → nil @ l2 by (r1-1) → l2 by (@1)
+(2) IH: sr2(l1, L2) = rev1(l1) @ L2.
+    sr2(e | l1, l2) → sr2(l1, e | l2) by (sr2-2) → rev1(l1) @ (e | l2) by (IH)
+    rev1(e | l1) @ l2 → (rev1(l1) @ (e | nil)) @ l2 by (r1-2)
+      → rev1(l1) @ ((e | nil) @ l2) by (assoc@)
+      → rev1(l1) @ (e | (nil @ l2)) by (@2) → rev1(l1) @ (e | l2) by (@1)        □</pre>
+</div>
+</div>
+<div class="box">
+  <p><span class="t">Q</span> <span class="st">sr2(sr2(L, E | L2), nil) = rev1(E | L2) @ L</span> <span class="m">· thầy viết sau giờ học · quy nạp trên L · cần assoc@, p-sr2, ctrr</span></p>
+<pre>Proof. By structural induction on L. Let e, e2 be fresh constants of Elt.E, l, l2 of List.
+(1) WTS: sr2(sr2(nil, e2 | l2), nil) = rev1(e2 | l2) @ nil.
+    sr2(sr2(nil, e2 | l2), nil) → sr2(e2 | l2, nil) by (sr2-1) → sr2(l2, e2 | nil) by (sr2-2)
+      → sr2(l2, nil) @ (e2 | nil) by (p-sr2)
+    rev1(e2 | l2) @ nil → (rev1(l2) @ (e2 | nil)) @ nil by (r1-2)
+      → rev1(l2) @ ((e2 | nil) @ nil) by (assoc@) → rev1(l2) @ (e2 | (nil @ nil)) by (@2)
+      → rev1(l2) @ (e2 | nil) by (@1) → rev2(l2) @ (e2 | nil) by (ctrr) → sr2(l2, nil) @ (e2 | nil) by (r2)
+(2) IH: sr2(sr2(l, E | L2), nil) = rev1(E | L2) @ l.     (E, L2 vẫn là biến)
+    WTS: sr2(sr2(e | l, e2 | l2), nil) = rev1(e2 | l2) @ (e | l).
+    sr2(sr2(e | l, e2 | l2), nil) → sr2(sr2(l, e | e2 | l2), nil) by (sr2-2)
+      → rev1(e | e2 | l2) @ l by (IH)
+      → (rev1(e2 | l2) @ (e | nil)) @ l by (r1-2)
+      → rev1(e2 | l2) @ ((e | nil) @ l) by (assoc@)
+      → rev1(e2 | l2) @ (e | (nil @ l)) by (@2) → rev1(e2 | l2) @ (e | l) by (@1)     □</pre>
+  <p><span class="t">Th3</span> <span class="st">rev2(rev2(L)) = L</span> <span class="m">· cách 2: quy nạp trên L · cần Q</span></p>
+<pre>(1) rev2(rev2(nil)) → rev2(sr2(nil, nil)) by (r2) → rev2(nil) by (sr2-1) → sr2(nil, nil) by (r2) → nil by (sr2-1)
+(2) IH: rev2(rev2(l)) = l.   WTS: rev2(rev2(e | l)) = e | l.
+    rev2(rev2(e | l)) → rev2(sr2(e | l, nil)) by (r2) → rev2(sr2(l, e | nil)) by (sr2-2)
+      → sr2(sr2(l, e | nil), nil) by (r2) → rev1(e | nil) @ l by (Q)
+      → (rev1(nil) @ (e | nil)) @ l by (r1-2) → (nil @ (e | nil)) @ l by (r1-1)
+      → (e | nil) @ l by (@1) → e | (nil @ l) by (@2) → e | l by (@1)              □</pre>
+</div>
+
+<h2>9. Lecture 11: HW11 và luyện tập</h2>
+<div class="box">
+  <p><span class="t">HW11</span> <span class="st">sum1(X) = sum2(X)</span> <span class="m">· HW11 bài 2 · định nghĩa viết theo mẫu fact1/fact2 · cần p-ss2</span></p>
+<pre>eq sum1(0) = 0 . -- (s1-1)        eq sum1(s(X)) = s(X) + sum1(X) . -- (s1-2)
+eq sum2(X) = ssum2(X, 0) . -- (s2)  eq ssum2(0, Y) = Y . -- (ss2-1)  eq ssum2(s(X), Y) = ssum2(X, s(X) + Y) . -- (ss2-2)
+Proof. By structural induction on X. Let x be a fresh constant of PNat.
+(1) sum1(0) → 0 by (s1-1);  sum2(0) → ssum2(0, 0) by (s2) → 0 by (ss2-1)
+(2) IH: sum1(x) = sum2(x).   WTS: sum1(s(x)) = sum2(s(x)).
+    sum1(s(x)) → s(x) + sum1(x) by (s1-2) → s(x) + sum2(x) by (IH)
+      → s(x) + ssum2(x, 0) by (s2) → ssum2(x, s(x) + 0) by (p-ss2)
+    sum2(s(x)) → ssum2(s(x), 0) by (s2) → ssum2(x, s(x) + 0) by (ss2-2)                □</pre>
+  <p><span class="t">p-ss2</span> <span class="st">Y + ssum2(X, Z) = ssum2(X, Y + Z)</span> <span class="m">· quy nạp trên X · cần comm+, assoc+</span></p>
+<pre>(1) y + ssum2(0, z) → y + z by (ss2-1);  ssum2(0, y + z) → y + z by (ss2-1)
+(2) IH: Y + ssum2(x, Z) = ssum2(x, Y + Z).
+    y + ssum2(s(x), z) → y + ssum2(x, s(x) + z) by (ss2-2) → ssum2(x, y + (s(x) + z)) by (IH)
+      → ssum2(x, (s(x) + z) + y) by (comm+) → ssum2(x, s(x) + (z + y)) by (assoc+)
+      → ssum2(x, s(x) + (y + z)) by (comm+)
+    ssum2(s(x), y + z) → ssum2(x, s(x) + (y + z)) by (ss2-2)                            □</pre>
+</div>
+<div class="cols">
+<div class="box">
+  <p><span class="t">N1</span> <span class="st">X * s(0) = X</span></p>
+<pre>(1) 0 * s(0) → 0 by (*1)
+(2) IH: x * s(0) = x.
+    s(x) * s(0) → (x * s(0)) + s(0) by (*2) → x + s(0) by (IH)
+      → s(x + 0) by (rs+) → s(x) by (rz+)               □</pre>
+  <p><span class="t">N2</span> <span class="st">d(X) = X + X</span> <span class="m">· eq d(0) = 0 (d1), eq d(s(X)) = s(s(d(X))) (d2)</span></p>
+<pre>(1) d(0) → 0 by (d1);  0 + 0 → 0 by (+1)
+(2) IH: d(x) = x + x.
+    d(s(x)) → s(s(d(x))) by (d2) → s(s(x + x)) by (IH)
+    s(x) + s(x) → s(x + s(x)) by (+2) → s(s(x + x)) by (rs+)   □</pre>
+</div>
+<div class="box">
+  <p><span class="t">N3</span> <span class="st">add2(X, Y) = X + Y</span> <span class="m">· eq add2(0, Y) = Y (a1), eq add2(s(X), Y) = add2(X, s(Y)) (a2)</span></p>
+<pre>(1) add2(0, y) → y by (a1);  0 + y → y by (+1)
+(2) IH: add2(x, Y) = x + Y.   (Y vẫn là biến)
+    add2(s(x), y) → add2(x, s(y)) by (a2) → x + s(y) by (IH)
+      → s(x + y) by (rs+)
+    s(x) + y → s(x + y) by (+2)                         □</pre>
+  <p class="m">Mẫu "biến tích lũy" (sfact2, ssum2, sr2, add2, fold-@): IH phải giữ biến tích lũy là biến; bổ đề thường có dạng tổng quát hóa biến tích lũy.</p>
+</div>
+</div>
+
+<h2>10. Reduction trace mẫu</h2>
+<div class="box">
+<pre>fold-@(('a | 'b | ql-nil) | ('c | ql-nil) | qll-nil, ql-nil)
+→ fold-@(('c | ql-nil) | qll-nil, ql-nil @ ('a | 'b | ql-nil))  by [f@2]
+→ fold-@(('c | ql-nil) | qll-nil, 'a | 'b | ql-nil)              by [@1]
+→ fold-@(qll-nil, ('a | 'b | ql-nil) @ ('c | ql-nil))            by [f@2]
+→ ('a | 'b | ql-nil) @ ('c | ql-nil)                             by [f@1]
+→ 'a | (('b | ql-nil) @ ('c | ql-nil))                           by [@2]
+→ 'a | 'b | (ql-nil @ ('c | ql-nil))                             by [@2]
+→ 'a | 'b | 'c | ql-nil                                          by [@1]
+
+rev(('a | 'b | ql-nil) | ('c | ql-nil) | ('d | 'e | ql-nil) | qll-nil)      (ví dụ thầy viết đầu buổi)
+→ rev(('c | ql-nil) | ('d | 'e | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil)                  by [rev2]
+→ (rev(('d | 'e | ql-nil) | qll-nil) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)   by [rev2]
+→ ((rev(qll-nil) @ (('d | 'e | ql-nil) | qll-nil)) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil) by [rev2]
+→ ((qll-nil @ (('d | 'e | ql-nil) | qll-nil)) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil) by [rev1]
+→ ((('d | 'e | ql-nil) | qll-nil) @ (('c | ql-nil) | qll-nil)) @ (('a | 'b | ql-nil) | qll-nil)      by [@1]
+→ (('d | 'e | ql-nil) | (qll-nil @ (('c | ql-nil) | qll-nil))) @ (('a | 'b | ql-nil) | qll-nil)      by [@2]
+→ (('d | 'e | ql-nil) | ('c | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil)                    by [@1]
+→ ('d | 'e | ql-nil) | ((('c | ql-nil) | qll-nil) @ (('a | 'b | ql-nil) | qll-nil))                  by [@2]
+→ ('d | 'e | ql-nil) | ('c | ql-nil) | (qll-nil @ (('a | 'b | ql-nil) | qll-nil))                    by [@2]
+→ ('d | 'e | ql-nil) | ('c | ql-nil) | ('a | 'b | ql-nil) | qll-nil                                  by [@1]
+
+rev('a | 'b | ql-nil) → rev('b | ql-nil) @ ('a | ql-nil) by [rev2] → (rev(ql-nil) @ ('b | ql-nil)) @ ('a | ql-nil) by [rev2]
+→ (ql-nil @ ('b | ql-nil)) @ ('a | ql-nil) by [rev1] → ('b | ql-nil) @ ('a | ql-nil) by [@1]
+→ 'b | (ql-nil @ ('a | ql-nil)) by [@2] → 'b | 'a | ql-nil by [@1]</pre>
+  <p class="m">Kết quả với LL = [[a,b],[c],[d,e]]: map-rev(LL) = [[b,a],[c],[e,d]]; rev(map-rev(LL)) = [[e,d],[c],[b,a]] (QidListList); rev(fold-@(LL, ql-nil)) = 'e | 'd | 'c | 'b | 'a | ql-nil (QidList). Nhiều redex: chọn cái nào cũng được.</p>
+</div>
+
+<h2>11. Pattern matching (lecture 3)</h2>
+<div class="box">
+  <ul>
+    <li>Term s <b>match</b> pattern t nếu có substitution σ (biến → term cùng sort) với σ(t) = s. Matching thuần cú pháp: không rút gọn trước.</li>
+    <li>Toán tử đỉnh phải giống nhau: <code>tl(tl(1 | 0 | nil))</code> KHÔNG match <code>tl(X | L)</code>; <code>4 | ((3 | nil) @ …)</code> KHÔNG match <code>(X | L) @ L2</code> (nhưng sub-term của nó thì có).</li>
+    <li><b>Redex</b> = sub-term match vế trái một phương trình; thay bằng vế phải (với cùng σ) = một bước rewrite.</li>
+  </ul>
+</div>
+
+<h2>12. Checklist cuối cùng khi nộp bài</h2>
+<div class="box">
+  <ul>
+    <li>Có dòng "Proof. By structural induction on …" (hoặc "By reduction") và khai báo fresh constant với sort.</li>
+    <li>Có (1) Base case và (2) Induction case, mỗi case có WTS; induction case có IH.</li>
+    <li>Mỗi bước có "by [nhãn]"; bổ đề được trích dẫn có tên; bổ đề tự nghĩ được chứng minh riêng.</li>
+    <li>Mọi phương trình dùng trái → phải; ngoặc đúng; kết thúc bằng □.</li>
+  </ul>
+</div>
+</main>
+</body>
+</html>
