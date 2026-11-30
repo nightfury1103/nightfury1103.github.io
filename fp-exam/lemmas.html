@@ -66,7 +66,8 @@ td code{font-size:.85em}
 
 <h2>0. Nguồn của từng bổ đề — trích dẫn hay phải chứng minh?</h2>
 <div class="card">
-  <p class="small">Luật của thầy (tutorial, phút 43:49): <i>"every proof whose proof appeared on lecture notes, you don't need to prove it again."</i> → Có trong lecture notes thì <b>trích dẫn</b>; còn lại (homework, bảng trắng, AI tự suy ra) thì <b>phải viết chứng minh</b> trong bài thi. "trang PDF" = số trang trong file PDF (mỗi trang có 2 slide).</p>
+  <p class="small">Luật của thầy (tutorial, phút 43:49): <i>"every proof whose proof appeared on lecture notes, you don't need to prove it again."</i> → Có chứng minh trong <b>14 lecture notes</b> (trang của thầy) thì <b>trích dẫn</b>. Homework và AI suy ra: <b>phải chứng minh</b>. Bảng trắng (tutorial, bài giảng cuối): thầy không nói rõ → <b>nên chứng minh</b> cho an toàn.</p>
+  <p class="small"><b>Đã kiểm tra cả 14 lecture notes:</b> không file nào có chứng minh của A, R, RR, F, G, Lem1, Th3, Q. Lecture 14 chỉ chứng minh lại bằng CITP các bổ đề đã có ở lecture 11–12 (d*o+, assoc*, rz*, rs*, p-sf2, trf, p-sr2). Lecture 13 có một định lý về compiler (ngoài phạm vi thi). "trang PDF" = số trang trong file PDF (mỗi trang có 2 slide).</p>
   <div class="tbl"><table>
     <thead><tr><th>Bổ đề</th><th>Nguồn để kiểm tra</th><th>Trong bài thi</th></tr></thead>
     <tbody>
@@ -76,16 +77,16 @@ td code{font-size:.85em}
       <tr><td>A <code>L @ nil = L</code></td><td>Bảng tutorial, góc phải (<a href="index.html#s5">ảnh</a>); dùng trong HW12 — không có trong lecture notes</td><td>Phải chứng minh</td></tr>
       <tr><td>R <code>rev(L1 @ L2) = …</code></td><td>Bảng tutorial, góc phải (<a href="index.html#s5">ảnh</a>); HW12</td><td>Phải chứng minh</td></tr>
       <tr><td>RR <code>rev(rev(L)) = L</code></td><td>HW12 bài 2 (lectureNote12 trang PDF 12, Exercises 2) hỏi <code>rev1(rev1(L)) = L</code>; RR là cùng phát biểu cho <code>rev</code> của chương trình tutorial. Thầy viết 3 lần</td><td>Phải chứng minh</td></tr>
-      <tr><td>F</td><td>Bảng tutorial, chứng minh 1 (<a href="index.html#s4">ảnh</a>, phút 31:54)</td><td>Phải chứng minh</td></tr>
-      <tr><td>G</td><td>Bảng tutorial, chứng minh 2 (<a href="index.html#s5">ảnh</a>, phút 48:16)</td><td>Phải chứng minh</td></tr>
+      <tr><td>F</td><td>Bảng tutorial, chứng minh 1 (<a href="index.html#s4">ảnh</a>, phút 31:54)</td><td>Chưa chắc — <b>nên chứng minh</b> cho an toàn</td></tr>
+      <tr><td>G</td><td>Bảng tutorial, chứng minh 2 (<a href="index.html#s5">ảnh</a>, phút 48:16)</td><td>Chưa chắc — <b>nên chứng minh</b> cho an toàn</td></tr>
       <tr><td>P5, T1–T4, V1, V2</td><td><b>AI suy ra</b> (Claude/Astra/Neon) từ gợi ý của thầy — thầy không viết</td><td>Phải chứng minh nếu dùng</td></tr>
       <tr><td colspan="3"><b>Lecture 12 — rev1, rev2, sr2</b></td></tr>
       <tr><td>ctrr <code>rev1(L) = rev2(L)</code></td><td>lectureNote12 trang PDF 7, Theorem 2</td><td><b>Trích dẫn</b></td></tr>
       <tr><td>p-sr2</td><td>lectureNote12 trang PDF 8, Lemma 1</td><td><b>Trích dẫn</b></td></tr>
       <tr><td>Th2 <code>rev1(rev1(L)) = L</code></td><td>HW12 bài 2; bảng bài giảng cuối</td><td>Phải chứng minh</td></tr>
-      <tr><td>Lem1 <code>rev2(L) = rev1(L)</code></td><td>Bảng bài giảng cuối (<a href="#s7">ảnh mục 7</a>, phút ~66)</td><td>Phải chứng minh (1 dòng, by reduction)</td></tr>
-      <tr><td>Th3 <code>rev2(rev2(L)) = L</code></td><td>Bảng bài giảng cuối</td><td>Phải chứng minh</td></tr>
-      <tr><td>Q</td><td>Bảng sau giờ học, bài giảng cuối (phút ~97)</td><td>Phải chứng minh</td></tr>
+      <tr><td>Lem1 <code>rev2(L) = rev1(L)</code></td><td>Bảng bài giảng cuối (<a href="#s7">ảnh mục 7</a>, phút ~66)</td><td>Chưa chắc — <b>nên chứng minh</b> cho an toàn (chỉ 1 dòng, by reduction)</td></tr>
+      <tr><td>Th3 <code>rev2(rev2(L)) = L</code></td><td>Bảng bài giảng cuối</td><td>Chưa chắc — <b>nên chứng minh</b> cho an toàn</td></tr>
+      <tr><td>Q</td><td>Bảng sau giờ học, bài giảng cuối (phút ~97)</td><td>Chưa chắc — <b>nên chứng minh</b> cho an toàn</td></tr>
       <tr><td>S <code>sr2(L1, L2) = rev1(L1) @ L2</code></td><td><b>AI suy ra</b></td><td>Phải chứng minh nếu dùng</td></tr>
       <tr><td colspan="3"><b>Lecture 11 — số tự nhiên</b> (<a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote11.pdf">lectureNote11.pdf</a>)</td></tr>
       <tr><td>assoc+</td><td>trang PDF 5, Theorem 1</td><td><b>Trích dẫn</b></td></tr>
