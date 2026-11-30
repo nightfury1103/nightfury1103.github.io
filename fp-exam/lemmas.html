@@ -64,6 +64,47 @@ td code{font-size:.85em}
   <p class="small">Mọi phương trình của chương trình và mọi bổ đề/định lý đã chứng minh, kèm chứng minh rút gọn. Trong bài thi phải viết đủ format (Proof by structural induction on…, fresh constants, Base case, Induction case, WTS, IH, ∎). Chỉ dùng phương trình trái → phải. In ra: dùng chức năng in của trình duyệt (Safari: nút Chia sẻ → In).</p>
 </header>
 
+<h2>0. Nguồn của từng bổ đề — trích dẫn hay phải chứng minh?</h2>
+<div class="card">
+  <p class="small">Luật của thầy (tutorial, phút 43:49): <i>"every proof whose proof appeared on lecture notes, you don't need to prove it again."</i> → Có trong lecture notes thì <b>trích dẫn</b>; còn lại (homework, bảng trắng, AI tự suy ra) thì <b>phải viết chứng minh</b> trong bài thi. "trang PDF" = số trang trong file PDF (mỗi trang có 2 slide).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Bổ đề</th><th>Nguồn để kiểm tra</th><th>Trong bài thi</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Chương trình của buổi tutorial (list của list)</b></td></tr>
+      <tr><td>[@1]…[mr2]</td><td>Slide chiếu cả buổi tutorial (<a href="index.html#s1">ảnh chương trình</a>)</td><td>Đề cho sẵn</td></tr>
+      <tr><td>assoc@</td><td><a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote12.pdf">lectureNote12</a> trang PDF 5, Theorem 1</td><td><b>Trích dẫn</b> (thầy xác nhận, tutorial 43:36)</td></tr>
+      <tr><td>A <code>L @ nil = L</code></td><td>Bảng tutorial, góc phải (<a href="index.html#s5">ảnh</a>); dùng trong HW12 — không có trong lecture notes</td><td>Phải chứng minh</td></tr>
+      <tr><td>R <code>rev(L1 @ L2) = …</code></td><td>Bảng tutorial, góc phải (<a href="index.html#s5">ảnh</a>); HW12</td><td>Phải chứng minh</td></tr>
+      <tr><td>RR <code>rev(rev(L)) = L</code></td><td>HW12 bài 2 (lectureNote12 trang PDF 12, Exercises 2) hỏi <code>rev1(rev1(L)) = L</code>; RR là cùng phát biểu cho <code>rev</code> của chương trình tutorial. Thầy viết 3 lần</td><td>Phải chứng minh</td></tr>
+      <tr><td>F</td><td>Bảng tutorial, chứng minh 1 (<a href="index.html#s4">ảnh</a>, phút 31:54)</td><td>Phải chứng minh</td></tr>
+      <tr><td>G</td><td>Bảng tutorial, chứng minh 2 (<a href="index.html#s5">ảnh</a>, phút 48:16)</td><td>Phải chứng minh</td></tr>
+      <tr><td>P5, T1–T4, V1, V2</td><td><b>AI suy ra</b> (Claude/Astra/Neon) từ gợi ý của thầy — thầy không viết</td><td>Phải chứng minh nếu dùng</td></tr>
+      <tr><td colspan="3"><b>Lecture 12 — rev1, rev2, sr2</b></td></tr>
+      <tr><td>ctrr <code>rev1(L) = rev2(L)</code></td><td>lectureNote12 trang PDF 7, Theorem 2</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>p-sr2</td><td>lectureNote12 trang PDF 8, Lemma 1</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>Th2 <code>rev1(rev1(L)) = L</code></td><td>HW12 bài 2; bảng bài giảng cuối</td><td>Phải chứng minh</td></tr>
+      <tr><td>Lem1 <code>rev2(L) = rev1(L)</code></td><td>Bảng bài giảng cuối (<a href="#s7">ảnh mục 7</a>, phút ~66)</td><td>Phải chứng minh (1 dòng, by reduction)</td></tr>
+      <tr><td>Th3 <code>rev2(rev2(L)) = L</code></td><td>Bảng bài giảng cuối</td><td>Phải chứng minh</td></tr>
+      <tr><td>Q</td><td>Bảng sau giờ học, bài giảng cuối (phút ~97)</td><td>Phải chứng minh</td></tr>
+      <tr><td>S <code>sr2(L1, L2) = rev1(L1) @ L2</code></td><td><b>AI suy ra</b></td><td>Phải chứng minh nếu dùng</td></tr>
+      <tr><td colspan="3"><b>Lecture 11 — số tự nhiên</b> (<a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote11.pdf">lectureNote11.pdf</a>)</td></tr>
+      <tr><td>assoc+</td><td>trang PDF 5, Theorem 1</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>comm+</td><td>trang PDF 8, Theorem 2</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>rz+, rs+</td><td>trang PDF 9, Lemma 1, Lemma 2</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>assoc*</td><td>trang PDF 11, Theorem 3</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>d*o+</td><td>trang PDF 12, Lemma 3</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>comm*</td><td>trang PDF 14, Theorem 4</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>rz*, rs*</td><td>trang PDF 15–16, Lemma 4, Lemma 5</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>trf <code>fact1(X) = fact2(X)</code></td><td>trang PDF 18, Theorem 5</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>p-sf2</td><td>trang PDF 19, Lemma 6</td><td><b>Trích dẫn</b></td></tr>
+      <tr><td>sum1 = sum2</td><td>HW11 bài 2 (lectureNote11 trang PDF 21, Exercises 2); định nghĩa sum1/sum2 trong trang này do AI viết theo mẫu fact1/fact2</td><td>Phải chứng minh</td></tr>
+      <tr><td>p-ss2</td><td><b>AI suy ra</b> — bổ đề phụ cho sum1 = sum2 (giống p-sf2)</td><td>Phải chứng minh</td></tr>
+      <tr><td>N1–N3</td><td><b>AI suy ra</b> (bài luyện)</td><td>Phải chứng minh nếu dùng</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Khi trích dẫn, ghi tên như trong lecture notes, ví dụ "by (assoc@)", "by (p-sr2)", "by (comm+)".</p>
+</div>
+
 <h2>1. Phương trình của chương trình</h2>
 <div class="card"><div class="tbl"><table>
   <thead><tr><th>Nhãn</th><th>Phương trình</th><th>Nghĩa</th></tr></thead>
@@ -235,7 +276,7 @@ II. IH: rev(map-rev(ll)) = map-rev(rev(ll))
 <pre class="pf">fold-@(ll1 @ ll2, ql-nil) →[G] fold-@(ll2, fold-@(ll1, ql-nil)) →[F] fold-@(ll1, ql-nil) @ fold-@(ll2, ql-nil)</pre>
 </div>
 
-<h2>7. Lecture 12 + bài giảng cuối: rev1, rev2 (trong phạm vi thi)</h2>
+<h2 id="s7">7. Lecture 12 + bài giảng cuối: rev1, rev2 (trong phạm vi thi)</h2>
 <div class="card">
 <div class="tbl"><table>
   <thead><tr><th>Nhãn</th><th>Phương trình (module LIST2, lecture 12)</th></tr></thead>
@@ -305,6 +346,18 @@ II. IH: rev2(rev2(l)) = l
   <p class="small">Ở đây IH không cần dùng; viết IH ra vẫn đúng format.</p>
 </div>
 
+<div class="card">
+  <div class="head"><span class="tag">S</span><span class="stmt">sr2(L1, L2) = rev1(L1) @ L2</span><span class="small">(bổ đề tổng quát nhất về sr2 — AI suy ra)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> L1</span><span><b>Cần:</b> assoc@</span><span><b>Fresh:</b> e : Elt.E, l1 l2 : List</span></div>
+<pre class="pf">I.  sr2(nil, l2) →(sr2-1) l2 ;  rev1(nil) @ l2 →(r1-1) nil @ l2 →(@1) l2
+II. IH: sr2(l1, L2) = rev1(l1) @ L2            (L2 vẫn là biến)
+    sr2(e | l1, l2) →(sr2-2) sr2(l1, e | l2) →(IH) rev1(l1) @ (e | l2)
+    rev1(e | l1) @ l2 →(r1-2) (rev1(l1) @ (e | nil)) @ l2 →(assoc@) rev1(l1) @ ((e | nil) @ l2)
+      →(@2) rev1(l1) @ (e | (nil @ l2)) →(@1) rev1(l1) @ (e | l2)            ∎</pre>
+  <p class="key">Có S (và A) thì các bài rev2 thành vài dòng, ví dụ Th3 by reduction:
+  <code>rev2(rev2(l)) →(r2) rev2(sr2(l, nil)) →(r2) sr2(sr2(l, nil), nil) →(S) sr2(rev1(l) @ nil, nil) →(A) sr2(rev1(l), nil) →(S) rev1(rev1(l)) @ nil →(A) rev1(rev1(l)) →(Th2) l</code>. Nhưng S, A, Th2 đều phải chứng minh trong bài.</p>
+</div>
+
 <h2>8. Lecture 11: số tự nhiên Peano (trong phạm vi thi)</h2>
 <div class="card">
 <div class="tbl"><table>
@@ -352,6 +405,55 @@ II. IH: fact1(x) = fact2(x)
   <p class="key">Chỗ kẹt <code>s(x) * sfact2(x, s(0))</code> vs <code>sfact2(x, s(x) * s(0))</code> → bổ đề tổng quát hóa p-sf2 (giống p-sr2 của lecture 12).</p>
 </div>
 <p class="small">Chứng minh đầy đủ của tất cả bổ đề lecture 11 có trong <a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote11.pdf">lectureNote11.pdf</a> và lecture 12 trong <a href="https://www.jaist.ac.jp/~ogata/lecture/i217e/lectureNote12.pdf">lectureNote12.pdf</a>. <b>Hãy in hai file này</b> mang vào phòng thi (được phép mọi tài liệu giấy).</p>
+
+<h2>8b. Luyện lecture 11 (số tự nhiên)</h2>
+<div class="card">
+  <div class="head"><span class="tag">HW11</span><span class="stmt">sum1(X) = sum2(X)</span><span class="small">(HW11 bài 2 — ứng viên lecture 11 mạnh nhất)</span></div>
+<pre class="pf">op sum1 : PNat -> PNat .            op sum2 : PNat -> PNat .   op ssum2 : PNat PNat -> PNat .
+eq sum1(0) = 0 .              -- (s1-1)   eq sum2(X) = ssum2(X, 0) .               -- (s2)
+eq sum1(s(X)) = s(X) + sum1(X) . -- (s1-2) eq ssum2(0, Y) = Y .                    -- (ss2-1)
+                                          eq ssum2(s(X), Y) = ssum2(X, s(X) + Y) . -- (ss2-2)</pre>
+  <div class="meta"><span><b>Quy nạp trên:</b> X</span><span><b>Cần:</b> p-ss2</span><span><b>Fresh:</b> x : PNat</span></div>
+<pre class="pf">I.  sum1(0) →(s1-1) 0 ;  sum2(0) →(s2) ssum2(0, 0) →(ss2-1) 0
+II. IH: sum1(x) = sum2(x)
+    sum1(s(x)) →(s1-2) s(x) + sum1(x) →(IH) s(x) + sum2(x) →(s2) s(x) + ssum2(x, 0)
+      →(p-ss2) ssum2(x, s(x) + 0)
+    sum2(s(x)) →(s2) ssum2(s(x), 0) →(ss2-2) ssum2(x, s(x) + 0)                ∎</pre>
+  <p class="key">Kẹt ở <code>s(x) + ssum2(x, 0)</code> vs <code>ssum2(x, s(x) + 0)</code> — đúng như factorial. Bổ đề quá cụ thể → tổng quát hóa thành p-ss2 (giống p-sf2).</p>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">p-ss2</span><span class="stmt">Y + ssum2(X, Z) = ssum2(X, Y + Z)</span></div>
+  <div class="meta"><span><b>Quy nạp trên:</b> X</span><span><b>Cần:</b> comm+, assoc+ (trích dẫn)</span><span><b>Fresh:</b> x y z : PNat</span></div>
+<pre class="pf">I.  y + ssum2(0, z) →(ss2-1) y + z ;  ssum2(0, y + z) →(ss2-1) y + z
+II. IH: Y + ssum2(x, Z) = ssum2(x, Y + Z)          (Y, Z vẫn là biến)
+    y + ssum2(s(x), z) →(ss2-2) y + ssum2(x, s(x) + z) →(IH) ssum2(x, y + (s(x) + z))
+      →(comm+) ssum2(x, (s(x) + z) + y) →(assoc+) ssum2(x, s(x) + (z + y)) →(comm+) ssum2(x, s(x) + (y + z))
+    ssum2(s(x), y + z) →(ss2-2) ssum2(x, s(x) + (y + z))                       ∎</pre>
+  <p class="small">comm+ ở đây dùng y như lecture notes (lecture 11 trang PDF 16, chứng minh Lemma 5 rs*, cũng dùng "by (comm+)" để đổi chỗ một phép cộng cụ thể).</p>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">N1</span><span class="stmt">X * s(0) = X</span></div>
+<pre class="pf">Proof by structural induction on X. Let x be a fresh constant of PNat.
+I.  0 * s(0) →(*1) 0
+II. IH: x * s(0) = x
+    s(x) * s(0) →(*2) (x * s(0)) + s(0) →(IH) x + s(0) →(rs+) s(x + 0) →(rz+) s(x)        ∎</pre>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">N2</span><span class="stmt">d(X) = X + X</span><span class="small">với <code>eq d(0) = 0 . -- (d1)</code> <code>eq d(s(X)) = s(s(d(X))) . -- (d2)</code></span></div>
+<pre class="pf">Proof by structural induction on X. Let x be a fresh constant of PNat.
+I.  d(0) →(d1) 0 ;  0 + 0 →(+1) 0
+II. IH: d(x) = x + x
+    d(s(x)) →(d2) s(s(d(x))) →(IH) s(s(x + x))
+    s(x) + s(x) →(+2) s(x + s(x)) →(rs+) s(s(x + x))                                       ∎</pre>
+</div>
+<div class="card">
+  <div class="head"><span class="tag">N3</span><span class="stmt">add2(X, Y) = X + Y</span><span class="small">với <code>eq add2(0, Y) = Y . -- (a1)</code> <code>eq add2(s(X), Y) = add2(X, s(Y)) . -- (a2)</code></span></div>
+<pre class="pf">Proof by structural induction on X. Let x, y be fresh constants of PNat.
+I.  add2(0, y) →(a1) y ;  0 + y →(+1) y
+II. IH: add2(x, Y) = x + Y                          (Y vẫn là biến — dùng với Y := s(y))
+    add2(s(x), y) →(a2) add2(x, s(y)) →(IH) x + s(y) →(rs+) s(x + y)
+    s(x) + y →(+2) s(x + y)                                                                ∎</pre>
+</div>
 
 <h2>9. Nhớ khi làm bài</h2>
 <div class="card">
