@@ -185,6 +185,25 @@ ul.tight{padding-left:18px;margin:6px 0} ul.tight li{margin:3px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .two figure{margin:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:4px}
 .mini{font-size:14px;margin:8px 0 0;color:var(--ink2)}
+.hcard svg .cell rect{fill:var(--sheet);stroke:var(--ink2);stroke-width:1.4}
+.hcard svg .cell rect.top{fill:var(--ok-soft);stroke:var(--ok);stroke-width:3}
+.hcard svg .cell rect.p1{fill:var(--pen-soft);stroke:var(--pen);stroke-width:3}
+.hcard svg .cell rect.p2{fill:var(--sheet);stroke:#b7791f;stroke-width:3;stroke-dasharray:7 4}
+.hcard svg .badge.g2 circle{fill:#b7791f}
+.hcard svg text.p1t{fill:var(--pen)}
+.hcard svg text.p2t{fill:#b7791f}
+.hcard svg .rl{stroke:var(--red)}
+.hcard svg text.rtx{fill:var(--red)}
+table.pat{border-collapse:collapse;margin:10px 0;font-size:14px;width:100%}
+table.pat th,table.pat td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+table.pat th{background:var(--pen-soft)}
+.okc{color:var(--ok);font-weight:800;text-align:center}.noc{color:var(--red);font-weight:800;text-align:center}
+.pairs p{margin:4px 0;font-size:15px}.pairs .p1t{color:var(--pen)}.pairs .p2t{color:#b7791f}.pairs .okline{color:var(--ok);font-weight:600}
+.ttl2{font-weight:700;color:var(--pen);margin:10px 0 6px;font-size:14px}
+.ladder{display:grid;gap:6px;margin-bottom:10px}
+.ladder div{box-sizing:border-box;width:var(--w);min-width:min(100%,max-content);background:var(--pen-soft);border:2px solid var(--pen);border-radius:6px;padding:5px 10px;font-size:14px}
+.ladder small{color:var(--ink2);margin-left:6px}
+.box2{border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:8px 10px}
 .hcard details{margin-top:10px}.hcard summary{cursor:pointer;color:var(--pen);font-weight:600}
 .ans .askq{font-weight:600;color:var(--pen);margin-top:0;white-space:pre-wrap}
 #askLog{display:grid;gap:12px}
@@ -314,6 +333,39 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
   <p class="lede">Mỗi câu một hình. <span class="add">Xanh</span> = phần bạn thêm, <span class="del">đỏ gạch</span> = phần bạn xoá, xám = phần đề cho. Số tròn trên hình khớp với các bước bên dưới.</p>
   <div id="hinhView"><!-- Visual cheat cards: one card per exam question. Green = you ADD, red strike = you DELETE, grey = given/old. -->
 
+<article class="hcard" id="h-q1">
+  <header><span class="hq">Q1</span><div><h2>Viết CFG</h2><p class="kw">Đề có: <b>“Find a CFG producing exactly L = { aⁿbᵐcⁿ … }”</b>. Nhìn <b>số mũ giống nhau</b>.</p></div></header>
+  <figure>
+    <svg viewBox="60 0 520 222" role="img" aria-label="Từ aabbbcc: a ngoài cùng ghép với c ngoài cùng, vòng trong ghép tiếp; khối b ở giữa tự do">
+      <text x="320" y="22" text-anchor="middle" class="ttl">Cùng số mũ n → ghép cặp từ NGOÀI vào TRONG</text>
+      <!-- letters -->
+      <rect x="232" y="120" width="170" height="44" rx="8" class="hbox"/>
+      <g class="big"><text x="90" y="150" class="big">a</text><text x="150" y="150" class="big">a</text>
+      <text x="250" y="150" class="big">b</text><text x="310" y="150" class="big">b</text><text x="370" y="150" class="big">b</text>
+      <text x="470" y="150" class="big">c</text><text x="530" y="150" class="big">c</text></g>
+      <!-- arcs a-c -->
+      <path d="M96 128 C 120 40, 510 40, 536 128" fill="none" class="g" stroke-width="2.4"/>
+      <path d="M156 128 C 180 72, 450 72, 476 128" fill="none" class="g" stroke-width="2.4"/>
+      <text x="316" y="50" text-anchor="middle" class="lab g b">S → a S c</text>
+      <text x="316" y="84" text-anchor="middle" class="lab g b">S → a S c</text>
+      <text x="316" y="190" text-anchor="middle" class="lab b">khối b tự do: B → bB | ε</text>
+      <text x="316" y="210" text-anchor="middle" class="lab">hết cặp thì chuyển sang B: S → B</text>
+    </svg>
+    <figcaption>Đáp án: <code>S → aSc | B</code>, <code>B → bB | ε</code>. Cung xanh = một lần dùng luật <code>S → aSc</code>.</figcaption>
+  </figure>
+  <table class="pat">
+    <tr><th>Thấy gì</th><th>Viết luật</th></tr>
+    <tr><td>cặp lồng nhau <b>xⁿyⁿ</b> (giữa rỗng)</td><td><code>X → xXy | ε</code></td></tr>
+    <tr><td>cặp lồng có <b>khúc giữa</b> xⁿ[B]yⁿ</td><td><code>X → xXy | B</code></td></tr>
+    <tr><td>khối tự do <b>xᵐ</b></td><td><code>X → xX | ε</code></td></tr>
+    <tr><td>2 phần <b>đứng cạnh nhau</b></td><td><code>S → AB</code></td></tr>
+    <tr><td><b>hoặc</b> L₁ hoặc L₂</td><td><code>S → S₁ | S₂</code></td></tr>
+    <tr><td>1 x ăn 2 y (<b>xⁿy²ⁿ</b>)</td><td><code>X → xXyy | ε</code></td></tr>
+    <tr><td>n ≥ 1 (không rỗng)</td><td>thay <code>ε</code> bằng cặp nhỏ nhất: <code>S → aSb | ab</code></td></tr>
+  </table>
+  <p class="oops">⚠️ Thử lại bằng từ nhỏ nhất (n = m = 0 → ε?) và một từ sai thứ tự (như <code>ba</code>) xem văn phạm có sinh nhầm không.</p>
+</article>
+
 <article class="hcard" id="h-q2">
   <header><span class="hq">Q2</span><div><h2>Vẽ PDA (máy có stack)</h2><p class="kw">Đề có: <b>“Find a PDA accepting …”</b>. Ví dụ đề cũ: aⁿbᵐcⁿ</p></div></header>
   <figure>
@@ -370,9 +422,9 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
   <header><span class="hq">Q3</span><div><h2>Chuẩn hoá CNF</h2><p class="kw">Đề có: <b>“Normalize … into Chomsky normal form”</b>. Đích: mọi vế là <b>2 chữ hoa</b> (<code>AB</code>) hoặc <b>1 chữ thường</b> (<code>a</code>).</p></div></header>
   <p class="hint">Đi từ trên xuống. Mỗi dòng: <b>gặp</b> chỗ sai nào → <b>sửa</b> thế nào. <span class="add">+ xanh</span> = thêm, <span class="del">gạch</span> = xoá.</p>
   <div class="fix">
-    <div class="fr"><span class="sn">1</span><div><b>S có ε VÀ S nằm ở vế phải?</b><code class="eg">S → a<b>S</b>B | ε &nbsp;⇒&nbsp; S → a<span class="add">T</span>B | ε, &nbsp;<span class="add">+ T → aTB | ε</span></code></div></div>
+    <div class="fr"><span class="sn">1</span><div><b>S rỗng được</b> (kể cả gián tiếp, như S → B, B → ε) <b>VÀ S nằm ở vế phải?</b><code class="eg">S → a<b>S</b>B | ε &nbsp;⇒&nbsp; S → a<span class="add">T</span>B | ε, &nbsp;<span class="add">+ T → aTB | ε</span></code></div></div>
     <div class="fr"><span class="sn">2</span><div><b>Vế dài ≥ 3 chữ?</b> Đặt tên cho đuôi.<code class="eg">S → a<b>TB</b> &nbsp;⇒&nbsp; S → a<span class="add">H</span>, &nbsp;<span class="add">+ H → TB</span></code></div></div>
-    <div class="fr"><span class="sn">3</span><div><b>Có X → ε (X không phải S)?</b> Vế nào có X: thêm bản bỏ X. Rồi xoá X → ε.<code class="eg">T → aH <span class="del">| ε</span> &nbsp;&nbsp; H → TB <span class="add">| B</span></code></div></div>
+    <div class="fr"><span class="sn">3</span><div><b>Có chữ rỗng được?</b> Tìm <b>MỌI</b> chữ rỗng được (cả gián tiếp, như X → YZ với Y, Z rỗng được). Mỗi vế: thêm <b>mọi cách bỏ</b> các chữ đó. Rồi xoá X → ε (giữ S → ε nếu S rỗng được).<code class="eg">T → aH <span class="del">| ε</span> &nbsp;&nbsp; H → TB <span class="add">| B</span></code></div></div>
     <div class="fr"><span class="sn">4</span><div><b>Vế chỉ 1 chữ hoa (unit)?</b> Vẽ mũi tên, ai tới được ai thì <b>nhận hết lối thoát</b>.
       <svg viewBox="0 0 330 120" role="img" aria-label="H tới B; B và C qua lại; lối thoát của B là b, của C là c; cả H, B, C đều nhận b và c" class="unitsvg">
         <defs><marker id="h3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -393,7 +445,62 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
 Đáp:  S → XH | ε      T → XH        H → TB | b | c
       B → b | c       X → a</pre>
   </details>
-  <p class="oops">⚠️ Lỗi của mình (đề cũ 6/10): vòng B ⇄ C phải <b>lấy hết lối thoát của nhau</b>. B nhận c, C nhận b.</p>
+  <p class="oops">⚠️ Lỗi của mình (đề cũ 6/10): vòng unit B ⇄ C mà B thiếu <code>XX | SY</code>, C thiếu <code>b | XF</code>. Vòng qua lại thì phải <b>lấy hết lối thoát của nhau</b>.</p>
+</article>
+
+<article class="hcard" id="h-q4">
+  <header><span class="hq">Q4</span><div><h2>CYK: bảng tam giác</h2><p class="kw">Đề có: <b>“Parse the word … with the CYK algorithm, find ALL parse trees”</b>.</p></div></header>
+  <figure>
+    <svg viewBox="0 0 410 250" role="img" style="max-width:520px" aria-label="Bảng CYK cho aba: ô đỉnh ghép 2 cách cắt: a | ba (ô a với ô ba) và ab | a (ô ab với ô a)">
+      <!-- staircase table: row i (length) from bottom; col j (start) -->
+      <g class="cell">
+        <rect x="40" y="30" width="110" height="50" rx="6" class="top"/>
+        <rect x="40" y="90" width="110" height="50" rx="6" class="p2"/>
+        <rect x="160" y="90" width="110" height="50" rx="6" class="p1"/>
+        <rect x="40" y="150" width="110" height="50" rx="6" class="p1"/>
+        <rect x="160" y="150" width="110" height="50" rx="6"/>
+        <rect x="280" y="150" width="110" height="50" rx="6" class="p2"/>
+      </g>
+      <text x="95" y="61" text-anchor="middle" class="big">{A, S}</text>
+      <text x="95" y="121" text-anchor="middle" class="big">{A, B}</text>
+      <text x="215" y="121" text-anchor="middle" class="big">{A}</text>
+      <text x="95" y="181" text-anchor="middle" class="big">{A}</text>
+      <text x="215" y="181" text-anchor="middle" class="big">{B, S}</text>
+      <text x="335" y="181" text-anchor="middle" class="big">{A}</text>
+      <text x="95" y="228" text-anchor="middle" class="big">a</text><text x="215" y="228" text-anchor="middle" class="big">b</text><text x="335" y="228" text-anchor="middle" class="big">a</text>
+      <text x="20" y="61" text-anchor="middle" class="lab">3</text><text x="20" y="121" text-anchor="middle" class="lab">2</text><text x="20" y="181" text-anchor="middle" class="lab">1</text>
+
+      <!-- pair labels -->
+      <g class="badge"><circle cx="150" cy="150" r="11"/><text x="150" y="155" text-anchor="middle">1</text></g>
+      <g class="badge"><circle cx="270" cy="90" r="11"/><text x="270" y="95" text-anchor="middle">1</text></g>
+      <g class="badge g2"><circle cx="150" cy="90" r="11"/><text x="150" y="95" text-anchor="middle">2</text></g>
+      <g class="badge g2"><circle cx="390" cy="150" r="11"/><text x="390" y="155" text-anchor="middle">2</text></g>
+    </svg>
+    <figcaption>Ví dụ G₂ (đề cũ) với từ ngắn <code>aba</code>. Ô dài i có <b>i − 1 cặp</b> phải thử.</figcaption>
+    <div class="pairs">
+      <p><b>Ô đỉnh “aba” ghép 2 cặp</b> (cột bên dưới đi lên × đường chéo đi xuống):</p>
+      <p class="p1t">① <b>a | ba</b>: {A}·{A} → AA → <b>S</b></p>
+      <p class="p2t">② <b>ab | a</b>: {A,B}·{A} → AA → <b>S</b>, BA → <b>A</b></p>
+      <p class="okline">⇒ ô đỉnh {A, S}. Có S ⇒ <b>aba ∈ L(G)</b>. 2 cách ra S ⇒ <b>2 cây</b>.</p>
+    </div>
+  </figure>
+  <p class="mini"><b>Viết bảng tra ngược ở góc giấy trước:</b> <code>a ↦ A</code> · <code>b ↦ B, S</code> · <code>AA ↦ S</code> · <code>BS ↦ S</code> · <code>BA ↦ A</code> · <code>AS ↦ A</code> · <code>AB ↦ B</code></p>
+  <ol class="hsteps">
+    <li><b>Hàng 1</b>: dưới mỗi chữ, ghi các chữ hoa sinh ra nó (tra bảng).</li>
+    <li><b>Mỗi ô</b>: ghép từng cặp (cột dưới × chéo), thử <b>trái rồi phải</b>, tra bảng. Ghi lề cặp nào ra chữ gì.</li>
+    <li><b>Ô đỉnh có S</b> → viết câu <b>“S ∈ N(n,1) ⇒ w ∈ L(G)”</b>. Cây: từ S đỉnh, đi theo <b>MỌI</b> cặp ra S, vẽ 2 con, lặp lại tới lá. Con nào có nhiều cách thì ghép mọi cây trái × mọi cây phải.</li>
+  </ol>
+  <details><summary>Xem 2 cây của aba</summary>
+<pre>  cặp ①            cặp ②
+    S                 S
+   / \               / \
+  A   A             A   A
+  |  / \           / \   |
+  a B   A         A   S  a
+    |   |         |   |
+    b   a         a   b</pre>
+  </details>
+  <p class="oops">⚠️ Lỗi của mình (đề cũ 8/10): quên ghi ô đỉnh N(5,1) và câu kết luận; bảng gạch xoá. Chép bảng sạch đủ n hàng.</p>
 </article>
 
 <article class="hcard" id="h-q5">
@@ -443,6 +550,42 @@ Z → CC   ① THAY C → c:        Z → cC | cCZ</pre>
   <p class="oops">⚠️ Lỗi của mình: ra <code>aCBC</code> (sai, chỉ thay chữ đầu: <code>aC</code>+<code>C</code> = <code>aCC</code>). Thiếu <code>aCZ</code>: lối ra β nào cũng có cả <code>β</code> và <code>βZ</code>.</p>
 </article>
 
+<article class="hcard" id="h-q6">
+  <header><span class="hq">Q6</span><div><h2>CFG không nhập nhằng cho biểu thức</h2><p class="kw">Đề có: <b>“Find a CFG WITHOUT AMBIGUITY … priority … associates from right to left”</b>.</p></div></header>
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 320 250" role="img" aria-label="Các tầng: phép ưu tiên thấp nhất ở tầng trên cùng S, rồi D, rồi P, đáy F là các giá trị">
+        <text x="160" y="20" text-anchor="middle" class="ttl">Câu hỏi 1: ƯU TIÊN → TẦNG</text>
+        <rect x="40" y="34" width="240" height="40" rx="8" class="hbox"/><text x="58" y="60" class="big">S</text><text x="100" y="60" class="lab">phép <tspan class="b">*</tspan> (ưu tiên THẤP nhất)</text>
+        <rect x="40" y="88" width="240" height="40" rx="8" class="hbox"/><text x="58" y="114" class="big">D</text><text x="100" y="114" class="lab">phép <tspan class="b">−</tspan></text>
+        <rect x="40" y="142" width="240" height="40" rx="8" class="hbox"/><text x="58" y="168" class="big">P</text><text x="100" y="168" class="lab">phép <tspan class="b">+</tspan> (ưu tiên CAO nhất)</text>
+        <rect x="40" y="196" width="240" height="40" rx="8" class="oldbox"/><text x="58" y="222" class="big">F</text><text x="100" y="222" class="lab">giá trị: 1 | x | y</text>
+        <line x1="300" y1="44" x2="300" y2="226" stroke="currentColor" stroke-width="1.5"/><text x="306" y="140" class="lab" transform="rotate(90 306 140)">gọi xuống</text>
+      </svg>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 320 250" role="img" aria-label="Nhóm phải thì tên tầng lặp ở bên phải dấu; nhóm trái thì lặp ở bên trái">
+        <text x="160" y="20" text-anchor="middle" class="ttl">Câu hỏi 2: NHÓM → BÊN LẶP</text>
+        <text x="20" y="62" class="lab b">Nhóm PHẢI (right to left):</text>
+        <text x="30" y="94" class="big">D → P − <tspan class="gt">D</tspan> | P</text>
+        <text x="30" y="118" class="lab">x−y−1 = x−(y−1)</text>
+        <text x="20" y="158" class="lab b">Nhóm TRÁI (left to right):</text>
+        <text x="30" y="190" class="big">D → <tspan class="gt">D</tspan> − P | P</text>
+        <text x="30" y="214" class="lab">x−y−1 = (x−y)−1</text>
+        <text x="20" y="242" class="lab g b">tên tầng lặp lại ở bên nhóm</text>
+      </svg>
+    </figure>
+  </div>
+  <ol class="hsteps">
+    <li><b>Xếp tầng</b>: phép <b>ưu tiên thấp nhất</b> ở tầng trên cùng (S), cao nhất sát đáy. Đáy F = các giá trị.</li>
+    <li><b>Mỗi tầng</b>: <code>X → (tầng dưới) op X | (tầng dưới)</code> nếu nhóm phải; <code>X → X op (tầng dưới) | (tầng dưới)</code> nếu nhóm trái.</li>
+    <li><b>Thử</b> 3 giá trị với 2 dấu giống nhau (x−y−1) xem nhóm đúng chưa.</li>
+  </ol>
+  <p class="mini"><b>Đáp án đề cũ</b> (ưu tiên + &gt; − &gt; *, nhóm phải): <code>S → D*S | D</code> · <code>D → P−D | P</code> · <code>P → F+P | F</code> · <code>F → 1 | x | y</code></p>
+  <p class="mini"><b>“Show ambiguous”?</b> Với văn phạm nhập nhằng như <code>E → E+E | E*E | x</code>: một từ (<code>x+x*x</code>) có <b>2 cây khác nhau</b> (gốc + và gốc *) là đủ.</p>
+  <p class="oops">⚠️ Lỗi của mình: dùng + hai lần và mất −; viết <code>S*D</code> thay vì <code>D*S</code>. Hai câu hỏi tách riêng: ưu tiên quyết định <b>tầng</b>, nhóm quyết định <b>bên</b>.</p>
+</article>
+
 <article class="hcard" id="h-q7">
   <header><span class="hq">Q7</span><div><h2>Empty stack → Final state</h2><p class="kw">Đề có: <b>“accepting by empty stack … find a PDA accepting by FINAL STATES”</b></p></div></header>
   <figure>
@@ -455,11 +598,11 @@ Z → CC   ① THAY C → c:        Z → cC | cCZ</pre>
       <!-- qi new -->
       <circle cx="80" cy="110" r="26" class="gnode"/><text x="80" y="115" text-anchor="middle" class="st g">qi</text>
       <!-- edge qi -> old start -->
-      <line x1="106" y1="110" x2="236" y2="110" class="g" stroke-width="2.4" marker-end="url(#h7g)"/>
       <text x="171" y="98" text-anchor="middle" class="lab g b">ε, #/$#</text>
       <!-- old machine box -->
       <rect x="240" y="40" width="200" height="140" rx="14" class="oldbox"/>
       <text x="340" y="62" text-anchor="middle" class="lab grey">máy cũ (chép nguyên)</text>
+      <line x1="106" y1="110" x2="258" y2="110" class="g" stroke-width="2.4" marker-end="url(#h7g)"/>
       <circle cx="280" cy="110" r="20" class="onode"/><text x="280" y="115" text-anchor="middle" class="st grey">p</text>
       <circle cx="340" cy="140" r="20" class="onode"/><text x="340" y="145" text-anchor="middle" class="st grey">q</text>
       <circle cx="400" cy="110" r="20" class="onode"/><text x="400" y="115" text-anchor="middle" class="st grey">r</text>
@@ -488,7 +631,7 @@ Z → CC   ① THAY C → c:        Z → cC | cCZ</pre>
     <li><b>Từ MỌI trạng thái cũ</b> → qF: <code>ε, #/ε</code>. Thấy # nghĩa là máy cũ đã làm rỗng stack.</li>
     <li><b>Chỉ qF</b> khoanh 2 vòng (final).</li>
   </ol>
-  <p class="oops">⚠️ Lỗi của mình: đặt tên trạng thái mới trùng tên cũ (q1). Dùng tên lạ: qi, qF.</p>
+  <p class="oops">⚠️ Cẩn thận: tên trạng thái mới không được trùng tên cũ. Dùng tên lạ: qi, qF.</p>
   <details><summary>Xem ví dụ vẽ thật (aⁿbⁿ, n ≥ 1)</summary>
 <pre><code class="language-pda">start qi # final qF
 qi -> p : ε, #/$#
@@ -500,6 +643,142 @@ q -> q : ε, $/ε
 p -> qF : ε, #/ε
 q -> qF : ε, #/ε</code></pre>
   </details>
+</article>
+
+<article class="hcard" id="h-q8">
+  <header><span class="hq">Q8</span><div><h2>Hợp L(A₁) ∪ L(A₂)</h2><p class="kw">Đề có: <b>“Find a PDA accepting L(A₁) ∪ L(A₂)”</b>. A₁ nhận bằng empty stack, A₂ bằng final.</p></div></header>
+  <figure>
+    <svg viewBox="0 0 640 290" role="img" aria-label="qi rẽ hai nhánh: nhánh trên vào A1 với đáy mới # và dùng mẹo Q7 sang qF; nhánh dưới vào A2 giữ final cũ">
+      <defs><marker id="h8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      <marker id="h8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gfill"/></marker></defs>
+      <line x1="8" y1="145" x2="44" y2="145" class="g" stroke-width="2" marker-end="url(#h8g)"/><text x="16" y="166" class="lab g">#</text>
+      <circle cx="72" cy="145" r="26" class="gnode"/><text x="72" y="150" text-anchor="middle" class="st g">qi</text>
+      <!-- branch to A1 -->
+      <path d="M92 128 C 140 70, 180 70, 236 72" class="g" fill="none" stroke-width="2.4" marker-end="url(#h8g)"/>
+      <text x="150" y="62" text-anchor="middle" class="lab g b">ε, #/$#</text>
+      <rect x="240" y="30" width="200" height="90" rx="14" class="oldbox"/>
+      <text x="340" y="66" text-anchor="middle" class="lab grey b">A₁ đổi tên: q01, q11…</text><text x="340" y="88" text-anchor="middle" class="lab grey">(empty stack)</text>
+      <path d="M440 75 L 532 75" class="g" fill="none" stroke-width="2.2" marker-end="url(#h8g)"/>
+      <text x="486" y="62" text-anchor="middle" class="lab g b">ε, #/ε</text><text x="420" y="140" text-anchor="middle" class="lab g">↑ từ MỌI trạng thái A₁</text>
+      <circle cx="562" cy="75" r="26" class="gnode"/><circle cx="562" cy="75" r="20" class="gnode"/><text x="562" y="80" text-anchor="middle" class="st g">qF</text>
+      <!-- branch to A2 -->
+      <path d="M92 162 C 140 220, 180 222, 236 222" class="g" fill="none" stroke-width="2.4" marker-end="url(#h8g)"/>
+      <text x="150" y="246" text-anchor="middle" class="lab g b">ε, #/$</text>
+      <rect x="240" y="180" width="200" height="90" rx="14" class="oldbox"/>
+      <text x="310" y="216" text-anchor="middle" class="lab grey b">A₂ đổi tên</text><text x="310" y="238" text-anchor="middle" class="lab grey">q02, q12…</text>
+      <circle cx="400" cy="225" r="24" class="onode"/><circle cx="400" cy="225" r="18" class="onode"/><text x="400" y="230" text-anchor="middle" class="st grey">q22</text>
+      <text x="530" y="230" text-anchor="middle" class="lab grey">← final cũ giữ nguyên</text>
+      <g class="badge"><circle cx="150" cy="36" r="11"/><text x="150" y="41" text-anchor="middle">1</text></g>
+      <g class="badge"><circle cx="486" cy="36" r="11"/><text x="486" y="41" text-anchor="middle">2</text></g>
+      <g class="badge"><circle cx="150" cy="272" r="11"/><text x="150" y="277" text-anchor="middle">3</text></g>
+    </svg>
+    <figcaption>Nhánh trên = <b>mẹo Q7</b> (vì A₁ nhận bằng empty stack). Nhánh dưới = A₂ y nguyên. Final = <b>qF và q22</b>.</figcaption>
+  </figure>
+  <ol class="hsteps">
+    <li><b>Đổi tên</b> trạng thái hai máy (q01…, q02…). qi → đầu A₁: <code>ε, #/$#</code> (giữ # để biết lúc A₁ rỗng).</li>
+    <li>Từ <b>mọi</b> trạng thái A₁ → qF: <code>ε, #/ε</code> (y như Q7).</li>
+    <li>qi → đầu A₂: <code>ε, #/$</code>. Final = qF + final cũ của A₂.</li>
+  </ol>
+  <p class="oops">⚠️ Lỗi của mình: đặt tên đầu mới là q1, trùng q1 của A₁. Dùng qi.</p>
+  <details><summary>Nếu đề muốn nhận bằng EMPTY STACK</summary>
+<p class="mini">qi → A₁: <code>ε, #/$</code> (bỏ # luôn). qi → A₂: <code>ε, #/$#</code>. Từ final của A₂ sang trạng thái dọn <b>d</b>: <code>ε, X/ε</code> với mọi X (cả #), và d tự lặp <code>ε, X/ε</code>.</p>
+  </details>
+</article>
+
+<article class="hcard" id="h-q9">
+  <header><span class="hq">Q9</span><div><h2>Lặp (L(A₂))*</h2><p class="kw">Đề có: <b>“Find a PDA accepting (L(A₂))*”</b>. Nối 0, 1, 2… từ của A₂.</p></div></header>
+  <figure>
+    <svg viewBox="0 0 640 280" role="img" aria-label="r vừa là đầu vừa là final; r vào máy cũ với dollar thăng; từ final cũ quay về r và dọn stack cũ">
+      <defs><marker id="h9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="gfill"/></marker>
+      <marker id="h9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <line x1="8" y1="150" x2="50" y2="150" class="g" stroke-width="2" marker-end="url(#h9g)"/><text x="16" y="172" class="lab g">#</text>
+      <circle cx="84" cy="150" r="30" class="gnode"/><circle cx="84" cy="150" r="23" class="gnode"/><text x="84" y="155" text-anchor="middle" class="st g">r</text>
+      <!-- clean loop at r -->
+      <path d="M70 124 C 50 60, 118 60, 98 124" class="g" fill="none" stroke-width="2.2" marker-end="url(#h9g)"/>
+      <text x="84" y="40" text-anchor="middle" class="lab g b">ε, X/ε</text><text x="84" y="56" text-anchor="middle" class="lab g">mọi xu cũ ($, A, B)</text>
+      <!-- r -> old start -->
+      <text x="190" y="140" text-anchor="middle" class="lab g b">ε, #/$#</text><text x="200" y="184" text-anchor="middle" class="lab g">chỉ khi thấy #</text>
+      <rect x="270" y="90" width="230" height="120" rx="14" class="oldbox"/>
+      <text x="385" y="112" text-anchor="middle" class="lab grey">A₂: chép ĐỦ mọi cạnh (hình tóm tắt)</text>
+      <line x1="114" y1="160" x2="292" y2="160" class="g" stroke-width="2.4" marker-end="url(#h9g)"/>
+      <circle cx="312" cy="160" r="18" class="onode"/><text x="312" y="165" text-anchor="middle" class="st grey">q0</text>
+      <circle cx="385" cy="160" r="18" class="onode"/><text x="385" y="165" text-anchor="middle" class="st grey">q1</text>
+      <circle cx="458" cy="160" r="20" class="onode"/><text x="458" y="165" text-anchor="middle" class="st grey">q2</text>
+      <line x1="330" y1="160" x2="365" y2="160" class="grey" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#h9a)"/>
+      <line x1="403" y1="160" x2="436" y2="160" class="grey" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#h9a)"/>
+      <text x="458" y="200" text-anchor="middle" class="lab grey">final cũ</text>
+      <!-- back to r -->
+      <path d="M470 178 C 440 270, 130 270, 96 182" class="g" fill="none" stroke-width="2.4" marker-end="url(#h9g)"/>
+      <text x="290" y="268" text-anchor="middle" class="lab g b">ε, X/ε (mọi xu cũ)  ·  ε, #/#</text>
+      <g class="badge"><circle cx="190" cy="118" r="11"/><text x="190" y="123" text-anchor="middle">1</text></g>
+      <g class="badge"><circle cx="150" cy="268" r="11"/><text x="150" y="273" text-anchor="middle">2</text></g>
+      <g class="badge"><circle cx="30" cy="100" r="11"/><text x="30" y="105" text-anchor="middle">3</text></g>
+      <text x="560" y="40" text-anchor="middle" class="lab">r final</text><text x="560" y="58" text-anchor="middle" class="lab">⇒ nhận ε</text>
+    </svg>
+    <figcaption>r vừa là <b>đầu</b> vừa là <b>final</b> (để nhận 0 từ = ε). Bỏ vòng final cũ của q2.</figcaption>
+  </figure>
+  <ol class="hsteps">
+    <li><b>r</b> (đầu + final, đáy #) → đầu cũ: <code>ε, #/$#</code>.</li>
+    <li>Từ <b>final cũ</b> về r: <code>ε, X/ε</code> cho từng xu cũ, và <code>ε, #/#</code>.</li>
+    <li>Tại r tự lặp <code>ε, X/ε</code> để <b>dọn hết xu cũ</b> (nhớ cả $) trước khi chạy lượt mới.</li>
+  </ol>
+  <p class="oops">⚠️ Quên vòng dọn xu cũ ở r thì xu sót lại (như B) làm lượt sau bị kẹt. Dọn hết cho tới khi thấy #.</p>
+</article>
+
+<article class="hcard" id="h-cfgpda">
+  <header><span class="hq">+</span><div><h2>CFG → PDA một trạng thái</h2><p class="kw">Đề có: <b>“Convert the CFG into a PDA (accepting by empty stack)”</b>.</p></div></header>
+  <figure>
+    <svg viewBox="0 0 640 210" role="img" aria-label="Một trạng thái q với stack ban đầu S; mỗi luật là một vòng epsilon thay chữ hoa; mỗi chữ thường là một vòng đọc và lấy ra">
+      <defs><marker id="hca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <line x1="40" y1="120" x2="86" y2="120" stroke="currentColor" stroke-width="1.6" marker-end="url(#hca)"/><text x="50" y="142" class="lab b">S</text>
+      <circle cx="120" cy="120" r="30" class="onode"/><text x="120" y="126" text-anchor="middle" class="big">q</text>
+      <path d="M104 94 C 80 30, 160 30, 136 94" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#hca)"/>
+      <text x="120" y="22" text-anchor="middle" class="lab g b">ε, S/aSb  ·  ε, S/ab</text>
+      <path d="M100 144 C 70 210, 170 210, 140 144" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#hca)"/>
+      <text x="120" y="204" text-anchor="middle" class="lab b">a, a/ε  ·  b, b/ε</text>
+      <text x="230" y="60" class="lab b">Ví dụ S → aSb | ab, đọc aabb (stack, đỉnh bên trái):</text>
+      <text x="230" y="92" class="big">S → aSb → Sb → abb</text>
+      <text x="230" y="122" class="big">  → bb → b → ε ✓</text>
+      <text x="230" y="156" class="lab">luật = vòng <tspan class="b">ε, (chữ hoa)/(vế)</tspan></text>
+      <text x="230" y="178" class="lab">chữ thường = vòng <tspan class="b">a, a/ε</tspan></text>
+    </svg>
+  </figure>
+  <ol class="hsteps">
+    <li>Một trạng thái <b>q</b>, stack ban đầu <b>S</b>.</li>
+    <li>Mỗi luật <code>A → α</code>: vòng <code>ε, A/α</code>. Mỗi chữ thường a: vòng <code>a, a/ε</code>.</li>
+    <li>Nhận khi đọc hết <b>và</b> stack rỗng.</li>
+  </ol>
+</article>
+
+<article class="hcard" id="h-q10">
+  <header><span class="hq">Q10</span><div><h2>Chọn tất cả câu đúng</h2><p class="kw">Đề có: <b>“Choose all correct items”</b>. Mỗi câu tra 1 trong 3 hình dưới.</p></div></header>
+  <figure>
+    <p class="ttl2">① So sức mạnh: bậc trên nhận được NHIỀU hơn bậc dưới. Cùng một bậc = “same to”.</p>
+    <div class="ladder" role="img" aria-label="Thang 5 bậc từ mạnh xuống yếu: TM bằng unrestricted grammar; LBA bằng CSG; PDA bằng CFG; DPDA; DFA bằng NFA bằng RE">
+      <div style="--w:100%"><b>TM = unrestricted grammar</b></div>
+      <div style="--w:86%"><b>LBA = CSG</b> <small>ví dụ aⁿbⁿcⁿ</small></div>
+      <div style="--w:72%"><b>PDA = CFG</b> <small>ví dụ wwᴿ</small></div>
+      <div style="--w:58%"><b>DPDA</b> <small>ví dụ aⁿbⁿ</small></div>
+      <div style="--w:44%"><b>DFA = NFA = RE</b> <small>(regular)</small></div>
+    </div>
+  </figure>
+  <div class="two">
+    <div class="box2"><b>② CFL đóng (closed) với phép nào?</b>
+      <table class="pat"><tr><td>∪ hợp</td><td class="okc">✓</td><td><code>S → A | C</code></td></tr><tr><td>· nối</td><td class="okc">✓</td><td><code>S → AC</code></td></tr><tr><td>* sao</td><td class="okc">✓</td><td><code>S → AS | ε</code></td></tr><tr><td>∩ giao</td><td class="noc">✗</td><td>{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = aⁿbⁿcⁿ</td></tr><tr><td>¬ bù</td><td class="noc">✗</td><td></td></tr></table></div>
+    <div class="box2"><b>③ Bài 11–13: cây do regular tree grammar sinh ra</b>
+      <svg viewBox="0 0 300 185" role="img" aria-label="Cây: đường từ gốc tới một lá là regular; dãy lá đọc từ trái sang phải là CFL">
+        <circle cx="150" cy="20" r="12" class="onode"/><circle cx="90" cy="70" r="12" class="onode"/><circle cx="210" cy="70" r="12" class="onode"/>
+        <circle cx="60" cy="120" r="10" class="onode"/><circle cx="120" cy="120" r="10" class="onode"/><circle cx="240" cy="120" r="10" class="onode"/>
+        <line x1="150" y1="32" x2="210" y2="58" stroke="currentColor"/><line x1="90" y1="82" x2="60" y2="110" stroke="currentColor"/>
+        <line x1="150" y1="32" x2="90" y2="58" class="g" stroke-width="3.5"/><line x1="90" y1="82" x2="120" y2="110" class="g" stroke-width="3.5"/>
+        <line x1="210" y1="82" x2="240" y2="110" stroke="currentColor"/>
+        <line x1="44" y1="140" x2="256" y2="140" class="rl" stroke-width="3"/>
+        <text x="4" y="22" class="lab g b">tập nhãn đường gốc→lá</text><text x="4" y="40" class="lab g b">= regular ✓</text>
+        <text x="150" y="170" text-anchor="middle" class="lab rtx b">tập dãy lá (trái→phải) = CFL</text>
+      </svg>
+      <p class="mini">PEG nhận được aⁿbⁿcⁿ ✓ · NBA = ω-regular ✓</p></div>
+  </div>
+  <p class="oops">⚠️ Lỗi của mình: sót câu “đường gốc→lá … regular” (đúng!); chọn “CFG same to DPDA” (sai: khác bậc); quên “closed under concatenation” (đúng).</p>
 </article>
 </div>
 </section>
