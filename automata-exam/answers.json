@@ -1,1 +1,8 @@
-[]
+[
+ {
+  "issue": 5,
+  "at": "2026-12-06T07:26:13+00:00",
+  "question": "Revert the old cheatsheet on the new tab for me that i can compare",
+  "answer": "Xong rồi! Mình đã thêm tab mới **\"Cheat sheet cũ\"** ở cuối thanh menu. Trên điện thoại, vuốt thanh menu sang phải để thấy tab này.\n\n- **Cheat sheet cũ**: nguyên văn bản trước khi viết lại ngày 05/12, không sửa chữ nào.\n- **Cheat sheet**: bản mới, mỗi câu có hộp **⭐ Chép tay** và phần **Đọc để hiểu** chia từng bước.\n\nCách so sánh nhanh:\n1. Mở tab **Cheat sheet cũ**, tìm một mục, ví dụ Q5 GNF.\n2. Mở tab **Cheat sheet**, xem cùng mục đó.\n3. Chỗ nào bản cũ dễ hiểu hơn, gửi một câu hỏi mới ghi rõ mục đó. Mình sẽ đưa phần đó của bản cũ vào bản mới.\n\nNếu không thấy tab mới, kéo trang xuống để tải lại. GitHub có thể cần 1–2 phút để cập nhật."
+ }
+]
