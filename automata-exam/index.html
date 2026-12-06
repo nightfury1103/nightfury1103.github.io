@@ -444,6 +444,12 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
     <li><b>Ra final</b> bằng <code>ε, $/$</code>: thấy đáy $ nghĩa là đã khớp hết.</li>
   </ol>
   <p class="oops">⚠️ Lỗi của mình (đề cũ 7/10): cạnh đổi khúc để trống nhãn. Nhớ cả <code>ε, $/$</code> (khi n = 0, ví dụ từ “bb”).</p>
+  <table class="pat">
+    <tr><th>Khúc cuối…</th><th>Final ở đâu?</th><th>Ví dụ</th></tr>
+    <tr><td><b>tự do</b> (không đụng stack)</td><td>Vào final bằng <code>ε, $/$</code>, rồi <b>final tự lặp</b> đọc khúc cuối → ít trạng thái hơn</td><td>aⁿbⁿ<b>cᵐ</b>: p, r, f (f lặp <code>c, $/$</code>)</td></tr>
+    <tr><td><b>phải khớp</b> (lấy xu)</td><td>Đọc hết khúc cuối, thấy $ mới vào <b>final riêng</b></td><td>aⁿbᵐ<b>cⁿ</b>: q0, q1, q2, q3</td></tr>
+  </table>
+  <p class="mini">Dùng thêm trạng thái cũng <b>đúng</b> (M1-Q2: ý của bạn p0, p1, p2, p3 đúng). Vẽ xong dò 2 câu: ① mỗi cạnh ε ghi nhãn cho <b>mọi đỉnh</b> có thể gặp ($ và A)? ② trạng thái đọc khúc cuối có <b>đi tới final</b> không?</p>
   <p class="mini"><b>Đề cho bảng δ?</b> Mỗi dòng <code>δ(p, a, X) ∋ (q, γ)</code> = một mũi tên <b>p → q</b> ghi <code>a, X/γ</code>. Ví dụ <code>δ(p,0,$) = {(p,X)}</code> → vòng ở p ghi <code>0, $/X</code>.</p>
 </article>
 
