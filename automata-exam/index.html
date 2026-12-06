@@ -356,7 +356,7 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
     <li><b>Cạnh đổi khúc PDA</b>: ghi <code>ε, X/X</code> cho <b>MỌI</b> đỉnh có thể gặp: cả <code>$</code> <b>và</b> <code>A</code>. Bạn đã quên <b>3 lần</b> (đề cũ, M1-Q2, M2-Q2).</li>
     <li><b>CYK hàng 1</b>: đọc <b>mọi</b> luật có vế phải là chữ đó (A → a <b>và</b> C → a). Sót một chữ là sai cả bảng. Luôn viết <b>ô đỉnh + câu kết luận</b>.</li>
     <li><b>Đọc chiều đổi</b>: “empty → final” thêm qF; “<b>final → empty</b>” thêm trạng thái dọn d. <b>∪ hợp</b> = rẽ nhánh từ qi; <b>· nối</b> = chạy A xong, dọn stack, rồi mới vào B. <b>⁺</b> = ít nhất 1 từ, nên đầu <b>không</b> được là final.</li>
-    <li><b>Bảng δ → đồ thị</b>: mỗi dòng δ = đúng <b>một</b> mũi tên. Không tự thêm trạng thái. F = ∅ thì không khoanh 2 vòng.</li>
+    <li><b>Bảng δ → đồ thị</b>: mỗi cặp (q, γ) trong ô δ = <b>một</b> mũi tên (ô có 2 cặp → 2 mũi tên). Không tự thêm trạng thái. F = ∅ thì không khoanh 2 vòng.</li>
     <li><b>Biểu thức</b>: ưu tiên <b>thấp nhất ở tầng trên cùng</b>. Các phép cùng ưu tiên (+, −) nằm <b>cùng một tầng</b>. Không dùng chữ chưa định nghĩa (A).</li>
     <li><b>CNF: làm hết 5 bước</b>, tìm <b>mọi</b> chữ rỗng được (kể cả gián tiếp, B → D → ε). <b>Q10 không bỏ trống</b>: chọn câu chắc chắn đúng.</li>
   </ol>
@@ -1284,7 +1284,7 @@ document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest
 function loadReview(){const view=$("chamView");if(!view||view.dataset.done)return;
   fetch("review.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(items=>{view.dataset.done="1";view.textContent="";
     const sum={};items.forEach(it=>{it.score=Number(it.score)||0;const s=it.q.split("-")[0];sum[s]=(sum[s]||0)+it.score});
-    $("chamSum").innerHTML=Object.keys(sum).map(s=>`<span class="tot">${esc(s==="M1"?"Thi thử 1":"Thi thử 2")}: <b>${sum[s]}/100</b></span>`).join("")+
+    $("chamSum").innerHTML=Object.keys(sum).map(s=>`<span class="tot">${esc({OLD:"Đề cũ",M1:"Thi thử 1",M2:"Thi thử 2"}[s]||s)}: <b>${sum[s]}/100</b></span>`).join("")+
       '<nav class="chamnav">'+items.map(it=>`<a href="#c-${esc(it.q)}" class="chip ${it.score>=8?"hi":it.score>=5?"mid":"lo"}">${esc(it.q)} · ${it.score}</a>`).join("")+"</nav>";
     $("chamSum").querySelectorAll(".chamnav a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({block:"start"})});
     items.forEach(it=>{const c=document.createElement("article");c.className="hcard cham";c.id="c-"+it.q;
