@@ -350,6 +350,18 @@ mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
   <p class="lede">Mỗi câu một hình. <span class="add">Xanh</span> = phần bạn thêm, <span class="del">đỏ gạch</span> = phần bạn xoá, xám = phần đề cho. Số tròn trên hình khớp với các bước bên dưới.</p>
   <div id="hinhView"><!-- Visual cheat cards: one card per exam question. Green = you ADD, red strike = you DELETE, grey = given/old. -->
 
+<article class="hcard" id="h-loi">
+  <header><span class="hq">!</span><div><h2>6 lỗi từ thi thử 1 &amp; 2 (đọc trước khi thi)</h2></div></header>
+  <ol class="hsteps">
+    <li><b>Cạnh đổi khúc PDA</b>: ghi <code>ε, X/X</code> cho <b>MỌI</b> đỉnh có thể gặp: cả <code>$</code> <b>và</b> <code>A</code>. Bạn đã quên <b>3 lần</b> (đề cũ, M1-Q2, M2-Q2).</li>
+    <li><b>CYK hàng 1</b>: đọc <b>mọi</b> luật có vế phải là chữ đó (A → a <b>và</b> C → a). Sót một chữ là sai cả bảng. Luôn viết <b>ô đỉnh + câu kết luận</b>.</li>
+    <li><b>Đọc chiều đổi</b>: “empty → final” thêm qF; “<b>final → empty</b>” thêm trạng thái dọn d. <b>∪ hợp</b> = rẽ nhánh từ qi; <b>· nối</b> = chạy A xong, dọn stack, rồi mới vào B. <b>⁺</b> = ít nhất 1 từ, nên đầu <b>không</b> được là final.</li>
+    <li><b>Bảng δ → đồ thị</b>: mỗi dòng δ = đúng <b>một</b> mũi tên. Không tự thêm trạng thái. F = ∅ thì không khoanh 2 vòng.</li>
+    <li><b>Biểu thức</b>: ưu tiên <b>thấp nhất ở tầng trên cùng</b>. Các phép cùng ưu tiên (+, −) nằm <b>cùng một tầng</b>. Không dùng chữ chưa định nghĩa (A).</li>
+    <li><b>CNF: làm hết 5 bước</b>, tìm <b>mọi</b> chữ rỗng được (kể cả gián tiếp, B → D → ε). <b>Q10 không bỏ trống</b>: chọn câu chắc chắn đúng.</li>
+  </ol>
+</article>
+
 <article class="hcard" id="h-q1">
   <header><span class="hq">Q1</span><div><h2>Viết CFG</h2><p class="kw">Đề có: <b>“Find a CFG producing exactly L = { aⁿbᵐcⁿ … }”</b>. Nhìn <b>số mũ giống nhau</b>.</p></div></header>
   <figure>
